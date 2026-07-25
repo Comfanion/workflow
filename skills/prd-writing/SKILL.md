@@ -39,15 +39,17 @@ Detailed requirements are the source of truth the PRD summarizes. Before writing
 
 This is the mandatory first section of the PRD. The size you pick sets the depth of the PRD and the granularity of every downstream artifact — including how many epics the work decomposes into. Getting this right prevents both under-specifying large work and over-decomposing small work.
 
-| Size | Examples | PRD depth | Epics | Units? |
-|------|----------|-----------|-------|--------|
-| **TOY** | Calculator, Tetris, todo list | 2-3 pages, bullets OK | 3-5 (major features) | No |
-| **SMALL** | Blog, REST API, CLI tool | 3-5 pages | 5-10 (feature areas) | No |
-| **MEDIUM** | E-commerce, CRM | 5-10 pages, think in modules | 8-15 (one epic ≈ one module) | Yes — per module |
-| **LARGE** | SaaS, marketplace, payments | 10-20 pages, think in domains | 15-30 (one epic ≈ one domain) | Yes — full |
-| **ENTERPRISE** | Banking, healthcare, ERP | 20-50 pages, strategic | 30+ | Yes — audit-ready |
+| Size | Examples | PRD depth | Epics | Units? | Roadmaps? | Artifacts? |
+|------|----------|-----------|-------|--------|-----------|------------|
+| **TOY** | Calculator, Tetris, todo list | 2-3 pages, bullets OK | 3-5 (major features) | No | Usually none — the PRD's scope section covers it | In-memory only (`state_only`) — no file per phase, except requirements |
+| **SMALL** | Blog, REST API, CLI tool | 3-5 pages | 5-10 (feature areas) | No | System roadmap only, if genuine multi-release phases exist | Folded into one `plan.md` (`folded`) — except requirements and architecture, kept as their own files |
+| **MEDIUM** | E-commerce, CRM | 5-10 pages, think in modules | 8-15 (one epic ≈ one module) | Yes — per module | System roadmap + one per module | Full — one file per phase |
+| **LARGE** | SaaS, marketplace, payments | 10-20 pages, think in domains | 15-30 (one epic ≈ one domain) | Yes — full | System roadmap + one per service | Full — one file per phase |
+| **ENTERPRISE** | Banking, healthcare, ERP | 20-50 pages, strategic | 30+ | Yes — audit-ready | System roadmap + one per service, audit-ready | Full — one file per phase, audit-ready |
 
-"One epic ≈ one module/domain" is the anti-over-decomposition rule: don't split a medium feature into many tiny epics, and don't cram a large platform into a handful.
+"Artifacts?" is the size-aware artifact policy (`FLOW.yaml`'s `artifact_policy` block): the phases and the thinking run at every size; only whether a phase's output becomes its own file changes. A phase is never skipped by this policy, and requirements is never folded or suppressed at any size — it is the one document every downstream phase and every later run re-reads.
+
+"One epic ≈ one module/domain" is the anti-over-decomposition rule: don't split a medium feature into many tiny epics, and don't cram a large platform into a handful. The "Roadmaps?" column always matches "Units?": no per-service roadmap without a per-service unit, and vice versa. See the `roadmap` skill for the roadmap's boundary against this PRD's scope section and against `decomposition`.
 
 ## How to write it
 

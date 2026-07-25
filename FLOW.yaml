@@ -61,6 +61,110 @@ gates:
       first) but not at doc-impact.
 
 # =============================================================================
+# ARTIFACT POLICY — how a phase's output lands, keyed by project size
+# =============================================================================
+# "The phases and the thinking are for every project; the documents are not."
+# A phase ALWAYS runs at every size — this policy only changes where its
+# output goes, never whether the work happens. Three modes:
+#   full        - the phase writes its own artifact file (today's behaviour,
+#                 unchanged).
+#   folded      - the phase's output becomes a titled section appended to
+#                 {DOCS_ROOT}/plan.md instead of a file of its own. The
+#                 content still exists and later phases still read it — it
+#                 just does not become one more file in the tree.
+#   state_only  - the phase writes no file at all. Its reply stays in the
+#                 run's own state so a downstream phase's prompt still
+#                 carries it; the thinking happens, the paper does not.
+# Size comes from project-state.yaml's `size` field (schema:
+# project-state.template.yaml: TOY | SMALL | MEDIUM | LARGE | ENTERPRISE).
+# skills/prd-writing/SKILL.md's size table ("Artifacts?" column) is this
+# policy's authoritative rationale for WHY each size gets what it gets —
+# keep the two in sync when either changes.
+artifact_policy:
+  # Unknown or absent size -> full. This is deliberately the ONE place in
+  # the whole discipline layer that fails OPEN, not closed: every gate
+  # above fails closed (missing information blocks the run) because the
+  # risk there is proceeding on a false assumption. Here the risk runs the
+  # other way — "assume TOY and suppress the artifact" can silently lose
+  # information a human or a later run needed, while "write the file
+  # anyway" never loses anything, only writes one nobody asked for. Do not
+  # "fix" this to match the gates' fail-closed convention; that would be
+  # the wrong direction for what this default protects against.
+  default_mode: full
+
+  by_size:
+    TOY:
+      default: state_only
+      # Exceptions — what a TOY (calculator-sized) project's human or a
+      # later run genuinely still needs:
+      #   requirements  - the one document every downstream phase and every
+      #                   future run re-reads; never folded, never suppressed.
+      #   (the code's own tests are exempt by construction, not by an entry
+      #   here: `implementation`/`testing` dispatch to their own procedure
+      #   subgraphs — real code and a real test report land regardless of
+      #   this policy, which only governs the generic markdown-artifact
+      #   phase node. `testing` is still named below so the exception is
+      #   readable in one place, even though it is structurally moot.)
+      #   standards, decomposition - read BY PATH by a later segment. The
+      #                   `implementation` flow's entry precondition names
+      #                   `{DOCS_ROOT}/standards/*.md` and the story files
+      #                   outright; folding them into plan.md would make a
+      #                   segment declare a precondition its own policy
+      #                   cannot satisfy. Anything a separate run opens by
+      #                   path stays a file at every size.
+      # Everything past that is a maintenance/adoption-flow phase (bugfix,
+      # small-change, onboarding, refactor) that this policy was never
+      # about — greenfield's planning-phase proliferation is the problem it
+      # solves — and several of them (amend, review) edit an EXISTING
+      # document in place; "fold/suppress" has no sound meaning for an
+      # in-place edit, so they stay full at every size, not just here.
+      overrides:
+        requirements: full
+        standards: full
+        decomposition: full
+        testing: full
+        intake: full
+        diagnose: full
+        amend: full
+        adopt: full
+        archaeology: full
+        document: full
+        extract-standards: full
+        review: full
+        seed: full
+        scope: full
+        characterize: full
+
+    SMALL:
+      default: folded
+      # requirements and architecture are the two documents later phases and
+      # later runs actually re-read at full fidelity; everything else in
+      # between (PRD, roadmaps, delivery-design, design, decomposition)
+      # folds into one running plan.md instead. Same non-greenfield
+      # exceptions as TOY, same reason (see comment above).
+      overrides:
+        requirements: full
+        architecture: full
+        standards: full
+        decomposition: full
+        testing: full
+        intake: full
+        diagnose: full
+        amend: full
+        adopt: full
+        archaeology: full
+        document: full
+        extract-standards: full
+        review: full
+        seed: full
+        scope: full
+        characterize: full
+
+    MEDIUM: full
+    LARGE: full
+    ENTERPRISE: full
+
+# =============================================================================
 # FLOWS
 # =============================================================================
 flows:
@@ -78,11 +182,20 @@ flows:
   # decomposition, and implementation wherever delivery concerns surface.
   # ===========================================================================
   greenfield:
-    description: New system or major new capability with no existing docs chain
+    description: >
+      New system or major new capability with no existing docs chain. This is
+      the three independently runnable segments below (`analysis`, `planning`,
+      `implementation`) end to end, in one flow, phase for phase identical —
+      not a different or a shorter pipeline. Prefer greenfield when a human is
+      driving the whole arc in one sitting; prefer the segments when the run
+      needs to survive a crash, a rate limit, or a session boundary without
+      losing completed phases (see `flows.analysis`/`flows.planning`/
+      `flows.implementation`).
     phases:
 
         # OPTIONAL: investigation before requirements
-        - id: research
+        - &research
+          id: research
           name: Research (Optional)
           description: Technical, market, or domain research before requirements
           optional: true
@@ -94,7 +207,8 @@ flows:
               - "{DOCS_ROOT}/research/[type]/[topic]-research.md"
           next: requirements
 
-        - id: requirements
+        - &requirements
+          id: requirements
           name: Requirements Gathering & Validation
           description: Elicit FR/NFR through stakeholder interviews, then validate
           role: analyst
@@ -111,7 +225,8 @@ flows:
             required: true
           next: prd
 
-        - id: prd
+        - &prd
+          id: prd
           name: Product Requirements Document
           description: Create and validate the PRD from validated requirements
           role: pm
@@ -131,9 +246,35 @@ flows:
             description: Acceptance criteria for all FRs
             template: skills/acceptance-criteria/references/template.md
             mandatory: true
+          next: system-roadmap
+
+        # OPTIONAL: cross-service goals and their sequencing across releases.
+        # Size and MVP/Growth goals exist by now (prd is done); the system
+        # landscape does not need to exist yet — a system roadmap can name
+        # goals ahead of the services that will carry them.
+        - &system-roadmap
+          id: system-roadmap
+          name: System Roadmap (Optional)
+          description: >
+            Goals that require more than one service to move, and their
+            order across releases — cross-service sequencing, shared
+            capabilities, migration order. Skip for TOY unless genuine
+            multi-release phases exist; skip a per-service file entirely
+            for TOY/SMALL single-service projects (see prd-writing's size
+            table, "Roadmaps?" column).
+          optional: true
+          role: pm
+          skills:
+            - roadmap
+          artifacts:
+            input:
+              - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+            output:
+              - "{DOCS_ROOT}/roadmap.md"
           next: architecture
 
-        - id: architecture
+        - &architecture
+          id: architecture
           name: Architecture Design & Validation
           description: Design and validate system architecture from the PRD
           role: architect
@@ -175,10 +316,36 @@ flows:
             description: Integration test specifications
             template: skills/test-design/references/template-integration.md
             mandatory: true
+          next: service-roadmaps
+
+        # OPTIONAL: one roadmap per service/module, now that services exist
+        # (service-architecture, folded into the architecture phase above,
+        # has produced their internals) — decomposition then cuts epics
+        # against goals the services have actually declared.
+        - &service-roadmaps
+          id: service-roadmaps
+          name: Service Roadmaps (Optional)
+          description: >
+            One roadmap per service/module for goals that outlive any
+            single PRD for that service. MEDIUM+ only, matching the
+            architecture phase's per-service "Units?" split (see
+            prd-writing's size table, "Roadmaps?" column); no per-service
+            file for TOY/SMALL single-service projects.
+          optional: true
+          role: pm
+          skills:
+            - roadmap
+          artifacts:
+            input:
+              - "{DOCS_ROOT}/architecture/system.md"
+              - "{DOCS_ROOT}/architecture/<service>.md"
+            output:
+              - "{DOCS_ROOT}/roadmap/<service>.md"
           next: delivery-design
 
         # OPTIONAL: plan how the system ships, right after architecture
-        - id: delivery-design
+        - &delivery-design
+          id: delivery-design
           name: Delivery Design (Optional)
           description: >
             Plan how the system ships before stories are cut: CI/CD pipeline,
@@ -201,7 +368,8 @@ flows:
               - "{DOCS_ROOT}/ops/runbooks/*.md"
           next: design
 
-        - id: design
+        - &design
+          id: design
           name: Design (UX & Design System)
           description: Shape UX flows, interface design, and the design system from the architecture
           role: designer
@@ -217,7 +385,8 @@ flows:
               - "{DOCS_ROOT}/design/design-system.md"
           next: decomposition
 
-        - id: decomposition
+        - &decomposition
+          id: decomposition
           name: Decomposition (Epics / Stories / Sprints)
           description: Break the PRD and architecture into epics, then stories, then sprints
           role: pm
@@ -251,7 +420,8 @@ flows:
               - All stories have tasks/subtasks
           next: implementation
 
-        - id: implementation
+        - &implementation
+          id: implementation
           name: Implementation
           description: Implement stories with TDD; supports single-story plus epic/sprint batch modes
           roles:
@@ -295,7 +465,8 @@ flows:
             sprint: Implement all epics in a sprint sequentially
           next: testing
 
-        - id: testing
+        - &testing
+          id: testing
           name: Testing & QA Gate
           description: Author test scenarios, run them, and apply the QA gate before review
           role: tester
@@ -322,7 +493,8 @@ flows:
           gate: integration   # → gates.integration
           next: review
 
-        - id: review
+        - &review
+          id: review
           name: Code Review
           description: Review implemented code for quality and correctness
           role: reviewer
@@ -345,7 +517,8 @@ flows:
               - Review follow-up tasks
           next: deploy                 # loops back to implementation if changes requested
 
-        - id: deploy
+        - &deploy
+          id: deploy
           name: Deploy (Ship)
           description: Build and ship the release; final step in the pipeline
           role: devops
@@ -360,6 +533,114 @@ flows:
           gate: deploy        # → gates.deploy
           next: null                   # end of pipeline
 
+  # ===========================================================================
+  # ANALYSIS — first third of greenfield: what are we building and why
+  # research (opt) → requirements → prd
+  #
+  # Reuses greenfield's own phase definitions verbatim via the `&research`/
+  # `&requirements`/`&prd` YAML anchors declared above (`<<: *prd` merges the
+  # anchor's keys; only `next:`/`artifacts:` are overridden on the segment's
+  # last phase, to close the segment instead of falling through into
+  # greenfield's system-roadmap). No phase body is duplicated.
+  # ===========================================================================
+  analysis:
+    description: >
+      First third of greenfield. Answers "what are we building and why".
+      Entry precondition: none beyond a problem statement or idea — this is
+      where a project starts; there is no upstream artifact to check for.
+      Runs research (optional) → requirements → prd. Ends by writing
+      project-state.yaml with flow: analysis, current_phase: prd, prd_ref
+      set to the produced PRD path, and last_session set, so the planning
+      segment can start without a human re-explaining anything. Independently
+      runnable: a caller who only wants "what/why" can stop here.
+    phases:
+      - *research
+      - *requirements
+      - <<: *prd
+        next: null                     # end of segment (greenfield continues to system-roadmap)
+        artifacts:
+          input:
+            - "{DOCS_ROOT}/requirements/requirements.md"
+          output:
+            - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+            - "project-state.yaml   # flow: analysis, current_phase: prd, prd_ref: <PRD path>, last_session: analysis segment complete"
+
+  # ===========================================================================
+  # PLANNING — second third of greenfield: how, in what order, to what standard
+  # system-roadmap (opt) → architecture → service-roadmaps (opt) →
+  #   delivery-design (opt) → design → decomposition
+  #
+  # Reuses greenfield's own phase definitions verbatim via YAML anchors (see
+  # the ANALYSIS comment above for the mechanism). `<<: *decomposition`
+  # overrides only `next:`/`artifacts:` on the segment's last phase.
+  # ===========================================================================
+  planning:
+    description: >
+      Second third of greenfield. Answers "how, in what order, to what
+      standard". Entry precondition (observable): "{DOCS_ROOT}/prds/<slug>/PRD.md"
+      exists AND project-state.yaml's `prd_ref` points at it — produced by
+      the analysis segment (or by any prior run that left a valid PRD).
+      Runs system-roadmap (optional) → architecture (system-architecture +
+      service-architecture + standards) → service-roadmaps (optional) →
+      delivery-design (optional) → design → decomposition. Ends by writing
+      project-state.yaml with flow: planning, current_phase: decomposition,
+      arch_ref and standards_index set, and last_session set, so the
+      implementation segment can start without a human re-explaining
+      anything. Independently runnable: a caller who already has a PRD (from
+      any source, not only the analysis segment) can start here directly.
+    phases:
+      - *system-roadmap
+      - *architecture
+      - *service-roadmaps
+      - *delivery-design
+      - *design
+      - <<: *decomposition
+        next: null                     # end of segment (greenfield continues to implementation)
+        artifacts:
+          input:
+            - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+            - "{DOCS_ROOT}/architecture.md"
+          output:
+            - "{DOCS_ROOT}/backlog/epic-*.md"
+            - "{DOCS_ROOT}/backlog/stories/story-*.md"
+            - "{DOCS_ROOT}/backlog/sprint-status.yaml"
+            - "project-state.yaml   # flow: planning, current_phase: decomposition, arch_ref: <architecture path>, standards_index: <standards path>, last_session: planning segment complete"
+
+  # ===========================================================================
+  # IMPLEMENTATION — final third of greenfield: build and ship it
+  # implementation → testing → review → deploy
+  #
+  # Reuses greenfield's own phase definitions verbatim via YAML anchors (see
+  # the ANALYSIS comment above for the mechanism). No phase needs a `next:`
+  # override here — greenfield's own wiring already ends this segment at
+  # deploy (`next: null`); only `deploy`'s `artifacts:` gets the
+  # project-state.yaml close-out entry.
+  # ===========================================================================
+  implementation:
+    description: >
+      Final third of greenfield. Builds and ships it. Entry precondition
+      (observable): "{DOCS_ROOT}/backlog/stories/story-*.md" and
+      "{DOCS_ROOT}/backlog/sprint-status.yaml" exist (produced by the
+      planning segment's decomposition phase) AND "{DOCS_ROOT}/standards/*.md"
+      exist (produced by planning's architecture/standards phase) — the
+      dev/test/review skills in this segment read both. Runs implementation
+      → testing → review → deploy. Ends by writing project-state.yaml with
+      flow: implementation, current_phase: deploy, and last_session set —
+      the pipeline is complete. Independently runnable: a caller who already
+      has decomposed stories and standards (from any source, not only the
+      planning segment) can start here directly.
+    phases:
+      - *implementation
+      - *testing
+      - *review
+      - <<: *deploy
+        artifacts:
+          input:
+            - Implementation code
+            - "{DOCS_ROOT}/validation/test-report-*.md"
+          output:
+            - "{DOCS_ROOT}/ops/release-*.md"
+            - "project-state.yaml   # flow: implementation, current_phase: deploy, last_session: implementation segment complete — shipped"
 
   # ===========================================================================
   # BUGFIX — observed behavior deviates from documented/expected behavior
@@ -697,6 +978,16 @@ artifacts:
     path: "{DOCS_ROOT}/prd-acceptance-criteria.md"
     template: skills/acceptance-criteria/references/template.md
     mandatory: true
+
+  roadmap:
+    path: "{DOCS_ROOT}/roadmap.md"
+    template: skills/roadmap/references/template.md
+    note: system-level cross-service goals; skip for TOY unless multi-release phases are real
+
+  service-roadmap:
+    path: "{DOCS_ROOT}/roadmap/<service>.md"
+    template: skills/roadmap/references/template.md
+    note: one per service/module, MEDIUM+ only
 
   system-architecture:
     path: "{DOCS_ROOT}/architecture/system.md"
