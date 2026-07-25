@@ -42,6 +42,27 @@ Artifact promoted (not rebuilt) from staging: `{{artifact ref}}`.
 
 Config differences prod vs staging: {{name them, or "none"}}.
 
+## Release commands
+
+The commands that actually ship this release, in order, one per line. A runner
+executes these verbatim and records each exit code; a non-zero exit stops the
+release. This section is the machine-readable half of the runbook — everything
+else on this page is for the human signing off.
+
+State the real commands for THIS project. A project that publishes a package,
+syncs a static site, or cuts a binary belongs here just as much as one that
+builds a container — do not assume a container. A project with nothing to run
+leaves the block empty, which means "no delivery configured" and blocks the
+ship rather than passing it.
+
+`{{version}}` is substituted with the release version.
+
+```bash
+{{one command per line, e.g. docker build -t registry/service:{{version}} .}}
+```
+
+**Health check target:** {{the URL a successful deploy must answer, or "none"}}
+
 ## Deploy strategy
 
 - **Strategy:** {{rolling | blue-green | canary}}

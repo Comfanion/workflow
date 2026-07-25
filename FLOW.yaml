@@ -713,7 +713,7 @@ artifacts:
 
   design:
     path: "{DOCS_ROOT}/design/ux-flows.md"
-    template: skills/ux-design/references/template.md
+    template: skills/ux-design/references/design-doc-template.md
 
   design-system:
     path: "{DOCS_ROOT}/design/design-system.md"
@@ -747,7 +747,7 @@ artifacts:
 
   release:
     path: "{DOCS_ROOT}/ops/release-*.md"
-    template: skills/release-engineering/references/template.md
+    template: skills/release-engineering/references/runbook-template.md
 
   bug-report:
     path: "{DOCS_ROOT}/bugs/<id>/report.md"
