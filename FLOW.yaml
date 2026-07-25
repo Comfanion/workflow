@@ -717,7 +717,7 @@ artifacts:
 
   design-system:
     path: "{DOCS_ROOT}/design/design-system.md"
-    template: skills/design-system/references/template.md
+    template: skills/design-system/references/design-system-template.md
 
   architecture-qa:
     path: "{DOCS_ROOT}/architecture-integration-tests.md"
