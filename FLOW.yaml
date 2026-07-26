@@ -218,7 +218,7 @@ flows:
             - security-requirements    # abuse cases + security NFRs — security at requirements time
           artifacts:
             output:
-              - "{DOCS_ROOT}/requirements/requirements.md"
+              - "{DOCS_ROOT}/requirements.md"
           validation:
             skill: requirements-gathering
             checklist: skills/requirements-gathering/references/checklist.md
@@ -234,9 +234,9 @@ flows:
             - prd-writing              # also covers PRD validation
           artifacts:
             input:
-              - "{DOCS_ROOT}/requirements/requirements.md"
+              - "{DOCS_ROOT}/requirements.md"
             output:
-              - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+              - "{DOCS_ROOT}/PRD.md"
           validation:
             skill: prd-writing
             checklist: skills/prd-writing/references/checklist.md
@@ -268,7 +268,7 @@ flows:
             - roadmap
           artifacts:
             input:
-              - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+              - "{DOCS_ROOT}/PRD.md"
             output:
               - "{DOCS_ROOT}/roadmap.md"
           next: architecture
@@ -300,10 +300,10 @@ flows:
             - release-engineering
           artifacts:
             input:
-              - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+              - "{DOCS_ROOT}/PRD.md"
             output:
-              - "{DOCS_ROOT}/architecture/system.md   # multi-service only"
-              - "{DOCS_ROOT}/architecture.md           # single service, or architecture/<service>.md per service"
+              - "{DOCS_ROOT}/architecture.md      # THE system architecture — the root document, at every size"
+              - "{DOCS_ROOT}/<parts term>/<name>/architecture.md   # one per part, only if this system divides; <parts term> is the word the architecture declares (domains/modules/services/...)"
               - "{DOCS_ROOT}/architecture/adr/*.md"
           validation:
             skills: [system-architecture, service-architecture]
@@ -337,10 +337,10 @@ flows:
             - roadmap
           artifacts:
             input:
-              - "{DOCS_ROOT}/architecture/system.md"
-              - "{DOCS_ROOT}/architecture/<service>.md"
+              - "{DOCS_ROOT}/architecture.md"
+              - "{DOCS_ROOT}/<parts term>/<name>/architecture.md"
             output:
-              - "{DOCS_ROOT}/roadmap/<service>.md"
+              - "{DOCS_ROOT}/<parts term>/<name>/roadmap.md"
           next: delivery-design
 
         # OPTIONAL: plan how the system ships, right after architecture
@@ -361,7 +361,7 @@ flows:
           artifacts:
             input:
               - "{DOCS_ROOT}/architecture.md"
-              - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+              - "{DOCS_ROOT}/PRD.md"
             output:
               - "{DOCS_ROOT}/ops/ci-cd/*.md"
               - "{DOCS_ROOT}/ops/environments/*.md"
@@ -378,7 +378,7 @@ flows:
             - design-system
           artifacts:
             input:
-              - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+              - "{DOCS_ROOT}/PRD.md"
               - "{DOCS_ROOT}/architecture.md"
             output:
               - "{DOCS_ROOT}/design/ux-flows.md"
@@ -397,7 +397,7 @@ flows:
             - release-engineering
           artifacts:
             input:
-              - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+              - "{DOCS_ROOT}/PRD.md"
               - "{DOCS_ROOT}/architecture.md"
             output:
               - "{DOCS_ROOT}/backlog/epic-*.md"
@@ -560,9 +560,9 @@ flows:
         next: null                     # end of segment (greenfield continues to system-roadmap)
         artifacts:
           input:
-            - "{DOCS_ROOT}/requirements/requirements.md"
+            - "{DOCS_ROOT}/requirements.md"
           output:
-            - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+            - "{DOCS_ROOT}/PRD.md"
             - "project-state.yaml   # flow: analysis, current_phase: prd, prd_ref: <PRD path>, last_session: analysis segment complete"
 
   # ===========================================================================
@@ -577,7 +577,7 @@ flows:
   planning:
     description: >
       Second third of greenfield. Answers "how, in what order, to what
-      standard". Entry precondition (observable): "{DOCS_ROOT}/prds/<slug>/PRD.md"
+      standard". Entry precondition (observable): "{DOCS_ROOT}/PRD.md"
       exists AND project-state.yaml's `prd_ref` points at it — produced by
       the analysis segment (or by any prior run that left a valid PRD).
       Runs system-roadmap (optional) → architecture (system-architecture +
@@ -598,7 +598,7 @@ flows:
         next: null                     # end of segment (greenfield continues to implementation)
         artifacts:
           input:
-            - "{DOCS_ROOT}/prds/<slug>/PRD.md"
+            - "{DOCS_ROOT}/PRD.md"
             - "{DOCS_ROOT}/architecture.md"
           output:
             - "{DOCS_ROOT}/backlog/epic-*.md"
@@ -967,11 +967,11 @@ flows:
 # Output paths default under {DOCS_ROOT} (default: docs/).
 artifacts:
   requirements:
-    path: "{DOCS_ROOT}/requirements/requirements.md"
+    path: "{DOCS_ROOT}/requirements.md"
     template: skills/requirements-gathering/references/template.md
 
   prd:
-    path: "{DOCS_ROOT}/prds/<slug>/PRD.md"
+    path: "{DOCS_ROOT}/PRD.md"
     template: skills/prd-writing/references/template.md
 
   prd-qa:
@@ -985,18 +985,23 @@ artifacts:
     note: system-level cross-service goals; skip for TOY unless multi-release phases are real
 
   service-roadmap:
-    path: "{DOCS_ROOT}/roadmap/<service>.md"
+    path: "{DOCS_ROOT}/<parts term>/<name>/roadmap.md"
     template: skills/roadmap/references/template.md
     note: one per service/module, MEDIUM+ only
 
   system-architecture:
-    path: "{DOCS_ROOT}/architecture/system.md"
-    template: skills/system-architecture/references/template.md
-    note: multi-service systems only
-
-  architecture:
     path: "{DOCS_ROOT}/architecture.md"
+    template: skills/system-architecture/references/template.md
+    note: THE system architecture — the root document, at every size
+
+  part-architecture:
+    path: "{DOCS_ROOT}/<parts term>/<name>/architecture.md"
     template: skills/service-architecture/references/template.md
+    note: >
+      One per part, only if this system divides into parts. <parts term> is the
+      word the system architecture declares for them (domains / modules /
+      services / contexts); the platform records it in project-state.yaml as
+      parts_term and uses it as the directory name.
 
   adr:
     path: "{DOCS_ROOT}/architecture/adr/*.md"

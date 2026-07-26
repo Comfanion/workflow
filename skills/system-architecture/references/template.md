@@ -13,7 +13,11 @@ related: [docs/prd.md]                        # cross-links; prevents orphan dup
 
 # {{system}} — System Architecture
 
-> Landscape only. Each service's internals live in `{DOCS_ROOT}/architecture/<service-name>.md` (service-architecture).
+> Write to `{DOCS_ROOT}/architecture.md`. This IS the system architecture — the
+> root document, not one item inside an `architecture/` directory.
+>
+> Each part's own internals live in `{DOCS_ROOT}/<parts term>/<name>/architecture.md`,
+> where `<parts term>` is the word declared below.
 
 ---
 
@@ -22,6 +26,24 @@ related: [docs/prd.md]                        # cross-links; prevents orphan dup
 One paragraph: what the system does, the chosen topology, and why.
 
 **Topology:** monolith | modular monolith | microservices | event-driven (justified in ADR-{{N}})
+
+### How this system divides
+
+| Field | Value |
+|---|---|
+| **Parts term** | {{domains \| modules \| services \| contexts \| components}} |
+
+Fill the row with the word THIS system actually uses for its parts, and use that
+word for the rest of this document. It is a design decision, not a formality: it
+names the directory each part's documents live in
+(`{DOCS_ROOT}/<parts term>/<name>/`), and the platform records it in
+`project-state.yaml`. Leave the row out only when the system has no parts to
+divide into — then this document is the whole architecture and there is no
+per-part layer at all.
+
+A part is one addressable piece of the system that owns its own documents. It is
+not necessarily a service: a modular monolith divides into modules, and one
+domain may contain several services.
 
 ## 2. Context (C4 — Level 1)
 
