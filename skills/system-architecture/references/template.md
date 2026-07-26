@@ -8,7 +8,7 @@ tags: [{{tag}}, {{tag}}]                       # free-form filter labels
 id: SYS-ARCH-001
 version: 1.0
 timestamp: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
-related: [docs/PRD.md]                        # cross-links; prevents orphan duplicates
+related: [docs/prd.md]                        # cross-links; prevents orphan duplicates
 ---
 
 # {{system}} — System Architecture
@@ -152,7 +152,7 @@ required). (Deployment diagram for LARGE+.)
 
 ## 10. References
 
-→ PRD: `{DOCS_ROOT}/PRD.md`
+→ PRD: `{DOCS_ROOT}/prd.md`
 → Requirements: `{DOCS_ROOT}/requirements.md`
 → Per-part architecture: `{DOCS_ROOT}/<parts term>/<name>/architecture.md`, one per
 row of §3 — except the rows whose **Docs** cell points at another repository;

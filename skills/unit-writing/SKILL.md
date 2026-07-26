@@ -1,6 +1,6 @@
 ---
 name: unit-writing
-description: Use when the user wants to document ONE architectural unit — a module, domain, service, or entity — by writing its spec layer: an index, a data model, an API surface, and event schemas. Fires on phrases like "write unit docs", "document the billing module", "spec out the auth domain", "capture the service contract for X", "write the data model for the Order domain", "define the API surface for payments", "create an event schema", "write a unit index / boundaries table", "what does this module own and expose", or "document the User entity". Unit docs are the MEDIUM-and-larger artifact — one unit per folder, one concern per file; for TOY/SMALL projects, skip them and keep the design in the PRD and architecture document. This skill is the **spec layer** of the pipeline: it sits one level below `service-architecture` (which covers a whole service's internals across all its units) and one level above `decomposition` (which cuts documented scope into epics and stories). Do NOT use this skill for: whole-system or whole-service architecture → `service-architecture`; a single endpoint or route design → `api-design`; an isolated database schema with no API or events → `database-design`; backlog breakdown into epics/stories → `decomposition`; or writing the PRD. If a request says "document a service" without naming a specific module/domain/entity, default to `service-architecture`.
+description: Use when the user wants to document ONE architectural unit — a module, domain, service, or entity — by writing its spec layer: an index, a data model, an API surface, and event schemas. Fires on phrases like "write unit docs", "document the billing module", "spec out the auth domain", "capture the service contract for X", "write the data model for the Order domain", "define the API surface for payments", "create an event schema", "write a unit index / boundaries table", "what does this module own and expose", or "document the User entity". Unit docs are the MEDIUM-and-larger artifact — one unit per folder, one concern per file; for TOY/SMALL projects, skip them and keep the design in the PRD and architecture document. This skill is the **spec layer** of the pipeline: it sits one level below `service-architecture` (which covers a whole service's internals across all its units) and one level above `decomposition` (which cuts documented scope into epics and stories). Do NOT use this skill for: whole-system or whole-service architecture → `service-architecture`; a single endpoint or route design → `api-design`, which writes its spec into the `api/` directory this skill locates (this skill owns *where* it lands; that one owns *the contract in it*); designing a schema itself — normalization, constraints, indexing, migrations → `database-design`, which writes its result into the `data-model.md` this skill locates and shapes (this skill owns *where* a data model lives; that one owns *the design in it*); backlog breakdown into epics/stories → `decomposition`; or writing the PRD. If a request says "document a service" without naming a specific module/domain/entity, default to `service-architecture`.
 ---
 
 # Unit Writing
@@ -87,6 +87,28 @@ Each file owns one concern. Keep each within its size budget — the budget is t
 - **Event schemas** (`events/{event-type}.avsc`, ~100 lines each) — one Avro schema per event type.
 
 Reference other units by relative link with a short pointer, e.g. `[identity](../domains/identity/)` or `→ modules/billing`. Relative links keep the docs portable when the tree moves.
+
+## Where a data model or an API spec lives — the one rule
+
+**This section is the single source of truth for both locations. `database-design` and `api-design` point here rather than restating it.**
+
+A data model lives with **whatever owns the tables**; an API spec lives with **whatever owns the endpoints**. The architecture documents already name that owner — the root `{DOCS_ROOT}/architecture.md` assigns each datum and each capability to exactly one part, and each part's `architecture.md` assigns them to exactly one internal piece. Follow that chain to the owner, then:
+
+| The owner is… | Its data model goes in | Its API spec goes in |
+|---------------|------------------------|----------------------|
+| A unit that has unit docs (MEDIUM+) | that unit's `data-model.md` | that unit's `api/{resource}.yaml` |
+| A part, with no unit docs below it (TOY/SMALL) | the **Data Architecture** section of `{DOCS_ROOT}/<parts term>/<name>/architecture.md` | `{DOCS_ROOT}/<parts term>/<name>/api/{resource}.yaml` |
+| The whole system, which does not divide | the **Data Architecture** section of `{DOCS_ROOT}/architecture.md` | `{DOCS_ROOT}/api/{resource}.yaml` |
+
+**Why the second column keeps its own file where the first folds into a section:** a data model is prose and tables, so it reads fine as a section of a larger markdown document. An OpenAPI or GraphQL spec is machine-readable — linters, mock servers, and client generators open it by path — so fencing it inside a `.md` breaks every tool that consumes it. It stays a file at every size; only its parent directory changes.
+
+`.proto` files are the exception to all three rows: gRPC definitions are compiled, not read, so they live in the code tree at `proto/{service}/v1/{service}.proto` and not under `{DOCS_ROOT}` at all.
+
+Three consequences, for both artifacts:
+
+- **`database-design` and `api-design` fill these files; they do not create their own.** Those skills own the *design* activity — normalization, constraints, indexing and migration safety for one; protocol choice, resource naming, status codes, error envelope, pagination, versioning and auth for the other. This skill owns *where the result lands and what shape the file takes*. There is one `data-model.md` and one `api/` directory per owner, and both skills write into those.
+- **A design that spans several owners edits several files, one per owner.** A feature touching three modules' tables produces three edits, not a fourth file describing all three; an endpoint set spanning two modules is two specs, split at the owner boundary. A combined file would give those tables or endpoints a second home and break the one-owner rule the architecture documents rest on.
+- **Never key either by `<area>` or by a bare `{module}` under `{DOCS_ROOT}/architecture/`.** Both are parallel ownership schemes with no owner behind them — the architecture documents assign tables and capabilities to parts and pieces, not to areas, so an area-keyed file has nothing to trace back to.
 
 ## How to write a unit
 

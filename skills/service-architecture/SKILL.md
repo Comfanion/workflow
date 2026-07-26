@@ -19,7 +19,7 @@ The other common failure is designing in a vacuum — picking a fashionable patt
 
 ## Prerequisite: PRD, requirements, and the system architecture
 
-Architecture satisfies requirements, so confirm a validated PRD (`{DOCS_ROOT}/PRD.md`) and requirements (`{DOCS_ROOT}/requirements.md`) exist, and read them. The PRD's project classification sets how deep to go; the NFRs are what every decision must trace to.
+Architecture satisfies requirements, so confirm a validated PRD (`{DOCS_ROOT}/prd.md`) and requirements (`{DOCS_ROOT}/requirements.md`) exist, and read them. The PRD's project classification sets how deep to go; the NFRs are what every decision must trace to.
 
 Then read the root system architecture, `{DOCS_ROOT}/architecture.md`. It is not optional context — it fixes four things you design *within* and must not re-decide: the word for the parts, the capability this part owns, the data it owns, and its edges to sibling parts. Search the codebase and existing docs before re-designing something already settled.
 

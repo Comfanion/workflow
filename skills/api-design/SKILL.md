@@ -1,6 +1,6 @@
 ---
 name: api-design
-description: Use when **designing a SPECIFIC API contract** — one service's or one resource's endpoints, request/response shapes, status codes, error envelope, pagination, on-the-wire versioning, auth, and rate limiting — and producing its machine-readable spec (OpenAPI/Swagger YAML, GraphQL SDL, or `.proto`). Fire when the user wants to "design the API", "write the API contract", "define endpoints", "pick REST vs GraphQL vs gRPC vs WebSocket", "decide status codes / error format / pagination **for an endpoint**", "plan a v1→v2 version bump", "generate an OpenAPI spec", "write a `.proto`", or "design the GraphQL schema". This skill authors the contract artifact (e.g. `docs/architecture/{module}/api/{resource}.yaml`) and the design decisions behind it — protocol choice, naming, error table, auth model. **NOT** for authoring the PROJECT-WIDE API style guide (the canonical response envelope, the shared error-code table, the global rate-limit policy, global URL conventions) — that is `standards-api`; consume those standards here, don't rewrite them. **NOT** for documenting a module's API surface as ONE FILE inside a broader unit-docs folder (index + data model + API + events) — that is `unit-writing`; load this skill when the API contract itself is the deliverable and needs designing, not when it is a section of a module handbook. **NOT** for the internal architecture of the service that exposes the API (module boundaries, layering, tech stack) — that is `service-architecture`. Owns the wire contract only; business logic, data-model internals, and infrastructure live in their own documents.
+description: Use when **designing a SPECIFIC API contract** — one service's or one resource's endpoints, request/response shapes, status codes, error envelope, pagination, on-the-wire versioning, auth, and rate limiting — and producing its machine-readable spec (OpenAPI/Swagger YAML, GraphQL SDL, or `.proto`). Fire when the user wants to "design the API", "write the API contract", "define endpoints", "pick REST vs GraphQL vs gRPC vs WebSocket", "decide status codes / error format / pagination **for an endpoint**", "plan a v1→v2 version bump", "generate an OpenAPI spec", "write a `.proto`", or "design the GraphQL schema". This skill authors the contract artifact (an `api/{resource}.yaml` in the directory of whatever owns those endpoints — `unit-writing` owns that location rule and this skill follows it rather than creating a parallel tree) and the design decisions behind it — protocol choice, naming, error table, auth model. **NOT** for authoring the PROJECT-WIDE API style guide (the canonical response envelope, the shared error-code table, the global rate-limit policy, global URL conventions) — that is `standards-api`; consume those standards here, don't rewrite them. **NOT** for documenting a module's API surface as ONE FILE inside a broader unit-docs folder (index + data model + API + events) — that is `unit-writing`; load this skill when the API contract itself is the deliverable and needs designing, not when it is a section of a module handbook. **NOT** for the internal architecture of the service that exposes the API (module boundaries, layering, tech stack) — that is `service-architecture`. Owns the wire contract only; business logic, data-model internals, and infrastructure live in their own documents.
 ---
 
 # API Design
@@ -108,11 +108,19 @@ Before considering an API design done, confirm:
 
 ## Output
 
-Write the contract where the architecture documents live. `{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if one is set.
+**The location rule is owned by `unit-writing`, in its "Where a data model or an API spec lives" section. Read it and follow it; it is not restated here.** In short: a spec lives with whatever owns the endpoints — the owning unit's `api/` directory where unit docs exist, otherwise the owning part's `api/` directory beside its `architecture.md`, or `{DOCS_ROOT}/api/` when the system does not divide. Follow the ownership chain in `{DOCS_ROOT}/architecture.md` to find the owner.
 
-- OpenAPI: `{DOCS_ROOT}/architecture/{module}/api/{resource}.yaml`
-- GraphQL: `{DOCS_ROOT}/architecture/{module}/api/schema.graphql`
-- gRPC: `proto/{service}/v1/{service}.proto`
+This skill owns the **design activity** — protocol choice, resource naming, status codes, the error envelope, pagination, on-the-wire versioning, auth and rate limiting — and writes its result into that already-owned directory. It does not create a parallel tree, and there is no `{DOCS_ROOT}/architecture/{module}/api/`: a bare module under `architecture/` is not an owner the architecture documents recognise.
+
+Within whichever directory the rule selects, the filenames are:
+
+- OpenAPI: `{resource}.yaml`, one file per resource
+- GraphQL: `schema.graphql`
+- gRPC: `proto/{service}/v1/{service}.proto` — the exception. A `.proto` is compiled, not read, so it lives in the code tree and not under `{DOCS_ROOT}` at all.
+
+An API spanning two owners is two specs, split at the owner boundary — never one combined file, which would give those endpoints a second home.
+
+`{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if one is set.
 
 ## Roles
 

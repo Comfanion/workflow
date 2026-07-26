@@ -11,7 +11,7 @@ Two boundaries keep this skill sharp. First, it defines the *experience*, not th
 
 ## Prerequisite: know what the feature must do
 
-The experience serves requirements, so confirm there's a PRD or feature definition to design against (default `{DOCS_ROOT}/PRD.md`) and read it. If the visual system already exists, read it too (`{DOCS_ROOT}/design/design-system.md`) — its components and tokens are what you compose from, and inventing parallel ones fragments the product. If neither exists for anything beyond a trivial screen, flag it: designing UX against unknown requirements is guesswork.
+The experience serves requirements, so confirm there's a PRD or feature definition to design against (default `{DOCS_ROOT}/prd.md`) and read it. If the visual system already exists, read it too (`{DOCS_ROOT}/design/design-system.md`) — its components and tokens are what you compose from, and inventing parallel ones fragments the product. If neither exists for anything beyond a trivial screen, flag it: designing UX against unknown requirements is guesswork.
 
 `{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if set.
 

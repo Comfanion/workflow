@@ -41,7 +41,7 @@ If neither altitude clears its bar, say so and stop — declining to produce a f
 
 Write when a goal requires more than one part to move: a shared capability several parts depend on, a migration that touches several parts' data, a platform-wide deprecation, or sequencing that only makes sense system-wide (part B can't start its next goal until part A ships a contract).
 
-Prerequisite: a validated PRD (size and MVP/Growth goals must already exist) at `{DOCS_ROOT}/PRD.md`. If `{DOCS_ROOT}/architecture.md` already exists, cross-check goals against the parts inventory it defines — a system roadmap goal should trace to parts that are actually real, not aspirational.
+Prerequisite: a validated PRD (size and MVP/Growth goals must already exist) at `{DOCS_ROOT}/prd.md`. If `{DOCS_ROOT}/architecture.md` already exists, cross-check goals against the parts inventory it defines — a system roadmap goal should trace to parts that are actually real, not aspirational.
 
 Write to `{DOCS_ROOT}/roadmap.md`.
 

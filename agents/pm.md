@@ -61,7 +61,7 @@ Write technical documentation in English (translations live under `{DOCS_ROOT}/t
 
 ## Output
 
-- `{DOCS_ROOT}/PRD.md`
+- `{DOCS_ROOT}/prd.md`
 - `{DOCS_ROOT}/sprint-artifacts/backlog/epic-*.md`
 - `{DOCS_ROOT}/sprint-artifacts/sprint-N/stories/story-*.md`
 - `{DOCS_ROOT}/translations/` (translations)

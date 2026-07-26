@@ -11,7 +11,7 @@ The boundary that keeps this skill clean: it defines the *system*, not any one *
 
 ## Prerequisite: brand and product context
 
-A visual system encodes a brand and product context, so before defining tokens, gather whatever brand direction, existing styles, or product constraints exist (read the PRD if there is one, default `{DOCS_ROOT}/PRD.md`). If a system already exists, read it and evolve it — don't fork a parallel one, because two design systems is worse than one imperfect one.
+A visual system encodes a brand and product context, so before defining tokens, gather whatever brand direction, existing styles, or product constraints exist (read the PRD if there is one, default `{DOCS_ROOT}/prd.md`). If a system already exists, read it and evolve it — don't fork a parallel one, because two design systems is worse than one imperfect one.
 
 `{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if set.
 

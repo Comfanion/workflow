@@ -236,7 +236,7 @@ flows:
             input:
               - "{DOCS_ROOT}/requirements.md"
             output:
-              - "{DOCS_ROOT}/PRD.md"
+              - "{DOCS_ROOT}/prd.md"
           validation:
             skill: prd-writing
             checklist: skills/prd-writing/references/checklist.md
@@ -268,7 +268,7 @@ flows:
             - roadmap
           artifacts:
             input:
-              - "{DOCS_ROOT}/PRD.md"
+              - "{DOCS_ROOT}/prd.md"
             output:
               - "{DOCS_ROOT}/roadmap.md"
           next: architecture
@@ -300,7 +300,7 @@ flows:
             - release-engineering
           artifacts:
             input:
-              - "{DOCS_ROOT}/PRD.md"
+              - "{DOCS_ROOT}/prd.md"
             output:
               - "{DOCS_ROOT}/architecture.md      # THE system architecture — the root document, at every size"
               - "{DOCS_ROOT}/<parts term>/<name>/architecture.md   # one per part, only if this system divides; <parts term> is the word the architecture declares (domains/modules/services/...)"
@@ -361,11 +361,13 @@ flows:
           artifacts:
             input:
               - "{DOCS_ROOT}/architecture.md"
-              - "{DOCS_ROOT}/PRD.md"
+              - "{DOCS_ROOT}/prd.md"
             output:
               - "{DOCS_ROOT}/ops/ci-cd/*.md"
               - "{DOCS_ROOT}/ops/environments/*.md"
               - "{DOCS_ROOT}/ops/runbooks/*.md"
+              - "{DOCS_ROOT}/ops/infrastructure.md          # the system ships as ONE unit"
+              - "{DOCS_ROOT}/<parts term>/<name>/infrastructure.md   # one per SEPARATELY DEPLOYED part"
           next: design
 
         - &design
@@ -378,7 +380,7 @@ flows:
             - design-system
           artifacts:
             input:
-              - "{DOCS_ROOT}/PRD.md"
+              - "{DOCS_ROOT}/prd.md"
               - "{DOCS_ROOT}/architecture.md"
             output:
               - "{DOCS_ROOT}/design/ux-flows.md"
@@ -397,7 +399,7 @@ flows:
             - release-engineering
           artifacts:
             input:
-              - "{DOCS_ROOT}/PRD.md"
+              - "{DOCS_ROOT}/prd.md"
               - "{DOCS_ROOT}/architecture.md"
             output:
               - "{DOCS_ROOT}/backlog/epic-*.md"
@@ -562,7 +564,7 @@ flows:
           input:
             - "{DOCS_ROOT}/requirements.md"
           output:
-            - "{DOCS_ROOT}/PRD.md"
+            - "{DOCS_ROOT}/prd.md"
             - "project-state.yaml   # flow: analysis, current_phase: prd, prd_ref: <PRD path>, last_session: analysis segment complete"
 
   # ===========================================================================
@@ -577,7 +579,7 @@ flows:
   planning:
     description: >
       Second third of greenfield. Answers "how, in what order, to what
-      standard". Entry precondition (observable): "{DOCS_ROOT}/PRD.md"
+      standard". Entry precondition (observable): "{DOCS_ROOT}/prd.md"
       exists AND project-state.yaml's `prd_ref` points at it — produced by
       the analysis segment (or by any prior run that left a valid PRD).
       Runs system-roadmap (optional) → architecture (system-architecture +
@@ -598,7 +600,7 @@ flows:
         next: null                     # end of segment (greenfield continues to implementation)
         artifacts:
           input:
-            - "{DOCS_ROOT}/PRD.md"
+            - "{DOCS_ROOT}/prd.md"
             - "{DOCS_ROOT}/architecture.md"
           output:
             - "{DOCS_ROOT}/backlog/epic-*.md"
@@ -971,7 +973,7 @@ artifacts:
     template: skills/requirements-gathering/references/template.md
 
   prd:
-    path: "{DOCS_ROOT}/PRD.md"
+    path: "{DOCS_ROOT}/prd.md"
     template: skills/prd-writing/references/template.md
 
   prd-qa:
@@ -1006,6 +1008,48 @@ artifacts:
   adr:
     path: "{DOCS_ROOT}/architecture/adr/*.md"
     template: skills/adr-writing/references/template.md
+
+  # One document per DEPLOYABLE, never per part. A module inside a modular
+  # monolith has no cluster, image, ingress or rollback of its own, so it gets
+  # no file — the parts inventory's "Deployed" column in the system
+  # architecture is what decides. See skills/service-deployment.
+  # The substrate everything runs ON — one per system, written once and read
+  # during incidents. Distinct from `infrastructure` below, which is ONE
+  # deployable's position in that substrate: one describes the ground, the
+  # other a thing standing on it. It lives in ops/ and not beside the system
+  # architecture because a landscape is a design decision verified against
+  # requirements, while a substrate is an observed fact verified against
+  # cluster and CI config — being a counterpart to a document is not a reason
+  # to sit next to it.
+  platform-infrastructure:
+    path: "{DOCS_ROOT}/ops/platform-infrastructure.md"
+    template: skills/platform-infrastructure/references/template.md
+    note: skip when there is one deployable and no substrate beyond its own hosting
+
+  infrastructure:
+    path: "{DOCS_ROOT}/ops/infrastructure.md"
+    template: skills/service-deployment/references/template.md
+    note: the system ships as one unit — one document for the whole system
+
+  part-infrastructure:
+    path: "{DOCS_ROOT}/<parts term>/<name>/infrastructure.md"
+    template: skills/service-deployment/references/template.md
+    note: >
+      One per part that is deployed SEPARATELY, beside that part's
+      architecture.md and in whichever repository holds it. A part shipping
+      inside a larger deployable is carried by that deployable's document.
+
+  # One data model per owner, in the owner's own directory — the rule lives in
+  # skills/unit-writing ("Where a data model lives"). database-design owns the
+  # design activity and writes INTO this file; unit-writing owns where it lands
+  # and what shape it takes. A model spanning several owners is several edits,
+  # never a combined file: a shared file would give the same tables a second
+  # home and break the one-owner-per-datum rule both architecture documents
+  # rest on. Below unit altitude (TOY/SMALL) it is a section of the owning
+  # part's architecture.md, not a file.
+  data-model:
+    path: "{DOCS_ROOT}/units/<name>/data-model.md"
+    template: skills/unit-writing/references/templates/data-model.md
 
   design:
     path: "{DOCS_ROOT}/design/ux-flows.md"

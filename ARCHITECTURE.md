@@ -329,7 +329,7 @@ Examples of `references/` payloads:
 The agents and skills above produce a chain of artifacts under `{DOCS_ROOT}` (default
 `docs/`).
 
-`{DOCS_ROOT}/requirements.md`, `{DOCS_ROOT}/PRD.md` and `{DOCS_ROOT}/architecture.md`
+`{DOCS_ROOT}/requirements.md`, `{DOCS_ROOT}/prd.md` and `{DOCS_ROOT}/architecture.md`
 are the root documents — the entry point to a project at every size, and what every
 later phase reads first. What grows with size is the layer on top: the system divides
 into parts, and `<parts term>` is the word THAT project declares for them (domains,
@@ -344,7 +344,7 @@ repository. That is an axis independent of the decomposition: see
 ```
 research          → {DOCS_ROOT}/research/...        (researcher + research-methodology)
 requirements      → {DOCS_ROOT}/requirements.md     (analyst + requirements-gathering)
-prd               → {DOCS_ROOT}/PRD.md              (pm + prd-writing)
+prd               → {DOCS_ROOT}/prd.md              (pm + prd-writing)
 system arch       → {DOCS_ROOT}/architecture.md     (architect + system-architecture — THE system architecture, at every size)
 part arch         → {DOCS_ROOT}/<parts term>/<name>/architecture.md (architect + service-architecture + adr-writing — one per part, only if the system divides)
 delivery design   → {DOCS_ROOT}/ops/ci-cd|environments|runbooks/*.md (devops + release-engineering, optional — plan how it ships)

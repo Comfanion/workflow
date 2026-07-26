@@ -59,7 +59,7 @@ related: []                                    # cross-links; e.g. the doc/ADR i
 |----------|----------------|------------|
 | {DOCS_ROOT}/architecture.md | Modify | [deltas/architecture.md](./deltas/architecture.md) |
 | {DOCS_ROOT}/prd.md | Modify | [deltas/prd.md](./deltas/prd.md) |
-| {DOCS_ROOT}/architecture/[module]/architecture.md | New | - |
+| `{DOCS_ROOT}/<parts term>/[name]/architecture.md` | New | - |
 
 ### Modules Affected
 

@@ -11,7 +11,7 @@ id: ROADMAP-{{SYSTEM or part-slug}}-001
 version: 1.0
 timestamp: {{YYYY-MM-DDThh:mmZ}}                # OKF timestamp — last meaningful change
 author: {{author}}
-related: [docs/PRD.md]                          # cross-links; prevents orphan duplicates
+related: [docs/prd.md]                          # cross-links; prevents orphan duplicates
 ---
 
 # {{project}} — {{Altitude}} Roadmap
@@ -98,7 +98,7 @@ Why: 3 services (architecture.md); catalog cannot start its search-index goal un
 
 ## References
 
-→ **PRD:** `{DOCS_ROOT}/PRD.md`
+→ **PRD:** `{DOCS_ROOT}/prd.md`
 → **System architecture** (both altitudes): `{DOCS_ROOT}/architecture.md`
 → **This part's architecture** (part altitude): `{DOCS_ROOT}/<parts term>/<name>/architecture.md`
 → **The system roadmap** (part altitude): `{DOCS_ROOT}/roadmap.md`

@@ -27,7 +27,7 @@ For the system landscape itself (`{DOCS_ROOT}/architecture.md`), use
 ### Metadata
 - [ ] Version number present
 - [ ] Status clearly indicated
-- [ ] Link to `{DOCS_ROOT}/PRD.md` present
+- [ ] Link to `{DOCS_ROOT}/prd.md` present
 - [ ] Link to `{DOCS_ROOT}/architecture.md` (the system architecture) present — and the part appears in its inventory
 
 ## PRD Alignment

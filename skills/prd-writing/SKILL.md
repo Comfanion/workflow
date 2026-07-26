@@ -58,7 +58,7 @@ This is the mandatory first section of the PRD. The size you pick sets the depth
 3. Fill every `{{placeholder}}`. Remove sections that genuinely don't apply (e.g. the AI-specific section for a non-AI product), rather than leaving them empty.
 4. Make every goal measurable. "Improve UX" gives nobody a target; "reduce checkout abandonment from 40% to 25%" does.
 5. Make non-goals explicit. If mobile is out of scope, write it — an absent non-goal reads as "build it".
-6. Write the PRD to `{DOCS_ROOT}/PRD.md`.
+6. Write the PRD to `{DOCS_ROOT}/prd.md`.
 
 `{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if one is set.
 

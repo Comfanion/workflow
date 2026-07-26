@@ -8,7 +8,7 @@ tags: [{{tag}}, {{tag}}]                       # free-form filter labels (e.g. c
 id: ARCH-001
 version: 1.0
 timestamp: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
-related: [docs/PRD.md, docs/architecture.md]  # cross-links; surfaces siblings, prevents orphan duplicates
+related: [docs/prd.md, docs/architecture.md]  # cross-links; surfaces siblings, prevents orphan duplicates
 ---
 
 # {{part}} — Architecture
@@ -249,7 +249,7 @@ exception type, error value, or result variant.
 
 ## References
 
-→ PRD: `{DOCS_ROOT}/PRD.md`
+→ PRD: `{DOCS_ROOT}/prd.md`
 → Requirements: `{DOCS_ROOT}/requirements.md`
 → System architecture: `{DOCS_ROOT}/architecture.md`
 → ADRs: `{DOCS_ROOT}/architecture/adr/`

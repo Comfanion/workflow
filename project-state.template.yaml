@@ -74,7 +74,7 @@ parts: []
   #       repo: billing-svc  # documented in its own repository, next to its code
   #     - name: ledger       # no repo of its own: stays with billing, nested under it
 
-prd_ref: docs/PRD.md
+prd_ref: docs/prd.md
 arch_ref: docs/architecture.md
 standards_index: docs/standards/INDEX.md  # null until authored
 

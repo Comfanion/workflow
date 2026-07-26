@@ -14,8 +14,10 @@ related: []                                    # cross-links; prevents orphan du
 
 **Governing ADR(s):** {{ADR-NNN link, or "—"}}
 
-<!-- PLATFORM infra — the shared substrate every service runs on. Lives where the
-     project keeps system docs. Operations only — NOT the language/framework stack.
+<!-- PLATFORM infra — the shared substrate every deployable runs on. Lives at
+     {DOCS_ROOT}/ops/platform-infrastructure.md. NOT the same file as
+     {DOCS_ROOT}/ops/infrastructure.md, which is one deployable's own position in
+     this substrate. Operations only — NOT the language/framework stack.
      Mark current vs planned. Never invent operational facts — TBD instead. -->
 
 > {{One paragraph: what this covers and the source of truth (infra repo, CI/CD config).}}
@@ -92,7 +94,7 @@ related: []                                    # cross-links; prevents orphan du
 
 ## Common Rules
 
-1. {{e.g. every service owns its own database — no shared DB across services}}.
+1. {{e.g. every separately deployed part owns its own database — no shared DB across deployables}}.
 2. {{e.g. secrets only via the secret store, never in images or env files}}.
 3. {{e.g. every deploy must have a tested rollback}}.
 

@@ -59,7 +59,7 @@ Justify the chosen topology with a system-level ADR (`adr-writing`). "We used mi
 
 ## Prerequisite: PRD and requirements first
 
-Confirm a validated PRD (`{DOCS_ROOT}/PRD.md`) and requirements (`{DOCS_ROOT}/requirements.md`) exist, and read them. `{DOCS_ROOT}` defaults to `docs/`; honor the project's configured docs location if one is set.
+Confirm a validated PRD (`{DOCS_ROOT}/prd.md`) and requirements (`{DOCS_ROOT}/requirements.md`) exist, and read them. `{DOCS_ROOT}` defaults to `docs/`; honor the project's configured docs location if one is set.
 
 The shape of the system is driven by the NFRs above all — independent scaling, team autonomy, fault isolation, and data-sovereignty requirements are what justify separately deployed parts. If none of those pressures exist, the right answer is often one part, and you should say so rather than inventing distribution.
 
