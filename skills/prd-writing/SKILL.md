@@ -30,7 +30,7 @@ If you catch yourself writing "Phase 1: build the skeleton" or "first we impleme
 
 ## Prerequisite: requirements first
 
-Detailed requirements are the source of truth the PRD summarizes. Before writing, check whether a requirements document exists (default `{DOCS_ROOT}/requirements/requirements.md`).
+Detailed requirements are the source of truth the PRD summarizes. Before writing, check whether a requirements document exists (default `{DOCS_ROOT}/requirements.md`).
 
 - **If it exists** — read it. Use it for the Requirements Summary: count functional requirements by domain and priority, count non-functional requirements by category.
 - **If it does not exist** — for anything larger than a trivial change, gather requirements first (see the `requirements-gathering` skill). For a tiny change where requirements are obvious and unambiguous, you may capture them inline in the PRD and note that you did so.
@@ -58,7 +58,7 @@ This is the mandatory first section of the PRD. The size you pick sets the depth
 3. Fill every `{{placeholder}}`. Remove sections that genuinely don't apply (e.g. the AI-specific section for a non-AI product), rather than leaving them empty.
 4. Make every goal measurable. "Improve UX" gives nobody a target; "reduce checkout abandonment from 40% to 25%" does.
 5. Make non-goals explicit. If mobile is out of scope, write it — an absent non-goal reads as "build it".
-6. Write the PRD to `{DOCS_ROOT}/prds/<feature-slug>/PRD.md`.
+6. Write the PRD to `{DOCS_ROOT}/PRD.md`.
 
 `{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if one is set.
 

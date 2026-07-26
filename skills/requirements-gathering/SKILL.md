@@ -7,7 +7,7 @@ description: Use when gathering, eliciting, collecting, refining, writing, revie
 
 Requirements are the source of truth for *what the system must do*. The PRD summarizes them, the architecture satisfies them, and tests verify them — so an ambiguous or untestable requirement poisons every artifact downstream. The whole job here is to turn fuzzy stakeholder needs into statements that are atomic, measurable, testable, and traceable.
 
-Output: `{DOCS_ROOT}/requirements/requirements.md`.
+Output: `{DOCS_ROOT}/requirements.md`.
 
 ## What makes a good requirement
 

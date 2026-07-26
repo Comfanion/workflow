@@ -327,14 +327,26 @@ Examples of `references/` payloads:
 ## Artifacts Produced
 
 The agents and skills above produce a chain of artifacts under `{DOCS_ROOT}` (default
-`docs/`):
+`docs/`).
+
+`{DOCS_ROOT}/requirements.md`, `{DOCS_ROOT}/PRD.md` and `{DOCS_ROOT}/architecture.md`
+are the root documents — the entry point to a project at every size, and what every
+later phase reads first. What grows with size is the layer on top: the system divides
+into parts, and `<parts term>` is the word THAT project declares for them (domains,
+modules, services, contexts). The platform records the word and lays the documents out
+under it; it never picks one.
+
+A part's documents may live in a different **repository** than its parent's — a service
+documented next to its own code, while the system level lives in a documentation
+repository. That is an axis independent of the decomposition: see
+`project-state.template.yaml`'s `repos:` and `parts:`.
 
 ```
 research          → {DOCS_ROOT}/research/...        (researcher + research-methodology)
-requirements      → {DOCS_ROOT}/requirements/...    (analyst + requirements-gathering)
-prd               → {DOCS_ROOT}/prds/<slug>/PRD.md    (pm + prd-writing)
-system arch       → {DOCS_ROOT}/architecture/system.md (architect + system-architecture, multi-service only)
-service arch      → {DOCS_ROOT}/architecture.md or architecture/<service>.md (architect + service-architecture + adr-writing)
+requirements      → {DOCS_ROOT}/requirements.md     (analyst + requirements-gathering)
+prd               → {DOCS_ROOT}/PRD.md              (pm + prd-writing)
+system arch       → {DOCS_ROOT}/architecture.md     (architect + system-architecture — THE system architecture, at every size)
+part arch         → {DOCS_ROOT}/<parts term>/<name>/architecture.md (architect + service-architecture + adr-writing — one per part, only if the system divides)
 delivery design   → {DOCS_ROOT}/ops/ci-cd|environments|runbooks/*.md (devops + release-engineering, optional — plan how it ships)
 design            → {DOCS_ROOT}/design/...            (designer + ux-design/design-system)
 epics/stories     → {DOCS_ROOT}/backlog/...          (pm + decomposition)

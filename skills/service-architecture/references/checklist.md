@@ -1,33 +1,41 @@
-# Architecture Validation Checklist
+# Part Architecture Validation Checklist
 
-Use this checklist to validate architecture before proceeding to epic/story creation.
+Use this checklist to validate ONE part's architecture document
+(`{DOCS_ROOT}/<parts term>/<name>/architecture.md`) before proceeding to
+epic/story creation. "Part" below means whatever the system architecture
+declared its parts to be — domain, module, service, context. "Piece" means the
+internal divisions inside this part.
+
+For the system landscape itself (`{DOCS_ROOT}/architecture.md`), use
+`skills/system-architecture/references/checklist.md` instead.
 
 ## Structure Completeness
 
 ### Required Sections
 - [ ] Executive Summary / Overview
-- [ ] System Context (C4 Level 1)
+- [ ] Context (C4 Level 1) — sibling parts and external systems this part touches
 - [ ] Container Diagram (C4 Level 2)
-- [ ] Component Diagrams (C4 Level 3) for key modules
+- [ ] Component Diagrams (C4 Level 3) for key pieces
 - [ ] Data Model / Schema Design
-- [ ] API Contracts
+- [ ] API Contracts — the exported interface, whichever form it takes
 - [ ] Event Schemas (if event-driven)
 - [ ] Integration Architecture
 - [ ] Security Architecture
-- [ ] Deployment Architecture
+- [ ] Deployment Architecture — for a part deployed with the rest of the system, one line saying so is a complete answer
 - [ ] ADRs for key decisions
 
 ### Metadata
 - [ ] Version number present
 - [ ] Status clearly indicated
-- [ ] Links to PRD present
+- [ ] Link to `{DOCS_ROOT}/PRD.md` present
+- [ ] Link to `{DOCS_ROOT}/architecture.md` (the system architecture) present — and the part appears in its inventory
 
 ## PRD Alignment
 
 ### Functional Requirements Coverage
-- [ ] All P0 FRs have architectural support
+- [ ] All P0 FRs this part owns have architectural support
 - [ ] All P1 FRs considered in design
-- [ ] FR → Module mapping documented
+- [ ] FR → internal piece mapping documented
 
 ### Non-Functional Requirements
 
@@ -44,7 +52,7 @@ Use this checklist to validate architecture before proceeding to epic/story crea
 - [ ] Secrets management addressed
 
 #### Scalability
-- [ ] Horizontal scaling approach defined
+- [ ] Scaling approach defined — horizontal for a separately deployed part; for a part inside a shared deployable, whether it scales with the whole and what would force it out into its own unit
 - [ ] Stateless design where appropriate
 - [ ] Database scaling strategy
 
@@ -56,21 +64,22 @@ Use this checklist to validate architecture before proceeding to epic/story crea
 ## Design Quality
 
 ### Architecture Patterns
-- [ ] Chosen pattern documented (Layered, Hexagonal, Clean, Microservices, etc.)
+- [ ] Chosen internal pattern documented (Layered, Hexagonal, Clean, Vertical Slices, etc.) — the monolith-vs-services topology is not decided here, it is decided in `{DOCS_ROOT}/architecture.md`
 - [ ] Pattern choice justified with ADR
 - [ ] Consistent pattern application
 
-### Module Design
-- [ ] Clear module boundaries
-- [ ] Single responsibility per module
+### Internal Piece Design
+- [ ] Clear boundaries between the pieces
+- [ ] Single responsibility per piece
 - [ ] Dependencies are explicit
-- [ ] No circular dependencies
+- [ ] No circular dependencies (hard FAIL — the pieces cannot be built or tested independently)
+- [ ] Each piece owns its tables; no piece writes another's, even in a shared database
 
 ### Interface Design
-- [ ] APIs follow REST/gRPC best practices
-- [ ] Versioning strategy defined
+- [ ] The exported interface is named and stable — REST/gRPC where a network API is exposed; the public package/interface where this part is reached in-process
+- [ ] Network-API checks (skip where nothing is exposed over a network): REST/gRPC conventions followed, pagination/filtering for list endpoints
+- [ ] Versioning strategy defined — wire versioning for a network API, or the compatibility rule for changing an in-process interface
 - [ ] Error handling standardized
-- [ ] Pagination/filtering for lists
 
 ### Data Design
 - [ ] Data model normalized appropriately
@@ -80,16 +89,17 @@ Use this checklist to validate architecture before proceeding to epic/story crea
 
 ## Integration Check
 
-### External Systems
+### Outside this part
 - [ ] All integrations from PRD addressed
+- [ ] Every edge to a sibling part matches the contract fixed in `{DOCS_ROOT}/architecture.md` — this document references it, does not redefine it
 - [ ] Integration patterns defined (sync/async)
-- [ ] Error handling for external calls
-- [ ] Retry/circuit breaker strategies
+- [ ] Error handling for calls that leave this part
+- [ ] Retry/circuit breaker strategies — required for every call that crosses a network; not applicable to in-process calls, where the error contract stands in their place
 
-### Internal Communication
-- [ ] Inter-module communication defined
+### Inside this part
+- [ ] Communication between pieces defined, and its mechanism named (direct call, in-process event, network call)
 - [ ] Event contracts documented (if event-driven)
-- [ ] Consistency strategy (eventual vs strong)
+- [ ] Consistency strategy (eventual vs strong) — "one database transaction" is a complete answer for pieces in one deployable
 
 ## Standards Alignment
 
@@ -128,7 +138,7 @@ Use this checklist to validate architecture before proceeding to epic/story crea
 ## Implementation Readiness
 
 ### Developer Clarity
-- [ ] Module boundaries clear enough for parallel development
+- [ ] Boundaries between pieces clear enough for parallel development
 - [ ] Interfaces defined enough to code against
 - [ ] Dependencies documented for implementation order
 

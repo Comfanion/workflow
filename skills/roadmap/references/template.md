@@ -2,16 +2,16 @@
 type: roadmap                                 # controlled vocab — primary filter for agents
 title: "{{project}} — {{Altitude}} Roadmap"
 description: {{one line — what horizon this roadmap covers and for what altitude}}
-altitude: {{system|service}}                   # system = cross-service goals; service = one service's own goals
-service: {{service-name or blank at system altitude}}
-domain: {{product/domain name}}                # dedup axis: one roadmap per altitude+service
+altitude: {{system|part}}                      # system = cross-part goals; part = one part's own goals
+part: {{part-name, or blank at system altitude}}
+domain: {{product/domain name}}                # dedup axis: one roadmap per altitude+part
 status: draft                                  # draft | approved | deprecated | superseded
 tags: [{{tag}}, {{tag}}]
-id: ROADMAP-{{SYSTEM or service-slug}}-001
+id: ROADMAP-{{SYSTEM or part-slug}}-001
 version: 1.0
 timestamp: {{YYYY-MM-DDThh:mmZ}}                # OKF timestamp — last meaningful change
 author: {{author}}
-related: [docs/prds/{{slug}}/PRD.md]            # cross-links; prevents orphan duplicates
+related: [docs/PRD.md]                          # cross-links; prevents orphan duplicates
 ---
 
 # {{project}} — {{Altitude}} Roadmap
@@ -22,17 +22,21 @@ related: [docs/prds/{{slug}}/PRD.md]            # cross-links; prevents orphan d
 
 > **Purpose:** States the size this roadmap was written under, and why this altitude applies.
 > See the size table in `roadmap` SKILL.md for the size → altitude mapping.
+>
+> Replace "part" below with the word `{DOCS_ROOT}/architecture.md` declared in its
+> **Parts term** row — module, domain, service, context — here and everywhere else
+> in this file.
 
 | Attribute | Value |
 |-----------|-------|
 | **Size** (from PRD) | {{size}} |
-| **Altitude** | {{system — cross-service goals \| service — one service's goals}} |
-| **Owning service** (service altitude only) | {{service-name}} |
-| **Why this altitude applies** | {{one line — e.g. "3 independently deployable services (see architecture/system.md)" or "service carries goals beyond its current PRD"}} |
+| **Altitude** | {{system — cross-part goals \| part — one part's goals}} |
+| **Owning part** (part altitude only) | {{part-name}} |
+| **Why this altitude applies** | {{one line — e.g. "3 modules (see architecture.md); the goal needs two of them to move" or "this part carries goals beyond its current PRD"}} |
 
-<!-- e.g. (system altitude)
-Size: medium | Altitude: system | Owning service: (spans orders, catalog, notifications)
-Why: 3 services (architecture/system.md); catalog cannot start its search-index goal until orders ships the OrderPlaced contract.
+<!-- e.g. (system altitude, a system that declared its parts term as "services")
+Size: medium | Altitude: system | Owning part: (spans orders, catalog, notifications)
+Why: 3 services (architecture.md); catalog cannot start its search-index goal until orders ships the OrderPlaced contract.
 -->
 
 ---
@@ -41,21 +45,21 @@ Why: 3 services (architecture/system.md); catalog cannot start its search-index 
 
 > Every row must be measurable and dated to a release or milestone. An undated aspiration belongs in the PRD's vision, not here.
 
-| Goal | Measure | Target Release/Milestone | Owning Service |
-|------|---------|---------------------------|-----------------|
-| {{goal_1}} | {{how success is measured}} | {{release or milestone}} | {{service, or blank if system-wide}} |
-| {{goal_2}} | {{how success is measured}} | {{release or milestone}} | {{service, or blank if system-wide}} |
+| Goal | Measure | Target Release/Milestone | Owning part |
+|------|---------|---------------------------|--------------|
+| {{goal_1}} | {{how success is measured}} | {{release or milestone}} | {{part, or blank if system-wide}} |
+| {{goal_2}} | {{how success is measured}} | {{release or milestone}} | {{part, or blank if system-wide}} |
 
 <!-- e.g. (system altitude)
-| Goal | Measure | Target Release/Milestone | Owning Service |
-|------|---------|---------------------------|-----------------|
+| Goal | Measure | Target Release/Milestone | Owning part |
+|------|---------|---------------------------|--------------|
 | Event-driven order notifications | OrderPlaced consumed by notifications with < 1s p95 lag | v1.2 | (orders, notifications) |
 | Search index migration off catalog DB | catalog reads no longer hit search tables directly | v1.4 | catalog |
 -->
 
-<!-- e.g. (service altitude — "catalog")
-| Goal | Measure | Target Release/Milestone | Owning Service |
-|------|---------|---------------------------|-----------------|
+<!-- e.g. (part altitude — the "catalog" part)
+| Goal | Measure | Target Release/Milestone | Owning part |
+|------|---------|---------------------------|--------------|
 | Retire legacy XML feed ingestion | 0 XML-format imports in production logs | v2.0 | catalog |
 | Sub-100ms category lookup | p95 category lookup latency < 100ms | Q3 milestone | catalog |
 -->
@@ -94,9 +98,10 @@ Why: 3 services (architecture/system.md); catalog cannot start its search-index 
 
 ## References
 
-→ **PRD:** `{DOCS_ROOT}/prds/<slug>/PRD.md`
-→ **System architecture** (system altitude): `{DOCS_ROOT}/architecture/system.md`
-→ **Service architecture** (service altitude): `{DOCS_ROOT}/architecture/<service>.md`
+→ **PRD:** `{DOCS_ROOT}/PRD.md`
+→ **System architecture** (both altitudes): `{DOCS_ROOT}/architecture.md`
+→ **This part's architecture** (part altitude): `{DOCS_ROOT}/<parts term>/<name>/architecture.md`
+→ **The system roadmap** (part altitude): `{DOCS_ROOT}/roadmap.md`
 
 ---
 

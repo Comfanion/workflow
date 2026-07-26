@@ -50,4 +50,4 @@ Write technical documentation in English (translations live under `{DOCS_ROOT}/t
 
 ## Output
 
-`{DOCS_ROOT}/requirements/requirements.md`
+`{DOCS_ROOT}/requirements.md`

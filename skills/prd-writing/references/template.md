@@ -258,7 +258,7 @@ Key user flows:
 
 > **Source of Truth:** All detailed Functional and Non-Functional Requirements are maintained in `requirements.md`.
 
-→ **Requirements Document:** `{DOCS_ROOT}/requirements/requirements.md`
+→ **Requirements Document:** `{DOCS_ROOT}/requirements.md`
 
 ### Requirements Summary
 
@@ -317,7 +317,7 @@ Key user flows:
 
 ## References
 
-→ **Requirements (Source of Truth for FR/NFR):** `{DOCS_ROOT}/requirements/requirements.md`  
+→ **Requirements (Source of Truth for FR/NFR):** `{DOCS_ROOT}/requirements.md`  
 → **Architecture:** `{DOCS_ROOT}/architecture.md`  
 → **Standards:** `{DOCS_ROOT}/standards/README.md` (index — links to coding, testing, security, performance, api, database, git, temporary-decisions)
 

@@ -23,4 +23,4 @@ During `requirements`, for any feature touching authentication, authorization, P
 - Tie each to the asset or threat it protects, so design and review can trace it.
 
 ## Output
-A **Security** section in `{DOCS_ROOT}/requirements/requirements.md` (or its own file): abuse cases, security NFRs, compliance obligations, each with testable acceptance criteria. Feeds `threat-modeling` (design) and `review-security` (code).
+A **Security** section in `{DOCS_ROOT}/requirements.md` (or its own file): abuse cases, security NFRs, compliance obligations, each with testable acceptance criteria. Feeds `threat-modeling` (design) and `review-security` (code).

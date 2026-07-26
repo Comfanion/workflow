@@ -56,6 +56,7 @@ created: {{YYYY-MM-DD}}
 ## References
 
 ```
-→ Architecture: {DOCS_ROOT}/architecture.md
-→ Related: modules/{{related}}/ or services/{{related}}/
+→ Part this unit belongs to: {DOCS_ROOT}/<parts term>/{{part}}/architecture.md
+→ System architecture: {DOCS_ROOT}/architecture.md
+→ Related units: /docs/units/modules/{{related}}/ or /docs/units/domains/{{related}}/
 ```

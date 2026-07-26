@@ -1,27 +1,44 @@
 ---
 type: service-architecture                    # controlled vocab — primary filter for agents
-title: {{project}} — Architecture
-description: {{one line — what this service is and why it exists}}
-domain: {{primary domain/module this service owns}}   # dedup axis: one service-architecture per domain
+title: {{part}} — Architecture
+description: {{one line — what this part is and why it exists}}
+domain: {{the capability this part owns}}     # dedup axis: one architecture document per part
 status: draft                                 # draft | approved | deprecated | superseded
 tags: [{{tag}}, {{tag}}]                       # free-form filter labels (e.g. catalog, payments)
 id: ARCH-001
 version: 1.0
 timestamp: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
-related: [docs/prd.md, docs/architecture.md]  # cross-links; surfaces siblings, prevents orphan duplicates
+related: [docs/PRD.md, docs/architecture.md]  # cross-links; surfaces siblings, prevents orphan duplicates
 ---
 
-# {{project}} — Architecture
+# {{part}} — Architecture
+
+> This is ONE part's internals. Write it to
+> `{DOCS_ROOT}/<parts term>/{{part}}/architecture.md`, where `<parts term>` is
+> the word the system architecture declared (`{DOCS_ROOT}/architecture.md`, §1) —
+> `modules`, `domains`, `services`, `contexts`. Use that same word throughout
+> this document instead of "service".
+>
+> If this part's code lives in its own repository, this document lives there,
+> next to that code, at the same path under that repository's `{DOCS_ROOT}` —
+> and the system architecture's inventory row points at it. Being in another
+> repository does not change the part's level in the system.
+>
+> The system architecture is what constrains this document: the capability this
+> part owns, the data it owns, and its edges to other parts are decided there.
+> Read it first and design inside those boundaries; do not re-decide them here.
 
 ## Executive Summary
 
-{{project}} is a {{type}} for {{purpose}}. The system handles {{core_capabilities}}.
+{{part}} is a {{type}} for {{purpose}}. It handles {{core_capabilities}}.
 
 **Architecture Pattern:** {{pattern}} — {{why_this_pattern}}
 
-**Key Domains:**
-1. **{{domain_1}}** ({{modules_count}} modules) — {{description}}
-2. **{{domain_2}}** ({{modules_count}} modules) — {{description}}
+**Internal structure** — how this part divides inside (use this part's own word for
+its pieces; nesting is recursive and its internal pieces need not share the
+system's parts term):
+1. **{{group_1}}** ({{N}} {{pieces}}) — {{description}}
+2. **{{group_2}}** ({{N}} {{pieces}}) — {{description}}
 
 **Critical Business Rules:**
 - {{rule_1}}
@@ -34,9 +51,9 @@ related: [docs/prd.md, docs/architecture.md]  # cross-links; surfaces siblings, 
 <!-- e.g.
 TaskFlow is a task management platform for distributed teams.
 
-**Architecture Pattern:** Modular Monolith — enables independent scaling while keeping deployment simple (pattern chosen based on team size and scale requirements)
+**Architecture Pattern:** Modular Monolith — one deployable, hard internal boundaries; no requirement yet asks for parts that scale or fail separately
 
-**Key Domains:**
+**Internal structure:**
 1. **Task Domain** (2 modules) — Task CRUD, assignments, status workflow
 2. **Team Domain** (2 modules) — Users, roles, permissions
 
@@ -52,8 +69,8 @@ TaskFlow is a task management platform for distributed teams.
 | Category | Decision | Rationale |
 |----------|----------|-----------|
 | Architecture | {{decision}} | {{why}} |
-| Database | {{decision}} | {{why}} |
-| Communication | {{decision}} | {{why}} |
+| Database | {{decision — the store this part owns, or the shared store and the tables it owns in it}} | {{why}} |
+| Communication | {{decision — how its internal pieces talk, and how it is reached from outside}} | {{why}} |
 
 <!-- e.g.
 | Architecture | Modular Monolith | Team size, deployment simplicity |
@@ -63,18 +80,21 @@ TaskFlow is a task management platform for distributed teams.
 
 ---
 
-## System Context
+## Context
+
+Everything outside this part that it touches — sibling parts of the system and
+external systems alike.
 
 ```
-     {{external_1}}        {{external_2}}
+  {{neighbour_or_external_1}}   {{neighbour_or_external_2}}
           │                     │
           ▼                     ▼
 ┌─────────────────────────────────────────┐
-│              {{project}}                 │
+│                {{part}}                  │
 │                                          │
-│   ┌─────────┐  ┌─────────┐  ┌─────────┐ │
-│   │{{mod_1}}│  │{{mod_2}}│  │{{mod_3}}│ │
-│   └─────────┘  └─────────┘  └─────────┘ │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ │
+│  │{{piece_1}}│ │{{piece_2}}│ │{{piece_3}}│ │
+│  └──────────┘ └──────────┘ └──────────┘ │
 │                                          │
 └─────────────────────────────────────────┘
           │                     │
@@ -84,20 +104,24 @@ TaskFlow is a task management platform for distributed teams.
 
 ---
 
-## Modules Overview
+## Internal Structure
 
-### {{Domain_1}} ({{N}} modules)
+> Rename this heading and the ones under it to this part's own word for its
+> internal pieces — "Modules", "Packages", "Domains", "Slices". Repeat the block
+> below once per piece.
 
-#### {{Module_1}}
+### {{Group_1}} ({{N}} {{pieces}})
+
+#### {{Piece_1}}
 
 **Purpose:** {{single_responsibility}}
 
-**Internal Services:**
+**Components:**
 
-| Service | Responsibilities | Storage |
-|---------|-----------------|---------|
-| {{service}} | {{what_it_does}} | {{db}} |
-| {{service}} | {{what_it_does}} | {{db}} |
+| Component | Responsibilities | Storage it owns |
+|-----------|-----------------|-----------------|
+| {{component}} | {{what_it_does}} | {{tables / collections — or "none, stateless"}} |
+| {{component}} | {{what_it_does}} | {{tables / collections}} |
 
 **Database Schema:**
 ```
@@ -117,13 +141,13 @@ TaskFlow is a task management platform for distributed teams.
 
 **Purpose:** Task lifecycle management — CRUD, assignments, status transitions
 
-**Internal Services:**
+**Components:**
 
-| Service | Responsibilities | Storage |
-|---------|-----------------|---------|
-| tasks | Task CRUD, validation | PostgreSQL |
-| assignments | User-task linking | PostgreSQL |
-| workflow | Status transitions | PostgreSQL |
+| Component | Responsibilities | Storage it owns |
+|-----------|-----------------|-----------------|
+| tasks | Task CRUD, validation | `tasks` (PostgreSQL) |
+| assignments | User-task linking | `task_assignments` (PostgreSQL) |
+| workflow | Status transitions | `task_history` (PostgreSQL) |
 
 **Database Schema:**
 ```
@@ -143,11 +167,15 @@ task_history    # task_id, field, old_value, new_value, changed_at
 
 ## Data Architecture
 
-### Storage by Module
+### Storage by internal piece
 
-| Module | Primary DB | Cache | Other |
-|--------|-----------|-------|-------|
-| {{module}} | {{db}} | {{cache}} | {{other}} |
+| {{Piece}} | Primary store | Cache | Other |
+|-----------|---------------|-------|-------|
+| {{piece}} | {{db — name the tables it owns if the store is shared}} | {{cache}} | {{other}} |
+
+> One owner per table, whether or not the pieces share a database. If two
+> pieces write the same table, one of them is reaching past a boundary — say
+> which one owns it and how the other gets its writes done.
 
 ### Key Entity Relations
 
@@ -161,20 +189,26 @@ task_history    # task_id, field, old_value, new_value, changed_at
 
 ## Integration
 
-### External Systems
+### Outside this part
 
-| System | Protocol | Direction | Purpose |
-|--------|----------|-----------|---------|
-| {{system}} | {{protocol}} | In/Out | {{purpose}} |
+Sibling parts of the system and third-party systems. For a sibling, the contract
+is already fixed by `{DOCS_ROOT}/architecture.md` §5 — reference it, don't restate it.
+
+| Counterparty | Sibling part / external | Mechanism | Direction | Purpose |
+|--------------|------------------------|-----------|-----------|---------|
+| {{name}} | {{which}} | {{in-process interface \| REST \| gRPC \| broker topic}} | In/Out | {{purpose}} |
 
 **Notes:**
 - {{integration_detail}}
 
-### Internal Communication
+### Inside this part
 
 | From | To | Method | When |
 |------|-----|--------|------|
-| {{module}} | {{module}} | {{REST/Kafka}} | {{trigger}} |
+| {{piece}} | {{piece}} | {{direct call \| in-process event \| REST/Kafka if these pieces are deployed apart}} | {{trigger}} |
+
+> The internal dependency graph must be a DAG. A cycle here means these pieces
+> cannot be built or tested independently.
 
 ---
 
@@ -192,6 +226,11 @@ task_history    # task_id, field, old_value, new_value, changed_at
 - **Tracing:** {{tool}}
 
 ### Error Handling
+
+The HTTP column applies where this part exposes an HTTP API. Where it is reached
+by in-process call instead, replace it with what the caller actually receives —
+exception type, error value, or result variant.
+
 | Error Type | HTTP | Strategy |
 |------------|------|----------|
 | Validation | 400 | Return field errors |
@@ -210,6 +249,12 @@ task_history    # task_id, field, old_value, new_value, changed_at
 
 ## References
 
-→ PRD: `{{path}}`
-→ ADRs: `{{path}}`
+→ PRD: `{DOCS_ROOT}/PRD.md`
+→ Requirements: `{DOCS_ROOT}/requirements.md`
+→ System architecture: `{DOCS_ROOT}/architecture.md`
+→ ADRs: `{DOCS_ROOT}/architecture/adr/`
+→ Unit docs for this part's pieces: `{DOCS_ROOT}/units/<name>/`
 → Diagrams: `{{path}}`
+
+If this part is documented in its own repository, the four paths above point at
+the system's repository, not this one — write them as `<repo>/<path>`.

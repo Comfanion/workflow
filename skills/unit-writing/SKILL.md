@@ -42,10 +42,12 @@ Do **not** create a unit for value objects, DTOs, or internal implementation det
 
 ## Folder layout
 
-Units live under `{DOCS_ROOT}/architecture/`. `{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if one is set.
+Units live under `{DOCS_ROOT}/units/`. `{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if one is set.
+
+A unit sits one level below a part of the system. When the part it belongs to is documented in its own repository (the system architecture's inventory says where), its units live under that repository's `{DOCS_ROOT}/units/` — next to the part they describe, not in the system's repository.
 
 ```
-{DOCS_ROOT}/architecture/
+{DOCS_ROOT}/units/
 └── modules/
     └── billing/
         ├── index.md
@@ -90,7 +92,7 @@ Reference other units by relative link with a short pointer, e.g. `[identity](..
 
 1. Confirm the project is MEDIUM or larger (check the PRD's classification). If not, stop and point at the architecture document.
 2. Determine the unit type (module / service / domain / entity) and its place in the hierarchy.
-3. Create the folder under `{DOCS_ROOT}/architecture/{type}/{name}/`.
+3. Create the folder under `{DOCS_ROOT}/units/{type}/{name}/` — in the repository that holds the part this unit belongs to.
 4. Write `index.md` first — overview, boundaries, diagram, navigation. It frames everything else.
 5. Add the supporting files the unit actually has — `data-model.md`, `api/`, `events/`. Don't create empty stubs for files the unit doesn't need.
 
@@ -115,16 +117,18 @@ Units rarely stand alone. Two or three domains routinely exchange events, share 
 
 ### How to link
 
-Use **bundle-relative OKF links** (`/docs/architecture/...`) so links survive files moving within their subtree. Example from `modules/billing/domains/subscription/index.md`:
+Use **bundle-relative OKF links** (`/docs/units/...`) so links survive files moving within their subtree. Example from `modules/billing/domains/subscription/index.md`:
 
 ```markdown
 ## Boundaries
 
 | Direction | Counterparty | Contract |
 |-----------|--------------|---------|
-| Uses | [identity](/docs/architecture/modules/identity/) | Resolves the owner of a subscription via `owner_id` |
-| Provides to | [notifications](/docs/architecture/modules/notifications/) | Emits `subscription.created` — see [events](events/) |
+| Uses | [identity](/docs/units/modules/identity/) | Resolves the owner of a subscription via `owner_id` |
+| Provides to | [notifications](/docs/units/modules/notifications/) | Emits `subscription.created` — see [events](events/) |
 ```
+
+A bundle-relative link only resolves inside its own repository. When the counterparty unit lives in another repository, name that repository in the link text and use its full URL — a `/docs/...` path pointing at a repo you are not in resolves to nothing.
 
 The link target is the other unit's `index.md` (or its folder — same navigation). The surrounding prose conveys the kind of relationship: "uses", "provides to", "joins with", "depends on", "emits to". OKF §5 treats every link as a directed edge of an untyped relationship — the prose types it.
 
@@ -135,7 +139,7 @@ For two cooperating domains, linking their `index.md` files is enough — the re
 For **three or more domains** that form a coherent flow (e.g. "order placement" touches catalog, orders, payments, notifications), write a cross-cutting doc that walks the flow end-to-end and links each step to the relevant unit:
 
 ```
-docs/architecture/flows/
+docs/units/flows/
 └── order-placement.md
 ```
 

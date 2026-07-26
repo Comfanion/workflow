@@ -16,6 +16,29 @@
 #                     single source, do not enumerate them here
 #   phase_started   — ISO date when the current phase began
 #   size            — project size from the PRD (TOY | SMALL | MEDIUM | LARGE)
+#   parts_term      — what THIS system calls the parts it divides into:
+#                     domains, modules, services, contexts, components. The
+#                     project's own word, declared in its architecture document
+#                     and never chosen for it — it names the directory each
+#                     part's documents live under. Null until the architecture
+#                     decides; null means there is no per-part layer, only the
+#                     root documents.
+#   repos           — the repositories this project's workspace is assembled
+#                     from, as `name: path`. Absent = a single-repository
+#                     project, which needs no declaration. A part's documents
+#                     may live in a different repository than its parent's —
+#                     a service documented next to its own code — and that is
+#                     an axis INDEPENDENT of the decomposition below.
+#   parts           — how the system divides, recursively. Each entry:
+#                       name       — the part's name (a path segment)
+#                       repo       — which repository stores its documents;
+#                                    omitted = the same one as its parent
+#                       parts_term — what ITS parts are called, if it has any
+#                       parts      — its own parts, same shape
+#                     Depth is a judgement about this project, not a fixed
+#                     schema. A part with a repository to itself documents at
+#                     that repository's root; one sharing a repository keeps
+#                     nesting inside it.
 #   prd_ref         — path to PRD (relative to repo root)
 #   arch_ref        — path to architecture doc
 #   standards_index — path to standards index (or null if not yet authored)
@@ -34,7 +57,24 @@ current_phase: research
 phase_started: 2026-01-01
 size: SMALL  # TOY | SMALL | MEDIUM | LARGE
 
-prd_ref: docs/prds/<slug>/PRD.md
+parts_term: null  # the project's own word for its parts; null until the architecture declares it
+
+repos: null
+  # A single-repository project leaves this null. One assembled from several:
+  #   docs: ../acme-docs
+  #   billing-svc: ../billing-svc
+
+parts: []
+  # How the system divides. Recursive; a part's `repo` is independent of its place here.
+  # - name: billing
+  #   repo: docs             # documented in the docs repository, alongside its siblings
+  #   parts_term: services   # what billing's own parts are called
+  #   parts:
+  #     - name: invoicing
+  #       repo: billing-svc  # documented in its own repository, next to its code
+  #     - name: ledger       # no repo of its own: stays with billing, nested under it
+
+prd_ref: docs/PRD.md
 arch_ref: docs/architecture.md
 standards_index: docs/standards/INDEX.md  # null until authored
 

@@ -119,7 +119,7 @@ Extensions (id, version, author, supersedes, deciders, …) are allowed by OKF �
 
 Concepts link to concepts via standard markdown links. Two forms:
 
-- **Bundle-relative absolute** (preferred — stable when docs move within their subtree): `see the [customers entity](/docs/architecture/modules/billing/domains/subscription/entities/plan.md)`.
+- **Bundle-relative absolute** (preferred — stable when docs move within their subtree): `see the [customers entity](/docs/units/modules/billing/domains/subscription/entities/plan.md)`.
 - **Relative**: `[sibling](./other.md)`.
 
 A link from A to B asserts a relationship; the surrounding prose conveys the kind (parent/child, references, joins-with, depends-on). Build the cross-link graph deliberately when authoring — especially between units that share a contract (two domains that exchange events, a service and the module that owns it). `unit-writing` covers this for module/domain pairs (see that skill).
