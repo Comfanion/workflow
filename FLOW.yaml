@@ -131,6 +131,18 @@ artifact_policy:
         document: full
         extract-standards: full
         review: full
+        # The maintenance flows' durable RECORD of what happened. doc-impact is
+        # the anti-rot verdict every maintenance flow must end with — FLOW's own
+        # gate text says "explicit `none` allowed, silence is not" — and ship is
+        # the release record carrying each command's exit code. Both are read by
+        # a HUMAN later, long after the run's state is gone, so folding them
+        # into plan.md or dropping them to state_only puts a mandatory decision
+        # somewhere nobody can re-read. Size decides how much a phase writes,
+        # never whether a verdict survives.
+        doc-impact: full
+        ship: full
+        implement: full
+        fix: full
         seed: full
         scope: full
         characterize: full
@@ -156,6 +168,18 @@ artifact_policy:
         document: full
         extract-standards: full
         review: full
+        # The maintenance flows' durable RECORD of what happened. doc-impact is
+        # the anti-rot verdict every maintenance flow must end with — FLOW's own
+        # gate text says "explicit `none` allowed, silence is not" — and ship is
+        # the release record carrying each command's exit code. Both are read by
+        # a HUMAN later, long after the run's state is gone, so folding them
+        # into plan.md or dropping them to state_only puts a mandatory decision
+        # somewhere nobody can re-read. Size decides how much a phase writes,
+        # never whether a verdict survives.
+        doc-impact: full
+        ship: full
+        implement: full
+        fix: full
         seed: full
         scope: full
         characterize: full
