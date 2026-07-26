@@ -347,7 +347,8 @@ requirements      → {DOCS_ROOT}/requirements.md     (analyst + requirements-ga
 prd               → {DOCS_ROOT}/prd.md              (pm + prd-writing)
 system arch       → {DOCS_ROOT}/architecture.md     (architect + system-architecture — THE system architecture, at every size)
 part arch         → {DOCS_ROOT}/<parts term>/<name>/architecture.md (architect + service-architecture + adr-writing — one per part, only if the system divides)
-delivery design   → {DOCS_ROOT}/ops/ci-cd|environments|runbooks/*.md (devops + release-engineering, optional — plan how it ships)
+delivery design   → {DOCS_ROOT}/ops/platform-infrastructure.md + ops/infrastructure.md (or <parts term>/<name>/infrastructure.md) + ops/runbooks/<operation>.md
+                    (devops + platform-infrastructure/service-deployment/release-engineering/runbook-writing, optional — plan how it ships)
 design            → {DOCS_ROOT}/design/...            (designer + ux-design/design-system)
 epics/stories     → {DOCS_ROOT}/backlog/...          (pm + decomposition)
 sprint plan       → {DOCS_ROOT}/backlog/sprint-status.yaml (pm + decomposition)

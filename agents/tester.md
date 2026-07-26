@@ -53,5 +53,5 @@ Design the test cases and scenarios that prove a feature works and find where it
 
 ## Output
 
-- `{DOCS_ROOT}/qa/test-cases/*.md` — scenarios and cases per story
-- `{DOCS_ROOT}/qa/results/*.md` — execution results and the pass/fail gate verdict with evidence
+- `{DOCS_ROOT}/test/...` — scenarios and cases per story
+- `{DOCS_ROOT}/validation/test-report-*.md` — execution results and the pass/fail gate verdict with evidence

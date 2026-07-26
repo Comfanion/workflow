@@ -57,6 +57,7 @@ Rules: never deploy without the gate satisfied. Always dry-run infrastructure ch
 
 ## Output
 
-- `{DOCS_ROOT}/ops/ci-cd/*.md` — pipeline and build documentation
-- `{DOCS_ROOT}/ops/environments/*.md` — environment definitions
-- `{DOCS_ROOT}/ops/runbooks/*.md` — deploy and rollback runbooks
+- `{DOCS_ROOT}/ops/platform-infrastructure.md` — the substrate everything runs on, including the pipeline and environment conventions
+- `{DOCS_ROOT}/ops/infrastructure.md` (system ships as one unit) or `{DOCS_ROOT}/<parts term>/<name>/infrastructure.md` (one per separately deployed part)
+- `{DOCS_ROOT}/ops/runbooks/<operation>.md` — standing operational procedures: deploy, rollback, restore, failover, credential rotation
+- `{DOCS_ROOT}/ops/release-<version>.md` — the runbook for one release, which closes with it

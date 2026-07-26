@@ -49,8 +49,5 @@ Rules: write design documentation in English (translations live under `{DOCS_ROO
 
 ## Output
 
-- `{DOCS_ROOT}/design/flows/*.md` — user flows
-- `{DOCS_ROOT}/design/wireframes/*.md` — screens and component inventory
-- `{DOCS_ROOT}/design/states/*.md` — interaction and state specifications
-- `{DOCS_ROOT}/design/design-system/*.md` — tokens, components, and rules
-- `{DOCS_ROOT}/design/handoff/*.md` — implementer handoff
+- `{DOCS_ROOT}/design/ux-flows.md` — user flows, screens, interaction and state specs, implementer handoff
+- `{DOCS_ROOT}/design/design-system.md` — tokens, components, and rules

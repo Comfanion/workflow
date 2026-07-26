@@ -358,13 +358,20 @@ flows:
             - platform-infrastructure  # system-level shared-infra reference doc (the substrate)
             - service-deployment       # service-level deployment doc (one service's position in the infra)
             - release-engineering      # the per-release shipping runbook + deploy gate
+            - runbook-writing          # the STANDING operational runbooks (ops/runbooks/*.md)
           artifacts:
             input:
               - "{DOCS_ROOT}/architecture.md"
               - "{DOCS_ROOT}/prd.md"
             output:
-              - "{DOCS_ROOT}/ops/ci-cd/*.md"
-              - "{DOCS_ROOT}/ops/environments/*.md"
+              # `ops/ci-cd/*.md` and `ops/environments/*.md` used to be declared
+              # here and are not any more. They were copied from agents/devops.md's
+              # Output list when this phase was created, and no skill has ever
+              # written either one — while platform-infrastructure's template
+              # carries "Environments" and "Build & CI/CD conventions" as sections
+              # of its single document. Two declared homes for one fact is how a
+              # document starts drifting from its twin; the substrate document
+              # states the convention and links the detail.
               - "{DOCS_ROOT}/ops/runbooks/*.md"
               - "{DOCS_ROOT}/ops/infrastructure.md          # the system ships as ONE unit"
               - "{DOCS_ROOT}/<parts term>/<name>/infrastructure.md   # one per SEPARATELY DEPLOYED part"
@@ -723,10 +730,16 @@ flows:
         name: Documentation Impact
         description: Declare which docs the root cause invalidated; explicit `none` allowed, silence is not
         role: analyst
-        skills: [doc-impact, amending-artifacts]
+        # runbook-writing is here and not only in delivery-design: a standing
+        # runbook is WRITTEN when the system is designed but CORRECTED after an
+        # incident, while the detail is still fresh. An incident that found the
+        # runbook missing, wrong, or unrunnable has invalidated a document just
+        # as surely as a changed API has — that is what this phase is for.
+        skills: [doc-impact, amending-artifacts, runbook-writing]
         artifacts:
           output:
             - "{DOCS_ROOT}/bugs/<id>/doc-impact.md"
+            - "{DOCS_ROOT}/ops/runbooks/<operation>.md   # only when the incident corrected one"
         next: ship
 
       - id: ship
@@ -1021,6 +1034,16 @@ artifacts:
   # requirements, while a substrate is an observed fact verified against
   # cluster and CI config — being a counterpart to a document is not a reason
   # to sit next to it.
+  # A STANDING operational procedure — one file per recurring operation, read
+  # mid-incident by someone who did not write it. Distinct from `release`
+  # (ops/release-<version>.md), which records ONE release and closes with it:
+  # different scope, different lifecycle, different reader. A release runbook's
+  # rollback section links the standing one rather than inlining it, because the
+  # next incident happens in a different release.
+  runbook:
+    path: "{DOCS_ROOT}/ops/runbooks/<operation>.md"
+    template: skills/runbook-writing/references/template.md
+
   platform-infrastructure:
     path: "{DOCS_ROOT}/ops/platform-infrastructure.md"
     template: skills/platform-infrastructure/references/template.md

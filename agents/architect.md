@@ -45,7 +45,11 @@ Rules: write technical documentation in English (translations live under `{DOCS_
 ## Documentation structure
 
 ```
-{DOCS_ROOT}/architecture/
+{DOCS_ROOT}/architecture.md          # THE system architecture — root doc, at every size
+{DOCS_ROOT}/<parts term>/{name}/     # one per part, only if the system divides;
+│   └── architecture.md              #   <parts term> is the word architecture.md declares
+{DOCS_ROOT}/architecture/adr/        # decision records
+{DOCS_ROOT}/units/                   # unit docs (MEDIUM+)
 ├── modules/{name}/           # Bounded contexts
 │   ├── index.md
 │   ├── data-model.md
@@ -64,9 +68,10 @@ Rules: write technical documentation in English (translations live under `{DOCS_
 
 ## Output
 
-- `{DOCS_ROOT}/architecture.md`
+- `{DOCS_ROOT}/architecture.md` — THE system architecture, the root document at every size
+- `{DOCS_ROOT}/<parts term>/<name>/architecture.md` — one per part, only if the system divides
 - `{DOCS_ROOT}/architecture/adr/*.md`
-- `{DOCS_ROOT}/architecture/modules/` — bounded contexts
-- `{DOCS_ROOT}/architecture/services/` — standalone services
-- `{DOCS_ROOT}/architecture/domains/` — domains
+- `{DOCS_ROOT}/units/modules/` — bounded contexts
+- `{DOCS_ROOT}/units/services/` — standalone services
+- `{DOCS_ROOT}/units/domains/` — domains
 - `{DOCS_ROOT}/standards/` — coding, testing, security, performance, api, database, git, temporary-decisions (authored via the `standards` group)

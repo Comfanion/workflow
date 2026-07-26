@@ -59,7 +59,7 @@ Two hard constraints regardless of strategy: a schema/contract change must be **
 A deploy without a rollback plan is a one-way door, and one-way doors are where outages get long. Before the gate, the runbook must state:
 
 - **The trigger** — what observable condition aborts/reverts (error rate over X, p99 latency over Y, smoke check fails, key business metric drops).
-- **The mechanism** — exactly how to revert: flip blue-green traffic, halt+revert the canary, redeploy version N-1. Name the command or action.
+- **The mechanism** — exactly how to revert: flip blue-green traffic, halt+revert the canary, redeploy version N-1. Name the command or action. Where a standing rollback runbook exists (`{DOCS_ROOT}/ops/runbooks/`, see `runbook-writing`), **link it** and state only what is specific to this version — the thresholds for this change, and whether its migration is reversible. Do not inline the procedure: this document closes when the release closes, and the next incident is in a different release.
 - **Data/migration safety** — if the release ran a schema migration, can it be rolled back without data loss? Expand-contract migrations (add new, backfill, switch, remove old over separate releases) keep rollback possible; a destructive migration in the same release as the code that needs it makes rollback impossible — flag that as a stop.
 - **Who decides** — who can call the rollback, so no one freezes waiting for permission.
 
@@ -89,6 +89,8 @@ Only after smoke checks pass and metrics hold is the release "done."
 ## Output
 
 `{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if set.
+
+This skill's artifact is **version-scoped**: it covers one release and closes when that release closes. The project's **standing** operational procedures — the rollback mechanism itself, restore-from-backup, failover — are a different artifact under `{DOCS_ROOT}/ops/runbooks/`, owned by `runbook-writing`, which states the boundary between the two in full. Link those; never copy them in here.
 
 Write the release/deploy runbook to `{DOCS_ROOT}/ops/release-<version>.md`. Build it from `references/runbook-template.md` (the full runbook structure: version + bump rationale, pipeline status, environment promotion, deploy strategy, rollback plan, post-deploy verification, sign-off). Before pulling the trigger, work top-to-bottom through `references/deploy-checklist.md` — the gate, in checklist form. **Load `references/runbook-template.md` when you start writing a release, and `references/deploy-checklist.md` right before any production deploy.**
 

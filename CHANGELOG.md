@@ -86,7 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Split architecture into system vs service altitude.
 - Reframed agents as roles (not skill-owners), dropping skill lists and cross-agent references.
 - Synced architecture roles 11 to 13 and the skill catalog.
-- Standardized the PRD path to `prds/<slug>/prd.md` in FLOW; dropped the jira-sync-report orphan.
+- Standardized the PRD path to `prds/<slug>/PRD.md` in FLOW; dropped the jira-sync-report orphan.
 - Repointed manifest URLs at StepanchukYI/comfanion.
 - Updated README counts (29 skills / 12 roles), pipeline phases, and dev split.
 - Pointed setup-team.sh at skill-matrix.md.

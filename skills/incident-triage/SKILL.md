@@ -42,7 +42,7 @@ Roll back *before* debugging when ALL three hold:
 2. Rollback is one revert or one redeploy of the previous version.
 3. No irreversible migration or data transformation ran since that deploy.
 
-If all three: roll back now (mechanics → `release-engineering`), confirm the symptom is gone, then continue to diagnosis at normal pace. A rollback is mitigation, not a fix — the flow does not end here.
+If all three: roll back now — follow the standing rollback runbook under `{DOCS_ROOT}/ops/runbooks/` if one exists (that is the procedure written to be executed under pressure); otherwise the mechanics are in `release-engineering`. Confirm the symptom is gone, then continue to diagnosis at normal pace. A rollback is mitigation, not a fix — the flow does not end here.
 
 ## The fork
 
@@ -75,6 +75,7 @@ Run by whoever receives the report — usually the conducting agent (`secretary`
 ## Related
 
 - `systematic-debugging` — receives every triaged failure; owns the "why".
-- `release-engineering` — rollback and ship mechanics; the deploy gate on the way out.
+- `runbook-writing` — owns the standing operational procedures under `{DOCS_ROOT}/ops/runbooks/`; a triaged incident is routed to the runbook matching its trigger, and a missing one is a finding worth recording.
+- `release-engineering` — ship mechanics and the deploy gate on the way out; its per-release runbook is version-scoped, not the standing procedure.
 - `doc-impact` — the mandatory close-out of the bugfix flow.
 - `decomposition` — where S3/S4 bugs queue as stories.
