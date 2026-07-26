@@ -39,6 +39,24 @@
 #                     schema. A part with a repository to itself documents at
 #                     that repository's root; one sharing a repository keeps
 #                     nesting inside it.
+#   stage           — the increment being delivered RIGHT NOW. Every run
+#                     delivers exactly one; this names it. The project's own
+#                     word (poc / mvp / pilot / whatever it calls them), never
+#                     one the platform supplies. A project that has named no
+#                     increments still has the one in front of it.
+#   stages          — the ordered increment NAMES, and nothing else. The
+#                     roadmap's Increments table DEFINES them: order plus each
+#                     one's observable definition of done. This file only
+#                     RECORDS which names exist and which is current — the same
+#                     split as architecture-declares / state-records for
+#                     parts_term. Never copy a definition of done here: a rule
+#                     writable in two files drifts, and this is the file nobody
+#                     re-reads.
+#   increments      — what was actually delivered, one entry per increment.
+#                     `runs` accumulates, because deliver-fix-stabilise is one
+#                     increment across several runs. `delivered` is set by a
+#                     HUMAN only: the platform reports readiness and never
+#                     decides an increment is finished.
 #   prd_ref         — path to PRD (relative to repo root)
 #   arch_ref        — path to architecture doc
 #   standards_index — path to standards index (or null if not yet authored)
@@ -73,6 +91,20 @@ parts: []
   #     - name: invoicing
   #       repo: billing-svc  # documented in its own repository, next to its code
   #     - name: ledger       # no repo of its own: stays with billing, nested under it
+
+stage: null   # the increment being delivered now; null until one is named or run
+stages: []    # ordered increment NAMES only — the roadmap defines them
+  # - poc
+  # - mvp
+
+increments: []
+  # - stage: poc
+  #   task: <what this increment was asked to deliver>
+  #   flow: implementation
+  #   runs: 3          # deliver, fix, stabilise — one increment, several runs
+  #   items: 6
+  #   items_done: 6
+  #   delivered: false # a human sets this, never the platform
 
 prd_ref: docs/prd.md
 arch_ref: docs/architecture.md

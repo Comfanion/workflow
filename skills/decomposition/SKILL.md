@@ -24,6 +24,16 @@ Two things make decomposition good, and both matter equally:
 
 `{DOCS_ROOT}` defaults to `docs/`. Epic count follows the project size set in the PRD classification — don't over-decompose a small feature into many tiny epics, and don't cram a large platform into a handful.
 
+## Which increment an item belongs to
+
+Work is always delivered as an increment, so every epic and every story declares one. The `stage:` frontmatter field on the epic and story templates carries it.
+
+The rule is defined once, in the `roadmap` skill's **Increments** section; this is the item-level half of it. Read `{DOCS_ROOT}/roadmap.md` → Increments before cutting, and use only names from that table. If the file has no Increments table (or does not exist), this project has not named its increments ahead: `project-state.yaml`'s `stage` names the one being delivered, everything you cut belongs to it, and you may leave `stage:` off entirely. Never invent an increment name here — if the project needs one and has none, that is a question for the product role, not a default you supply.
+
+**An item with no `stage:` is in the CURRENT increment.** It is delivered, not deferred. Fail open, without exception: a run scoped to the current increment must pick up an unstamped item, because a missing frontmatter line silently dropping work is a worse failure than an item landing in the wrong increment. Do not "clean up" unstamped items by parking them. An item stamped with an *earlier* increment is also still in scope — it is unfinished work on something already promised. Only a strictly later increment puts an item out of scope, so stamp a `stage:` **forward**, never as a way to shelve something.
+
+`stage` is not `sprint`. An increment is a slice of delivered product with an observable definition of done; a sprint is a time-box that batches epics for capacity. A project that never runs sprints still delivers increments. Do not use one field to mean the other, and do not restate the increment's definition of done in a story — the story's own AC and DoD are what it is judged by.
+
 ## Cutting epics
 
 An epic groups related capabilities that together deliver a major piece of product value. The test: at the end of the epic, can someone *see it working*?
@@ -55,7 +65,7 @@ A sprint's scope is whatever it takes to *complete* one or more epics so they ar
 - Capacity by project size: TOY 2-3 epics, SMALL 1-2, MEDIUM 1, LARGE 1, ENTERPRISE ~0.5 (plan to ~70-80% of capacity).
 - Definition of Done is a ladder: every sprint needs works-end-to-end + tests pass + demo-ready; SMALL+ adds code review, docs, deployable; MEDIUM+ adds integration tests and performance; ENTERPRISE adds security and load tests.
 
-Record sprints in `references/sprint-template.yaml` form into `sprint-status.yaml`: per sprint a clear goal (what becomes demo-ready), the increment (what works end-to-end), capacity, DoD, and the epics it contains with status. A vague goal is the main thing to avoid — "Order Management works end-to-end" beats "work on orders".
+Record sprints in `references/sprint-template.yaml` form into `sprint-status.yaml`: per sprint a clear goal, `demo_ready` (what works end-to-end by the end of it), `stage` (which delivery increment this sprint advances — a name from the roadmap, omitted when none are named), capacity, DoD, and the epics it contains with status. The sprint's DoD is a per-sprint quality bar; the *increment's* definition of done lives in the roadmap and is never copied here. A vague goal is the main thing to avoid — "Order Management works end-to-end" beats "work on orders".
 
 ## Information handoff — the through-line
 

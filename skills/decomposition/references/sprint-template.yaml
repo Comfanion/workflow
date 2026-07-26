@@ -34,7 +34,13 @@ current_sprint:
   start_date: "{{sprint_start}}"
   end_date: "{{sprint_end}}"
   goal: "{{sprint_goal}}"
-  increment: "{{what_will_be_demo_ready}}"  # What will work end-to-end
+  demo_ready: "{{what_will_work_end_to_end_by_the_end_of_this_sprint}}"
+  # `stage` = which DELIVERY INCREMENT this sprint advances. A name from the
+  # Increments table in {DOCS_ROOT}/roadmap.md; omit if the project has not
+  # named its increments ahead. A sprint is a time-box, an increment is a
+  # slice of delivered product — one sprint never redefines an increment's
+  # definition of done, it only moves it forward. Read it in the roadmap.
+  stage: "{{increment}}"
   capacity: "{{1L_epic_or_2M_epics}}"  # T-shirt or points
   definition_of_done:
     - "Works end-to-end (UI → API → DB)"

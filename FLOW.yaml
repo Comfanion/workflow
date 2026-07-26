@@ -256,12 +256,16 @@ flows:
           id: system-roadmap
           name: System Roadmap (Optional)
           description: >
-            Goals that require more than one service to move, and their
-            order across releases — cross-service sequencing, shared
-            capabilities, migration order. Skip for TOY unless genuine
-            multi-release phases exist; skip a per-service file entirely
-            for TOY/SMALL single-service projects (see prd-writing's size
-            table, "Roadmaps?" column).
+            Two things, gated differently. GOALS that require more than one
+            part to move, and their order — cross-part sequencing, shared
+            capabilities, migration order: size-gated, skip for TOY (see
+            prd-writing's size table, "Roadmaps?" column). INCREMENTS — the
+            ordered slices this project delivers in, each with an observable
+            definition of done: written at ANY size, TOY included, as soon as
+            the project has named more than one. The whole system delivers in
+            increments, so the document that names them cannot be the one a
+            small project never writes. A project delivering the single
+            increment in front of it names nothing and writes no file.
           optional: true
           role: pm
           skills:
@@ -408,6 +412,12 @@ flows:
             input:
               - "{DOCS_ROOT}/prd.md"
               - "{DOCS_ROOT}/architecture.md"
+              # Stories now declare which increment they belong to, and the
+              # names come from the roadmap's Increments table. A phase that
+              # stamps `stage:` without reading the list it must draw from is
+              # a dangling connection — the story checklist FAILs a name that
+              # is not on it.
+              - "{DOCS_ROOT}/roadmap.md"
             output:
               - "{DOCS_ROOT}/backlog/epic-*.md"
               - "{DOCS_ROOT}/backlog/stories/story-*.md"
@@ -997,12 +1007,25 @@ artifacts:
   roadmap:
     path: "{DOCS_ROOT}/roadmap.md"
     template: skills/roadmap/references/template.md
-    note: system-level cross-service goals; skip for TOY unless multi-release phases are real
+    note: >
+      Two sections, gated differently. System-level cross-part GOALS: skip for
+      TOY unless multi-release phases are real. INCREMENTS — the ordered slices
+      this project delivers in and each one's OBSERVABLE definition of done:
+      written at any size once the project has named more than one, because the
+      whole system delivers in increments and the document that names them
+      cannot be the one a small project never writes. This file DEFINES them
+      (order + done-when); project-state.yaml only RECORDS which names exist and
+      which is current — the same split as architecture-declares /
+      state-records for parts_term. A definition of done that can be written in
+      two files drifts, and the state file is the one nobody re-reads.
 
   service-roadmap:
     path: "{DOCS_ROOT}/<parts term>/<name>/roadmap.md"
     template: skills/roadmap/references/template.md
-    note: one per service/module, MEDIUM+ only
+    note: >
+      One per part, MEDIUM+ only. Never repeats the Increments section — links
+      the system roadmap instead; increments are a property of the delivery,
+      not of one part.
 
   system-architecture:
     path: "{DOCS_ROOT}/architecture.md"

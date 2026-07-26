@@ -23,7 +23,8 @@ A PRD **contains**:
 A PRD **must not contain** (each belongs elsewhere — write a one-line pointer instead):
 - Detailed functional/non-functional requirements → the requirements document is the source of truth
 - Technical design, stack choices, data models, API specs → architecture documents
-- **Task breakdowns, epics, stories, build sequencing, delivery phases** → epics/stories documents
+- **Task breakdowns, epics, stories, build sequencing** → epics/stories documents
+- **The delivery increments this project ships in, their order, and when each is done** → `{DOCS_ROOT}/roadmap.md`, Increments section (the `roadmap` skill owns that rule). The PRD's "MVP" is a scope bucket and a scale target for this release; an increment named `mvp` is a delivery unit with an observable definition of done. They are different things — write the scope here, link the increments
 - Implementation detail of any kind → it is HOW, and HOW is not the PRD's job
 
 If you catch yourself writing "Phase 1: build the skeleton" or "first we implement X, then Y", stop — that is a build plan, and it goes in an epic, not here.

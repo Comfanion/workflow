@@ -9,7 +9,16 @@ id: {{PREFIX}}-E{{N}}
 priority: P0                                  # P0 | P1
 size: M                                       # S | M | L | XL | XXL (T-shirt)
 estimate: {{points}}                          # Optional: ENTERPRISE only (sum of story points)
-sprint: {{sprint}}
+stage: {{increment}}                          # WHICH INCREMENT this epic is delivered in.
+                                              # Value = a name from the Increments table in
+                                              # {DOCS_ROOT}/roadmap.md. The project names its own
+                                              # (poc / mvp / pilot / …) — never invent one here.
+                                              # OMIT the line if the project has not named its
+                                              # increments ahead. An epic with NO stage is IN THE
+                                              # CURRENT increment — delivered, never deferred.
+sprint: {{sprint}}                            # Optional: the time-box this was batched into.
+                                              # NOT a synonym for `stage` — a project with no
+                                              # sprints still delivers increments. Omit if unused.
 updated: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
 related: [docs/prd.md]                         # cross-links; prevents orphan duplicates
 ---

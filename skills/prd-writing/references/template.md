@@ -213,19 +213,25 @@ Key user flows:
 
 ### Growth Features (Post-MVP)
 
-**Phase 2:**
+> Group these by the increment that will carry them, using the names from
+> `{DOCS_ROOT}/roadmap.md` → **Increments** — the project's own words. Do NOT number
+> phases here ("Phase 2", "Phase 3"): that is delivery sequencing, it belongs to the
+> roadmap, and a second numbering scheme guarantees the two drift apart. If the project
+> has not named its increments, list the features flat and say so.
+
+**{{increment-name}}:**
 - {{feature}} — {{why_important}} — {{business_value}}
 - {{feature}} — {{why_important}} — {{business_value}}
 
-**Phase 3:**
+**{{increment-name}}:**
 - {{feature}} — {{why_important}} — {{business_value}}
 
-<!-- Example:
-**Phase 2:**
+<!-- Example (a project whose roadmap named its increments "mvp", "beta", "ga"):
+**beta:**
 - Task Templates — Reduce repetitive task creation — Save 30% time for recurring workflows
 - Task Dependencies — Model complex workflows — Enable project management use cases
 
-**Phase 3:**
+**ga:**
 - Recurring Tasks — Automate periodic work — Expand to operations teams
 - Time Tracking — Measure effort — Enable billing use cases
 -->
@@ -319,6 +325,7 @@ Key user flows:
 
 → **Requirements (Source of Truth for FR/NFR):** `{DOCS_ROOT}/requirements.md`  
 → **Architecture:** `{DOCS_ROOT}/architecture.md`  
+→ **Delivery increments (names, order, and when each is done):** `{DOCS_ROOT}/roadmap.md` → Increments  
 → **Standards:** `{DOCS_ROOT}/standards/README.md` (index — links to coding, testing, security, performance, api, database, git, temporary-decisions)
 
 ---

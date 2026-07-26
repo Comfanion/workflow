@@ -17,6 +17,7 @@ Use this checklist to validate stories before marking them "ready-for-dev".
 ### Metadata
 - [ ] Created date
 - [ ] Last updated date
+- [ ] `stage:` names an increment that exists in `{DOCS_ROOT}/roadmap.md` → Increments — or is absent, which is valid and means "the current increment". A `stage:` naming an increment that is not in that table is a FAIL; an absent one never is.
 
 ## User Story Quality
 

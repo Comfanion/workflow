@@ -9,6 +9,14 @@ id: {{PREFIX}}-S{{E}}-{{N}}
 epic: {{PREFIX}}-E{{E}}
 size: M                                       # XS | S | M | L | XL (prefer M)
 estimate: {{points}}                          # Optional: ENTERPRISE only (1,3,5,8,13)
+stage: {{increment}}                          # WHICH INCREMENT this story is delivered in.
+                                              # Value = a name from the Increments table in
+                                              # {DOCS_ROOT}/roadmap.md (default: whatever the
+                                              # parent epic declares). The project names its own
+                                              # (poc / mvp / pilot / …) — never invent one here.
+                                              # OMIT the line if the project has not named its
+                                              # increments ahead. A story with NO stage is IN THE
+                                              # CURRENT increment — delivered, never deferred.
 updated: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
 related: []                                    # cross-links; e.g. the parent epic, acceptance-criteria
 ---
