@@ -49,4 +49,4 @@ Where the project also keeps `{DOCS_ROOT}/ops/ci-cd/` or `{DOCS_ROOT}/ops/enviro
 - `system-architecture` — the logical landscape this substrate supports (its design counterpart). Its parts inventory's **Deployed** column is what tells you how many deployables sit on this substrate.
 - `release-engineering` — the per-release shipping runbook and deploy gate that *use* these CI/CD and deploy conventions.
 - `adr-writing` — load-bearing infra decisions (cluster topology, deploy strategy) are recorded as ADRs this document links.
-- `standards-observability` / `standards-performance` — the conventions docs that defer their runnable collector/dashboard/alert topology to this document.
+- `standards-observability` / `standards-performance` — the conventions docs that defer their runnable collector/dashboard/alert topology to this document. Build the dashboards and alerts from `standards-observability`'s question inventory: each panel answers a question on that list. A question whose answer no dashboard shows is a gap to record there, not a panel to improvise here.

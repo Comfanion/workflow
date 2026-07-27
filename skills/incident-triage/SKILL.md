@@ -34,6 +34,8 @@ No external SLA here — severity is about *your* data and *your* users, however
 
 "Spreading" promotes one severity rung: an S3 whose damage accumulates is an S2.
 
+Answer all three from data. The project's question inventory in `{DOCS_ROOT}/standards/observability.md` (§0, owned by `standards-observability`) names, per lane and job, which metric or field answers which question — start there rather than guessing which dashboard might know. If none of the three can be answered with data, classify on what you *can* see, and record the unanswerable one as an observability gap at close-out: a triage that ran on inference is the cheapest evidence that instrumentation is missing.
+
 ## Rollback-first rule
 
 Roll back *before* debugging when ALL three hold:
@@ -78,4 +80,5 @@ Run by whoever receives the report — usually the conducting agent (`secretary`
 - `runbook-writing` — owns the standing operational procedures under `{DOCS_ROOT}/ops/runbooks/`; a triaged incident is routed to the runbook matching its trigger, and a missing one is a finding worth recording.
 - `release-engineering` — ship mechanics and the deploy gate on the way out; its per-release runbook is version-scoped, not the standing procedure.
 - `doc-impact` — the mandatory close-out of the bugfix flow.
+- `standards-observability` — owns the question inventory this skill reads to classify, and receives every question triage could not answer with data as a recorded `OBS-GAP-NN`.
 - `decomposition` — where S3/S4 bugs queue as stories.

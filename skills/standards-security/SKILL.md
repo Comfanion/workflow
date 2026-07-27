@@ -90,4 +90,5 @@ Authored by whoever owns security on the project (security lead, tech lead, or s
 - `standards` — umbrella router.
 - `authoring-standards` — the cross-cutting authoring discipline (single source, rules-only, cite the ADR, review before propagation) this artifact's updates go through.
 - `using-standards` — consumer protocol.
+- `standards-observability` — holds the observability-side copy of the never-log list and defers to this artifact for the full rule; when a field is added here, the log-field conventions there follow. Its question inventory is where a needed-but-unloggable fact gets an answer source that is safe (masked, hashed, or counted instead of logged) rather than being dropped silently.
 - `review-security`, `threat-modeling`, `security-requirements` — downstream consumers.

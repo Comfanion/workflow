@@ -122,5 +122,5 @@ Authored by the tech lead, performance engineer, or solo developer. Reviewed by 
 - `adr-writing` — the governing-decision record a budget or policy cites.
 - `using-standards` — consumer protocol.
 - `standards-database` — query-shape rules (the perf overlap lives there).
-- `standards-observability` — the runtime dashboards and alerts that measure these budgets.
+- `standards-observability` — the runtime dashboards and alerts that measure these budgets. Its question inventory names, per budget, the SLI an operator reads to answer "are we inside it right now"; a budget with no answer source there is a logged observability gap, not a performance problem.
 - `review-performance`, `service-architecture`, `test-design` — downstream consumers.

@@ -24,9 +24,44 @@ Section-addressable — read only the sections your task needs; the whole doc is
 
 | If you are… | Read |
 |-------------|------|
-| **Designing** (architect / planner) | §1 Philosophy & the three signals · §5 Correlation & retention · §6 Where the runnable artifacts live |
-| **Implementing** (dev) | §2 Metrics · §3 Tracing · §4 Logging |
-| **Reviewing** (reviewer) | §2 Cardinality budget · §4 Never-log list · the correlation id present across all signals |
+| **Designing** (architect / planner) | §0 Question inventory · §1 Philosophy & the three signals · §5 Correlation & retention · §6 Where the runnable artifacts live |
+| **Implementing** (dev) | §0 Question inventory · §2 Metrics · §3 Tracing · §4 Logging |
+| **Reviewing** (reviewer) | §0 open gaps · §2 Cardinality budget · §4 Never-log list · the correlation id present across all signals |
+| **On call** (incident-triage) | §0 Question inventory — the answer source per question, and what is known to be unanswerable |
+
+## 0. Question Inventory
+
+The spine of this document. Every metric, span and log field below exists because a row here points at it.
+
+**A question with no answer source is a DEFECT** — give it an `OBS-GAP-NN` id in this table, do not leave it blank and do not answer it from inference. When a gap is deliberately deferred, file a `TD-NN` in `{DOCS_ROOT}/standards/temporary-decisions.md` (deadline, owner, trigger) and reference it in the Status cell.
+
+One row per thing the system does — each lane, tick, scheduled job, state transition, retry, give-up, restart, shutdown:
+
+| Thing the system does | Question an operator asks at 3am | Answer source (metric / span / log field) | Status |
+|-----------------------|----------------------------------|-------------------------------------------|--------|
+| {{lane / tick / job}} | {{"did it deliver anything, per group?"}} | `{{metric{label}}}` | answered |
+| {{give-up path}} | {{"how many did we abandon, out of how many?"}} | `{{metric_total}}` + `{{attempts_total}}` | answered |
+| {{shutdown}} | {{"idle TTL or crash?"}} | — | **OBS-GAP-{{NN}}** ({{TD-NN}}) |
+
+### 0.1 Two hard rules — applied to every row
+
+- **A count needs its denominator.** A bare numerator is not an answer: "5 succeeded" reads as fine and may be 5 of 900. Every count in this document emits its total alongside, or emits the ratio. Denominator per counted thing: {{list — e.g. `x_succeeded_total` / `x_attempted_total`}}.
+- **A zero must be distinguishable from a not-run.** Absence of data and a measured zero are different facts and must not render the same. How this project tells them apart: {{explicit run/attempt counter, emitted zero, heartbeat — name the mechanism}}.
+
+### 0.2 The six shapes — the audit each row survives
+
+| Shape | Test applied to the row |
+|-------|-------------------------|
+| **Hidden unit** | Name the unit the operator asks about; the aggregate must slice to it. |
+| **Uncounted event** | Every branch that ends a unit of work (success, retry, give-up, timeout, crash, skip) has a counter. |
+| **Could-vs-is** | The check reports that it *did* work, not that it *could* start. |
+| **Derived-only fact** | No join, timestamp subtraction, or side-effect column needed to answer it. |
+| **No authority** | One named authoritative source; other computations are labelled approximations. |
+| **Ambiguous line** | Each log line / event has one cause, or a field that discriminates the causes. |
+
+Open gaps found by this audit: {{OBS-GAP-NN list, or "none"}}.
+
+---
 
 ## 1. Philosophy & The Three Signals
 
@@ -75,7 +110,7 @@ Per-metric label ceiling: {{N}} labels. Reason any deviation in this doc.
 
 ### 2.4 SLI/SLO linkage
 
-Each metric maps to an SLI or an incident question. The SLO targets themselves live in `standards-performance`:
+Each metric traces back to a §0 row; where that row's question is "are we inside budget", the SLI below is its answer source. The SLO targets themselves live in `standards-performance`:
 
 | SLI | Source metric | SLO target | Owner |
 |-----|---------------|------------|-------|
@@ -170,6 +205,17 @@ This doc states the conventions those artifacts implement.
 ---
 
 ## Checklist
+
+Any unchecked box in this first block **fails the document** — it does not "need more work later".
+
+- [ ] §0 exists and comes before the signals sections. A doc that names metrics with no question inventory is rejected.
+- [ ] Every lane, tick, scheduled job, state transition, retry, give-up, restart and shutdown in the architecture has a row. A thing the system does with no row is a missing row, not an omission by choice.
+- [ ] Every row has an operator question phrased as a question, and an answer source that names a concrete metric / span / log field — or an `OBS-GAP-NN` id. A blank Status cell fails.
+- [ ] Every `OBS-GAP-NN` that is not being fixed in the current increment carries a `TD-NN` reference (deadline, owner, trigger in `temporary-decisions.md`).
+- [ ] **Denominator:** no count in this document is emitted without its total or as a ratio. Scan §0.1 and §2.1 — a bare `_total` numerator with no attempted/eligible denominator fails.
+- [ ] **Zero vs not-run:** §0.1 names the concrete mechanism (run counter / emitted zero / heartbeat). "We would notice" is not a mechanism and fails.
+- [ ] §0.2 audit run over every row; the six shapes are checked, and the gaps found are listed rather than left implicit.
+- [ ] No metric, span or log field below §0 that no row points at (delete it, or add the row it answers).
 
 - [ ] Philosophy line + the three signals table, with each backend left as a `{{placeholder}}` (no hard-coded vendor).
 - [ ] The joining correlation/trace id is named once and used consistently across metrics, traces, and logs.
