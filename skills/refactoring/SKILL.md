@@ -28,6 +28,12 @@ Scope artifact: `{DOCS_ROOT}/refactors/<id>/scope.md` for MEDIUM+ or multi-batch
 
 Before touching code the tests don't observe, pin the current behavior with characterization tests — including current *bugs*: pin the buggy behavior, log the bug separately (`bugfix` flow), do not fix it mid-refactor. The test layout map from a codebase survey (`codebase-archaeology`), where one exists, says where the bare zones are.
 
+**Pin behavior through the public surface only.** A characterization test asserts what a caller can observe: the public function's inputs and outputs, the rule ids it emits, the exceptions it raises. It must NOT assert a private helper's name or signature, must NOT import an underscore-prefixed function, and must NOT inspect source text. Those are the internals the refactor exists to move — pinning them makes the refactor illegal against its own safety net.
+
+The failure this prevents, seen in a real run: characterization pinned a private helper as taking a string; the refactor changed it to take a list; and rather than update the test, the implementer added a type-coercing shim to production code so both shapes worked. The suite went green, the duplication the refactor was called to remove was still there, and the module carried a new branch that existed for nothing but the test. **If a batch cannot pass without adding a compatibility shim, the characterization test is wrong — delete it and re-pin the behavior through the public surface. Never widen production code to satisfy a test that pins an internal.**
+
+Coverage is not the goal. Five files pinning the same public function from five angles do not make a refactor safer than one; they make it slower to run and harder to change. Pin each observable behavior once.
+
 ## Batches, green to green
 
 Small ordered batches, each independently shippable, one commit per batch:
