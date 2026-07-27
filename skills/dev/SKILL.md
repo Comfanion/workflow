@@ -1,11 +1,11 @@
 ---
 name: dev
-description: Use when the user wants to turn an **already-approved story** into code via a test-driven loop — "implement this story", "start on story E3-S2", "pick up the next approved story", "make the story pass acceptance criteria", "build the epic", "work the sprint", "run the backlog", or asks for "TDD / red-green-refactor". Front-loads study-first: read 2-3 existing examples, design the interface, write the failing test, make it green, refactor, then review — one task at a time, never the whole story in one shot. Iron Law is rigid: **NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST**; code written before its test is deleted and restarted from the test, not "kept as reference". Handles three scopes through the same loop: a single story (core loop), a whole epic (N stories in planned order), a whole sprint (N epics). Precondition: an approved story file must already exist. Do NOT use for: authoring/decomposing epics into stories (`decomposition`); root-causing an already-failing test or a live bug (`systematic-debugging` — fires whenever a red appears that is not the expected RED step of TDD); running the suite as a verification/QA gate (`test-execution`); or one-off "write me a quick function/snippet" with no story behind it.
+description: Use when the user wants to turn an **already-approved story** into code via a test-driven loop — "implement this story", "start on story E3-S2", "pick up the next approved story", "make the story pass acceptance criteria", "build the epic", "work the sprint", "run the backlog", or asks for "TDD / red-green-refactor". Front-loads study-first: read 2-3 existing examples, design the interface, write the failing test, make it green, refactor, then review — one task at a time, never the whole story in one shot. Iron Law is rigid: **NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST**; code written before its test is deleted and restarted from the test, not "kept as reference". Handles three scopes through the same loop: a single story (core loop), a whole epic (N stories in planned order), a whole delivery increment (N epics — the mode a user may still call "the sprint"). Precondition: an approved story file must already exist. Do NOT use for: authoring/decomposing epics into stories (`decomposition`); root-causing an already-failing test or a live bug (`systematic-debugging` — fires whenever a red appears that is not the expected RED step of TDD); running the suite as a verification/QA gate (`test-execution`); or one-off "write me a quick function/snippet" with no story behind it.
 ---
 
 # Dev
 
-This skill turns an approved story into working, reviewed code. The unit of work is one story; an epic is N stories and a sprint is N epics, run through the same loop. The discipline is constant across all three: **study existing code first, design the interface, write the test before the code, keep context minimal.**
+This skill turns an approved story into working, reviewed code. The unit of work is one story; an epic is N stories and a delivery increment is N epics, run through the same loop. The discipline is constant across all three: **study existing code first, design the interface, write the test before the code, keep context minimal.**
 
 `{DOCS_ROOT}` below defaults to `docs/` at the project root; honor the project's configured docs location if one is set.
 
@@ -81,15 +81,15 @@ The sync point is the **integration gate** the orchestrator checks before transi
 
 Status flows `in_progress → review → done`. Never jump straight to done — review is where the security and quality bar is enforced.
 
-When all tasks are green, set the story to **review** and run the full test suite against the acceptance criteria. Then hand the code to the reviewer role. The reviewer records findings in the story file (under a `## Review` section, appended as `### Review #N` for history) and returns a summary to you — act on that returned summary directly; do not re-read the whole story file for it.
+When all tasks are green, set the story to **review** and run the full test suite against the acceptance criteria. Record the proof against the criterion it proves: each AC id in the story gets its **Proven by** entry filled with the test node id or command that shows it holds. A criterion still reading `unproven` is not met — do not move the story to review on the strength of a prose claim that it is. Then hand the code to the reviewer role. The reviewer records findings in the story file (under a `## Review` section, appended as `### Review #N` for history) and returns a summary to you — act on that returned summary directly; do not re-read the whole story file for it.
 
 If the verdict is **changes requested**, turn the returned action items into fix tasks, run them through the same red-green loop, and re-review (up to three rounds). On **approved**, set the story to **done**.
 
-Before claiming done, the story must clear its **Definition of Done** and **security checklist**: acceptance criteria met, all tasks complete, code follows the loaded `docs/standards/*.md` artifacts (notably `coding.md` and any sibling that applied), tests pass, no lint errors, reviewed. The security checks are not optional — drawn from `docs/standards/security.md`: input validated/sanitized, protected endpoints require auth, **a user can only reach their own data** (the most common production hole), no hardcoded secrets, parameterized queries, output escaped, no PII or secrets in logs or error messages. If the story introduced a conscious shortcut, an entry must exist in `docs/standards/temporary-decisions.md` before "done".
+Before claiming done, the story must clear its **Definition of Done** and **security checklist**: every acceptance criterion met with a "Proven by" entry and none left `unproven`, all tasks complete, code follows the loaded `docs/standards/*.md` artifacts (notably `coding.md` and any sibling that applied), tests pass, no lint errors, reviewed. The security checks are not optional — drawn from `docs/standards/security.md`: input validated/sanitized, protected endpoints require auth, **a user can only reach their own data** (the most common production hole), no hardcoded secrets, parameterized queries, output escaped, no PII or secrets in logs or error messages. If the story introduced a conscious shortcut, an entry must exist in `docs/standards/temporary-decisions.md` before "done".
 
-## Batch modes: epic and sprint
+## Batch modes: epic and increment
 
-An epic and a sprint are the same core loop wrapped in an outer iteration. The rules that make batch mode work: build a hierarchical task list up front, execute strictly **in the planned order**, run each story through the full study → test-first → review loop, and never ask for confirmation between items — the task list is the plan.
+An epic and an increment are the same core loop wrapped in an outer iteration. The rules that make batch mode work: build a hierarchical task list up front, execute strictly **in the planned order**, run each story through the full study → test-first → review loop, and never ask for confirmation between items — the task list is the plan.
 
 ### Epic mode — implement N stories
 
@@ -99,13 +99,13 @@ Then loop over the stories **in order**: run each one through the full single-st
 
 The epic itself goes through review before done: when all stories are done, set the epic to review, run the epic integration tests, verify the epic-level acceptance criteria, fix and re-test on failure, then set it to done and report a summary.
 
-### Sprint mode — implement N epics
+### Increment mode — implement N epics
 
-Parse the sprint plan to get the epic list for the target sprint, and build one master task list covering every epic, its stories, their tasks, and the review and integration checks. Mark the sprint in progress.
+Parse `sprint-status.yaml` to get the epic list for the target increment, and build one master task list covering every epic, its stories, their tasks, and the review and integration checks. Mark the increment in progress.
 
 Loop over the epics **in order**, running each through epic mode (which manages its own nested story loop). When an epic's stories are all done, set the epic to review, run its integration tests, fix and re-test on failure (up to three rounds), then mark it done and move to the next. Record progress after each epic/story so a resume lands in the right place. Never work two stories or epics at once, and never proceed past a failed epic review — stop and report.
 
-The sprint finalizes the same way: all epics done → sprint to review → run sprint integration tests → fix on failure → sprint done, with a final summary and metrics.
+The increment finalizes the same way: all epics done → increment to review → run the increment's integration tests → fix on failure → increment done, with a final summary and metrics. An increment closes on scope, not on a date.
 
 ## Red flags — stop, you have left the loop
 
@@ -121,4 +121,4 @@ When you catch one of these: stop, return to the red-green loop. A failing test 
 
 ## Roles
 
-This skill serves the developer role (on a team, an engineer; solo, you). Input is approved, ready-for-dev stories produced by the decomposition skill — this skill executes them, it does not author or re-plan them. Output is reviewed by the reviewer role, whose verdict gates a story, epic, or sprint from `review` to `done`.
+This skill serves the developer role (on a team, an engineer; solo, you). Input is approved, ready-for-dev stories produced by the decomposition skill — this skill executes them, it does not author or re-plan them. Output is reviewed by the reviewer role, whose verdict gates a story, epic, or increment from `review` to `done`.

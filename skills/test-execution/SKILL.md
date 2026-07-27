@@ -47,9 +47,9 @@ Severity drives the gate: an open Critical or Major is a FAIL by default. State 
 The gate is the deliverable. It is a binary verdict — the work either ships or it does not — backed by an auditable record:
 
 - **What ran** — the cases executed, with their pass/fail/blocked/skipped counts.
-- **What passed** — and therefore which acceptance criteria are now proven.
+- **What passed** — and therefore which acceptance criteria are now proven. Write the proving case id (or test node id) back into each criterion's **Proven by** entry; the report is where proof is *observed*, the criterion is where it is *recorded*.
 - **What is open** — failing cases and their defects, with severity; blocked and skipped cases with reasons.
-- **Coverage** — which acceptance criteria remain unproven (any criterion with no passing case is a gap).
+- **Coverage** — which acceptance criteria remain unproven, listed by AC id (any criterion with no passing case is a gap, and stays `unproven` in the source document until one exists).
 - **Verdict** — PASS or FAIL, with the rule that produced it (e.g. "FAIL: 1 open Critical defect; 2 ACs unproven").
 
 PASS means: every in-scope case ran, no open Critical/Major defects, and every acceptance criterion traces to a passing case. Anything less is FAIL with the specific blockers named and the concrete next action for each. A PASS with caveats is a FAIL wearing a disguise — do not issue one.

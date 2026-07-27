@@ -21,6 +21,11 @@ related: [docs/prd.md]                         # cross-links; prevents orphan du
 This document defines acceptance criteria for all Functional Requirements from the PRD.
 Each FR must have testable acceptance criteria before implementation begins.
 
+Every criterion has an id `<parent-id>-AC<n>` and a **Proven by** entry — a test case id, a test
+node id, or the command whose output shows it. A criterion nothing proves yet says `unproven`;
+the cell is never left blank. Numbers are assigned once per parent and never renumbered: a new
+criterion takes the next unused `<n>`, a deleted one's number is retired.
+
 ---
 
 ## Acceptance Criteria by Domain
@@ -34,10 +39,10 @@ Each FR must have testable acceptance criteria before implementation begins.
 
 **Acceptance Criteria:**
 
-| AC ID | Given | When | Then | Status |
-|-------|-------|------|------|--------|
-| FR-001-AC1 | [precondition] | [action] | [expected result] | Draft |
-| FR-001-AC2 | [precondition] | [action] | [expected result] | Draft |
+| AC ID | Given | When | Then | Proven by | Status |
+|-------|-------|------|------|-----------|--------|
+| FR-001-AC1 | [precondition] | [action] | [expected result] | TS-001 | Draft |
+| FR-001-AC2 | [precondition] | [action] | [expected result] | unproven | Draft |
 
 **Edge Cases:**
 - [ ] [Edge case 1 - what happens when...]
@@ -56,9 +61,9 @@ Each FR must have testable acceptance criteria before implementation begins.
 
 **Acceptance Criteria:**
 
-| AC ID | Given | When | Then | Status |
-|-------|-------|------|------|--------|
-| FR-002-AC1 | [precondition] | [action] | [expected result] | Draft |
+| AC ID | Given | When | Then | Proven by | Status |
+|-------|-------|------|------|-----------|--------|
+| FR-002-AC1 | [precondition] | [action] | [expected result] | unproven | Draft |
 
 ---
 
@@ -71,9 +76,9 @@ Each FR must have testable acceptance criteria before implementation begins.
 
 **Acceptance Criteria:**
 
-| AC ID | Given | When | Then | Status |
-|-------|-------|------|------|--------|
-| FR-010-AC1 | [precondition] | [action] | [expected result] | Draft |
+| AC ID | Given | When | Then | Proven by | Status |
+|-------|-------|------|------|-----------|--------|
+| FR-010-AC1 | [precondition] | [action] | [expected result] | unproven | Draft |
 
 ---
 
@@ -81,33 +86,33 @@ Each FR must have testable acceptance criteria before implementation begins.
 
 ### Performance (NFR-001 - NFR-0XX)
 
-| NFR ID | Metric | Target | Test Method | Status |
-|--------|--------|--------|-------------|--------|
-| NFR-001 | Response time | < 200ms p95 | Load test with k6 | Draft |
-| NFR-002 | Throughput | > 1000 RPS | Load test with k6 | Draft |
+| NFR ID | Metric | Target | Test Method | Proven by | Status |
+|--------|--------|--------|-------------|-----------|--------|
+| NFR-001 | Response time | < 200ms p95 | Load test with k6 | `k6 run perf/read-path.js` | Draft |
+| NFR-002 | Throughput | > 1000 RPS | Load test with k6 | unproven | Draft |
 
 ### Security (NFR-0XX - NFR-0XX)
 
-| NFR ID | Requirement | Test Method | Status |
-|--------|-------------|-------------|--------|
-| NFR-010 | JWT authentication | Auth test suite | Draft |
-| NFR-011 | Data encryption | Security audit | Draft |
+| NFR ID | Requirement | Test Method | Proven by | Status |
+|--------|-------------|-------------|-----------|--------|
+| NFR-010 | JWT authentication | Auth test suite | TS-101 | Draft |
+| NFR-011 | Data encryption | Security audit | unproven | Draft |
 
 ### Scalability (NFR-0XX - NFR-0XX)
 
-| NFR ID | Requirement | Test Method | Status |
-|--------|-------------|-------------|--------|
-| NFR-020 | Horizontal scaling | K8s scaling test | Draft |
+| NFR ID | Requirement | Test Method | Proven by | Status |
+|--------|-------------|-------------|-----------|--------|
+| NFR-020 | Horizontal scaling | K8s scaling test | unproven | Draft |
 
 ---
 
 ## Coverage Matrix
 
-| FR ID | AC Count | AC Defined | AC Approved | Epic | Story |
-|-------|----------|------------|-------------|------|-------|
-| FR-001 | 3 | ✅ | ⏳ | E01 | S01-01 |
-| FR-002 | 2 | ✅ | ⏳ | E01 | S01-02 |
-| FR-010 | 4 | ⏳ | ❌ | E02 | - |
+| FR ID | AC Count | AC Defined | AC Approved | Unproven | Epic | Story |
+|-------|----------|------------|-------------|----------|------|-------|
+| FR-001 | 3 | ✅ | ⏳ | 1 | E01 | S01-01 |
+| FR-002 | 2 | ✅ | ⏳ | 2 | E01 | S01-02 |
+| FR-010 | 4 | ⏳ | ❌ | 4 | E02 | - |
 
 **Legend:**
 - ✅ Complete

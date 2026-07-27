@@ -29,6 +29,16 @@ One scenario tests one path. The moment you write "and also, separately…", spl
 
 These properties exist so that criteria can be handed to a different person (or an automated suite) and still mean exactly one thing. Ambiguity here propagates into every test and every bug report downstream.
 
+## Every criterion carries an id and its proof
+
+A criterion nobody can point at cannot be traced. Give each one an id and record what proves it, so that "this is delivered" becomes a lookup instead of an assertion.
+
+**Id — `<parent-id>-AC<n>`.** The parent is whatever the criterion belongs to: a requirement (`FR-001-AC1`), an epic (`SHOP-E1-AC2`), a story (`SHOP-S1-02-AC3`). Scoping by the parent id is what stops two stories colliding on "AC1".
+
+**`<n>` is assigned once and never reused.** A new criterion takes the next unused number for that parent, wherever it is inserted in the file — never renumber the ones around it, or every test, review, and defect that cited the old number now points at a different criterion. A deleted criterion's number is retired, not recycled.
+
+**Proven by — the evidence, or the word `unproven`.** Each criterion names what proves it: a test case id (`TS-014`), a test node id (`tests/api/test_products.py::test_create_returns_201`), or the exact command whose output shows it. If nothing proves it yet, write `unproven`. Never leave it blank — a blank reads as "fine" at a glance, while `unproven` reads as what it is, and that is what makes an undelivered criterion visible without anyone having to notice an absence.
+
 ## Cover three kinds of path — always
 
 A requirement is not covered until you have written criteria for all of these. Missing the error and edge paths is the single most common gap, because the happy path is the one everyone naturally thinks of.
@@ -49,8 +59,8 @@ Match the granularity to where the criteria live. Over-specifying a PRD bloats i
 | Artifact | Depth of acceptance criteria |
 |----------|------------------------------|
 | **PRD** | High-level checklist — "Merchant can create a product", "Validation rejects bad input" |
-| **Epic** | Feature-level checklist — "All CRUD operations work", "Events published", "Coverage > 80%" |
-| **Story** | Full Given/When/Then for each scenario (AC1, AC2, AC3…), happy + error + edge |
+| **Epic** | Feature-level checklist, each line id'd `<epic-id>-AC<n>` — "All CRUD operations work", "Events published", "Coverage > 80%" |
+| **Story** | Full Given/When/Then for each scenario, id'd `<story-id>-AC<n>`, happy + error + edge |
 
 ## Common mistakes
 
@@ -76,30 +86,35 @@ Authorization: Given a user with a given role, When accessing the resource, Then
 ## Example — story-level criteria
 
 ```markdown
-### AC1: Create product with valid data
+### SHOP-S1-02-AC1: Create product with valid data
 **Given** an authenticated merchant with "product:create" permission
 **When** POST /api/v1/products with a valid payload
 **Then** 201 Created is returned
 **And** the product has a generated UUID
 **And** the product status is "pending"
 **And** a "product.created" event is published
+**Proven by** `tests/api/test_products.py::test_create_returns_201`
 
-### AC2: Reject invalid product data
+### SHOP-S1-02-AC2: Reject invalid product data
 **Given** an authenticated merchant
 **When** POST /api/v1/products with a missing "name"
 **Then** 400 Bad Request is returned
 **And** the error response contains validation details
 **And** no product is created
+**Proven by** `tests/api/test_products.py::test_create_missing_name_returns_400`
 
-### AC3: Reject unauthorized access
+### SHOP-S1-02-AC3: Reject unauthorized access
 **Given** a user without "product:create" permission
 **When** POST /api/v1/products
 **Then** 403 Forbidden is returned
+**Proven by** unproven
 ```
+
+`SHOP-S1-02-AC3` above is the point of the scheme: the story is not delivered, and anyone can see which criterion is the reason without reading the tests.
 
 ## The project-wide AC artifact
 
-When acceptance criteria are tracked as a standalone QA document (referenced this way by the PRD-writing and decomposition skills), build it from `references/template.md`. That artifact groups criteria by domain, captures functional and non-functional criteria separately, and — most importantly — carries a **coverage matrix** that ties every functional requirement to its AC count, definition status, and the epic/story that implements it. The matrix is what lets anyone confirm at a glance that no requirement shipped without verifiable criteria.
+When acceptance criteria are tracked as a standalone QA document (referenced this way by the PRD-writing and decomposition skills), build it from `references/template.md`. That artifact groups criteria by domain, captures functional and non-functional criteria separately, and — most importantly — carries a **coverage matrix** that ties every functional requirement to its AC count, definition status, how many of its criteria are still `unproven`, and the epic/story that implements it. The matrix is what lets anyone confirm at a glance that no requirement shipped without verifiable criteria, and none shipped with criteria nothing proves.
 
 Save the artifact under `{DOCS_ROOT}/acceptance-criteria/` (`{DOCS_ROOT}` defaults to `docs/` at the project root; honor the project's configured docs location if one is set).
 

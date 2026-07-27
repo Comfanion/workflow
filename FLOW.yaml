@@ -196,7 +196,7 @@ flows:
   # ===========================================================================
   # GREENFIELD — the full pipeline (new system, no existing docs chain)
   # research (opt) → requirements → prd → architecture → delivery-design (opt)
-  #   → design → decomposition (epics/stories/sprints) → implementation → testing
+  #   → design → decomposition (epics/stories/increments) → implementation → testing
   #   → review → deploy
   #
   # Delivery (devops) lens spans two points, like any role designs early and
@@ -424,11 +424,11 @@ flows:
 
         - &decomposition
           id: decomposition
-          name: Decomposition (Epics / Stories / Sprints)
-          description: Break the PRD and architecture into epics, then stories, then sprints
+          name: Decomposition (Epics / Stories / Increments)
+          description: Break the PRD and architecture into epics, then stories, then delivery increments
           role: pm
           skills:
-            - decomposition            # merges epic / story / sprint-planning
+            - decomposition            # merges epic / story / increment planning
             - using-standards          # so each story's Required Reading points at the right standards artifacts
             # cross-cutting: carve infra / ops / deploy stories alongside feature work
             - release-engineering
@@ -466,13 +466,13 @@ flows:
         - &implementation
           id: implementation
           name: Implementation
-          description: Implement stories with TDD; supports single-story plus epic/sprint batch modes
+          description: Implement stories with TDD; supports single-story plus epic/increment batch modes
           roles:
             - fullstack-developer      # general / cross-cutting
             - backend-developer        # server / data / API
             - frontend-developer       # UI / UX-fidelity
           skills:
-            - dev                      # story loop + epic/sprint batch modes + TDD (shared by all three dev roles)
+            - dev                      # story loop + epic/increment batch modes + TDD (shared by all three dev roles)
             - using-standards          # load the right standards artifacts per story
             - code-review
             - test-design
@@ -486,7 +486,7 @@ flows:
             # CI/CD, environment, or deploy work.
             - release-engineering
           # Coordination: the conducting/main agent uses the orchestration trio to
-          # dispatch story/epic/sprint batches to the dev role and gate each result.
+          # dispatch story/epic/increment batches to the dev role and gate each result.
           coordination:
             - orchestration            # router: pick delegation mode + sequencing
             - orchestration-subagent   # ephemeral subagent calls (sequential/parallel)
@@ -505,7 +505,7 @@ flows:
           modes:
             story: Implement a single story (red-green-refactor)
             epic: Implement all stories in an epic sequentially
-            sprint: Implement all epics in a sprint sequentially
+            increment: Implement all epics in a delivery increment sequentially
           next: testing
 
         - &testing

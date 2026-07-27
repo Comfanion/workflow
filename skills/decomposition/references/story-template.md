@@ -89,20 +89,34 @@ Implement CRUD operations for Task entity following project architecture.
 
 ## Acceptance Criteria
 
-Story is complete when:
-- [ ] {{user_can_or_system_does}}
-- [ ] {{edge_case_handled}}
-- [ ] {{error_case_handled}}
+<!-- Id = `<story-id>-AC<n>`, e.g. `{{PREFIX}}-S{{E}}-{{N}}-AC1`. `<n>` is assigned once and
+     NEVER reused or renumbered: a criterion inserted later takes the next unused number, a
+     deleted one's number is retired. Downstream tests, reviews, and defects cite these ids.
+     "Proven by" = the test case id / test node id / command that shows it holds, or the word
+     `unproven`. Never leave it blank — an unproven criterion must look unproven. -->
+
+Story is complete when every criterion below is met and none is `unproven`:
+
+| AC ID | Criterion | Proven by |
+|-------|-----------|-----------|
+| {{PREFIX}}-S{{E}}-{{N}}-AC1 | {{user_can_or_system_does}} | unproven |
+| {{PREFIX}}-S{{E}}-{{N}}-AC2 | {{edge_case_handled}} | unproven |
+| {{PREFIX}}-S{{E}}-{{N}}-AC3 | {{error_case_handled}} | unproven |
+
+Plus the standing bar, which is not criterion-scoped:
 - [ ] Tests pass (unit + integration)
 - [ ] Follows `docs/standards/coding.md` (and any sibling that applied)
 - [ ] No lint errors
 
 <!-- e.g.
-- [ ] User can create task with title and description
-- [ ] Empty title returns validation error (400, TASK_001)
-- [ ] Task ID is UUID format
-- [ ] Tests cover: create, validation, duplicate handling
-- [ ] Code follows architecture patterns from `docs/standards/coding.md`
+| AC ID | Criterion | Proven by |
+|-------|-----------|-----------|
+| TASK-S1-01-AC1 | User can create task with title and description | `internal/task/domain/task_test.go::TestNewTask_Valid` |
+| TASK-S1-01-AC2 | Empty title returns validation error (400, TASK_001) | `internal/task/domain/task_test.go::TestNewTask_EmptyTitle` |
+| TASK-S1-01-AC3 | Task ID is UUID format | unproven |
+
+Write the full Given/When/Then for each id where the one-liner is not enough — see the
+`acceptance-criteria` skill; the id and the "Proven by" entry stay the same either way.
 -->
 
 ---
@@ -247,7 +261,7 @@ Before marking story as done, verify:
 
 ## Definition of Done
 
-- [ ] All acceptance criteria met
+- [ ] All acceptance criteria met — every AC id has a "Proven by" entry, none says `unproven`
 - [ ] All tasks completed
 - [ ] Security checklist passed
 - [ ] Code follows the relevant `{DOCS_ROOT}/standards/*.md` artifacts (coding + any sibling that applied)

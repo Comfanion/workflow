@@ -21,7 +21,9 @@ A criterion with no test is an unproven requirement — that is the gap this ski
 
 Tests exist to prove acceptance criteria hold. Before designing, get the acceptance criteria for the feature (default location `{DOCS_ROOT}/acceptance-criteria.md`; honor the project's configured docs location if one is set). If they don't exist, that is a gap — flag it, because untraceable tests are how requirements silently go unverified.
 
-Map every acceptance criterion to at least one test case. The mapping is the deliverable's backbone: it makes coverage auditable (which criterion is unproven?) and prevents both gaps (a criterion with no test) and noise (tests that prove nothing anyone asked for). Each test case names the criterion it covers, the level it runs at, the input, and the expected result.
+Map every acceptance criterion to at least one test case, **by its id** (`<parent-id>-AC<n>` — see `acceptance-criteria`). The id is what makes the mapping survive edits: criteria are never renumbered, so a plan written today still points at the same criterion next month. The mapping is the deliverable's backbone: it makes coverage auditable (which criterion is unproven?) and prevents both gaps (a criterion with no test) and noise (tests that prove nothing anyone asked for). Each test case names the criterion id it covers, the level it runs at, the input, and the expected result.
+
+The mapping flows back: once a case exists and passes, its id (or test node id) becomes that criterion's **Proven by** entry. Every criterion the plan cannot yet map stays `unproven` in the source document — do not silence a gap by leaving it blank.
 
 ## Pick the right level for each behavior
 
@@ -80,7 +82,7 @@ Load these only when the situation calls for them, to keep this skill lean:
 
 ## Red flags — stop, this plan won't prove correctness
 
-- An acceptance criterion with no test case mapped to it
+- An acceptance criterion id with no test case mapped to it (it stays `unproven`)
 - Asserting on private methods, internal calls, or getters/setters instead of observable behavior
 - Only happy-path cases — no error, edge, or auth cases for a behavior that has them
 - An E2E test doing a unit test's job (a calculation, a validation rule) — slow, flaky, imprecise

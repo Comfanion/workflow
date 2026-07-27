@@ -37,6 +37,9 @@ Use this checklist to validate stories before marking them "ready-for-dev".
 
 ### Format
 - [ ] Uses Given/When/Then format
+- [ ] Each AC carries a stable id `<story-id>-AC<n>`, unique within the story
+- [ ] Ids continue the story's existing numbering — no criterion was renumbered by an insertion
+- [ ] Each AC has a **Proven by** entry — a test case id, test node id, or command — or the explicit word `unproven`; none is blank
 - [ ] Each AC is independent
 - [ ] Each AC is testable
 
@@ -94,11 +97,12 @@ Use this checklist to validate stories before marking them "ready-for-dev".
 ### Forward Tracing
 - [ ] Can map to implementation files
 - [ ] Can map to test files
+- [ ] Each AC id maps to the test that proves it
 
 ## Definition of Done
 
 ### Standard DoD Items
-- [ ] All AC implemented and verified
+- [ ] All AC implemented and verified — every AC id has a "Proven by" entry, none reads `unproven`
 - [ ] All tasks/subtasks complete
 - [ ] Unit tests written and passing
 - [ ] Integration tests (if required)

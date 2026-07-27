@@ -1,11 +1,11 @@
 ---
 name: decomposition
-description: Use when breaking **approved scope** into work units at the right granularity — epics, stories, and sprints — and validating them before they reach development. Fire when the user wants to decompose a PRD into epics, break an epic into stories, organize stories into sprints, review/cut a backlog, run sprint planning, or check whether stories are READY-FOR-DEV. Trigger phrases: "decompose", "break this down", "epics", "stories", "user stories", "backlog", "sprint planning", "is this epic well-cut", "review these stories", "validate the decomposition", "READY-FOR-DEV check". This skill defines **what** a good cut looks like and the validation verdict. For the parallel sub-agent squad that produces a decomposition across multiple specialist perspectives, use `planning-squad` (the two compose: decomposition is the standard, planning-squad is one way to produce it). NOT for implementing a story that is already written — use `dev`. NOT for authoring the PRD itself — assumes scope is already approved (use `prd-writing`).
+description: Use when breaking **approved scope** into work units at the right granularity — epics, stories, and delivery increments — and validating them before they reach development. Fire when the user wants to decompose a PRD into epics, break an epic into stories, batch epics into a delivery increment, review/cut a backlog, run increment ("sprint") planning, or check whether stories are READY-FOR-DEV. Trigger phrases: "decompose", "break this down", "epics", "stories", "user stories", "backlog", "sprint planning", "is this epic well-cut", "review these stories", "validate the decomposition", "READY-FOR-DEV check". This skill defines **what** a good cut looks like and the validation verdict. For the parallel sub-agent squad that produces a decomposition across multiple specialist perspectives, use `planning-squad` (the two compose: decomposition is the standard, planning-squad is one way to produce it). NOT for implementing a story that is already written — use `dev`. NOT for authoring the PRD itself — assumes scope is already approved (use `prd-writing`).
 ---
 
 # Decomposition
 
-Decomposition turns approved scope into work units across three levels of granularity: **epics → stories → sprints**. (The next level down — stories into tasks and code — is the developer's job; see the `dev` skill.)
+Decomposition turns approved scope into work units across three levels of granularity: **epics → stories → increments**. (The next level down — stories into tasks and code — is the developer's job; see the `dev` skill.)
 
 **Input priority.** Decomposition cuts better when it cuts against concrete specs, not just the architecture document. If `unit-writing` docs exist for the scope being decomposed (per-module / per-domain specs under `{DOCS_ROOT}/units/{type}/{name}/`), **read them first** — they carry the API contracts, data shapes, and event schemas that stories must implement against. Each story's Required Reading then points at the specific unit doc rather than re-deriving the contract. If unit docs do not yet exist for a MEDIUM+ project, surface the gap to the architecture role before cutting stories against guesses.
 
@@ -19,8 +19,8 @@ Two things make decomposition good, and both matter equally:
 | Level | Unit of value | Size signal | Output |
 |-------|---------------|-------------|--------|
 | **Epic** | One complete user capability (a module/domain) | 3-30 stories, scaled by project size | `{DOCS_ROOT}/sprint-artifacts/backlog/epic-<NN>-<slug>.md` |
-| **Story** | One thin vertical slice of working behavior | XS-XL tasks, prefer M (4-8) | `{DOCS_ROOT}/sprint-artifacts/<sprint>/stories/story-<E>-<NN>-<slug>.md` |
-| **Sprint** | Scope to *complete* one or more epics, demo-ready | by project size | `{DOCS_ROOT}/sprint-artifacts/sprint-status.yaml` |
+| **Story** | One thin vertical slice of working behavior | XS-XL tasks, prefer M (4-8) | `{DOCS_ROOT}/sprint-artifacts/<increment>/stories/story-<E>-<NN>-<slug>.md` |
+| **Increment** | Scope to *complete* one or more epics, demo-ready | by project size | `{DOCS_ROOT}/sprint-artifacts/sprint-status.yaml` |
 
 `{DOCS_ROOT}` defaults to `docs/`. Epic count follows the project size set in the PRD classification — don't over-decompose a small feature into many tiny epics, and don't cram a large platform into a handful.
 
@@ -32,7 +32,7 @@ The rule is defined once, in the `roadmap` skill's **Increments** section; this 
 
 **An item with no `stage:` is in the CURRENT increment.** It is delivered, not deferred. Fail open, without exception: a run scoped to the current increment must pick up an unstamped item, because a missing frontmatter line silently dropping work is a worse failure than an item landing in the wrong increment. Do not "clean up" unstamped items by parking them. An item stamped with an *earlier* increment is also still in scope — it is unfinished work on something already promised. Only a strictly later increment puts an item out of scope, so stamp a `stage:` **forward**, never as a way to shelve something.
 
-`stage` is not `sprint`. An increment is a slice of delivered product with an observable definition of done; a sprint is a time-box that batches epics for capacity. A project that never runs sprints still delivers increments. Do not use one field to mean the other, and do not restate the increment's definition of done in a story — the story's own AC and DoD are what it is judged by.
+There is one axis, not two. An increment is a slice of delivered product with an observable definition of done — it is finished when its epics are complete and demo-ready, never when a date passes. This system has no calendar time-box, so a story or epic carries `stage:` and nothing else; do not reintroduce a second field (`sprint:`, `iteration:`) meaning the same thing. Do not restate the increment's definition of done in a story either — the story's own AC and DoD are what it is judged by.
 
 ## Cutting epics
 
@@ -44,7 +44,7 @@ An epic groups related capabilities that together deliver a major piece of produ
 
 Order epics for incremental delivery: walking skeleton first (proves the architecture, gives an early demo), happy path before edge cases, core before enhancements. Mark independent epics explicitly — they can run in parallel.
 
-Load `references/epic-template.md`. Each epic must carry forward: the FR coverage it satisfies, the units it touches, dependencies (requires/enables), epic-level acceptance criteria, and the story list with a dependency flow. That FR-coverage table is what lets anyone trace the epic back to requirements.
+Load `references/epic-template.md`. Each epic must carry forward: the FR coverage it satisfies, the units it touches, dependencies (requires/enables), epic-level acceptance criteria (each with an `<epic-id>-AC<n>` id and a "Proven by" entry), and the story list with a dependency flow. That FR-coverage table is what lets anyone trace the epic back to requirements.
 
 ## Cutting stories
 
@@ -56,24 +56,24 @@ One story = one thin vertical slice of working behavior, for one user type. Touc
 
 For each capability, write stories in this order: core happy path, then validation (bad input), then authorization (user can only reach their own data — a frequent source of production bugs), then edge cases. Size XS-XL; prefer **M**; an **L** that keeps growing is a signal the epic decomposition needs adjusting — split before writing.
 
-Load `references/story-template.md`. The part that makes a story buildable-without-questions is the **Required Reading** and **Tasks** sections: each task names the exact documents and sections to read (coding standards, the unit's data model, the relevant architecture section) and the output files, and references those docs rather than restating implementation detail. Acceptance criteria describe observable outcomes ("the order appears in the user's order list"), never internals ("the INSERT executes") — internals break on refactor.
+Load `references/story-template.md`. The part that makes a story buildable-without-questions is the **Required Reading** and **Tasks** sections: each task names the exact documents and sections to read (coding standards, the unit's data model, the relevant architecture section) and the output files, and references those docs rather than restating implementation detail. Acceptance criteria describe observable outcomes ("the order appears in the user's order list"), never internals ("the INSERT executes") — internals break on refactor. Every criterion carries a stable id `<story-id>-AC<n>` and a **Proven by** entry naming the test case id, test node id, or command that shows it holds — or the word `unproven`. Numbers are assigned once and never renumbered, so a test or review that cites `SHOP-S1-02-AC3` still means the same criterion after the story is edited. See the `acceptance-criteria` skill for the rule.
 
-## Batching into sprints
+## Batching into increments
 
-A sprint's scope is whatever it takes to *complete* one or more epics so they are demo-ready — never a partial epic, never several incomplete ones in parallel.
+An increment's scope is whatever it takes to *complete* one or more epics so they are demo-ready — never a partial epic, never several incomplete ones in parallel. It closes on scope, not on a date.
 
 - Capacity by project size: TOY 2-3 epics, SMALL 1-2, MEDIUM 1, LARGE 1, ENTERPRISE ~0.5 (plan to ~70-80% of capacity).
-- Definition of Done is a ladder: every sprint needs works-end-to-end + tests pass + demo-ready; SMALL+ adds code review, docs, deployable; MEDIUM+ adds integration tests and performance; ENTERPRISE adds security and load tests.
+- Definition of Done is a ladder: every increment needs works-end-to-end + tests pass + demo-ready; SMALL+ adds code review, docs, deployable; MEDIUM+ adds integration tests and performance; ENTERPRISE adds security and load tests.
 
-Record sprints in `references/sprint-template.yaml` form into `sprint-status.yaml`: per sprint a clear goal, `demo_ready` (what works end-to-end by the end of it), `stage` (which delivery increment this sprint advances — a name from the roadmap, omitted when none are named), capacity, DoD, and the epics it contains with status. The sprint's DoD is a per-sprint quality bar; the *increment's* definition of done lives in the roadmap and is never copied here. A vague goal is the main thing to avoid — "Order Management works end-to-end" beats "work on orders".
+Record the increment in `references/sprint-template.yaml` form into `sprint-status.yaml` (the filename is the artifact path FLOW.yaml declares — the vocabulary inside it is the increment's): `stage` (the increment's name, from the roadmap's Increments table, omitted when none are named), a clear goal, `demo_ready` (what works end-to-end when it lands), capacity, DoD, and the epics it contains with status. The DoD recorded here is the per-batch quality bar; the *increment's* definition of done lives in the roadmap and is never copied here. A vague goal is the main thing to avoid — "Order Management works end-to-end" beats "work on orders".
 
 ## Information handoff — the through-line
 
 At every level, ask: *can the next actor proceed without coming back to me?* This is the single discipline that makes a decomposition useful rather than decorative:
 
 - Epic → carries FR coverage, units touched, technical decisions/ADRs, and the story list.
-- Story → carries required reading (exact docs + sections), units + data model, acceptance criteria, and tasks with output files.
-- Sprint → carries a concrete goal, the demonstrable increment, and a definition of done.
+- Story → carries required reading (exact docs + sections), units + data model, id'd acceptance criteria each with its "Proven by" entry, and tasks with output files.
+- Increment → carries a concrete goal, what is demonstrable when it lands, and a definition of done.
 
 If a downstream agent would have to ask "which fields?", "which doc?", "what counts as done?" — the unit isn't finished.
 

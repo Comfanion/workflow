@@ -7,6 +7,14 @@ description: Use when finished code needs a pre-merge verdict — the reviewer's
 
 A code review answers one question: is this change safe and correct to merge? This skill is the **router and aggregator** — it does not hold one big checklist. It runs each review dimension as its own focused pass, then combines their verdicts. Splitting the review into dimensions is deliberate: a single monolithic checklist gets skimmed and rubber-stamped ("looks good") — the exact failure that lets AI slop and a hardcoded secret merge together. Each dimension forces a real, evidence-backed pass.
 
+## The reviewer is read-only
+
+A reviewer **reads** the code under review and writes **only** to the review artifact — the report it returns, or the plan/story file's `## Review` section. It never edits, appends to, reformats, or "quickly fixes" a file it is judging. This holds for every dimension pass and for every harness the review runs under, whether or not the harness enforces it.
+
+The reason is not tidiness. A reviewer that can edit its subject can make the subject match its verdict — change the code, then approve the code it just changed, and the verdict no longer measures anything. It also fails in dumber ways: a review report appended into the source file it judged once inserted a non-ASCII arrow into a Python module and turned a green suite red, so the review broke the very build it was asked to certify.
+
+If a finding needs a fix, it goes in the report as `path/file:line → issue → fix` and returns to the author. Handing back a diff is the author's job, not the reviewer's.
+
 ## Prepare before you read code
 
 Reviewing code without knowing what it was supposed to do produces opinions, not findings. Before dispatching dimensions:

@@ -10,6 +10,9 @@ The maintainability dimension of a code review. One job: will the next person (o
 ## Scope
 Always applies. Judge against the project's existing conventions and altitude, not personal taste.
 
+## Read-only
+Read the code under review; write only to the review artifact. Never edit, append to, or reformat a file you are judging, however small the cleanup looks — a reviewer that can change its subject can make the subject match its verdict, and the verdict then measures nothing. Findings go in the output below as `path/file:line` → issue → fix; applying the fix is the author's job.
+
 ## Checklist — work each item
 For each: checked → finding, or "checked, clean".
 

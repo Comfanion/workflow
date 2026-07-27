@@ -7,7 +7,7 @@ description: Author and maintain the project's temporary-decisions artifact — 
 
 Every project takes shortcuts. Hardcoded values to unblock a demo. A test skipped because the fixture is brittle. A feature flag left on. A "we'll move this later." Without a ledger, these become permanent — not by decision, but by forgetting. **This artifact is the ledger.** Each entry says exactly what the shortcut is, what it costs to keep, what would trigger removing it, when, and who owns the removal.
 
-It is also a planning input: when a sprint has slack, the ledger names the cheapest debt to clear; when an incident traces back to a known shortcut, the entry shows why the project chose it.
+It is also a planning input: when an increment has slack, the ledger names the cheapest debt to clear; when an incident traces back to a known shortcut, the entry shows why the project chose it.
 
 ## The inverse of an ADR
 
@@ -36,7 +36,7 @@ Every entry has the same six fields plus an id and a status. The format is rigid
 | **Why shortcut** | the constraint that forced it — date pressure, missing API, unclear requirement; not "it was faster" |
 | **Cost if kept** | what breaks or hurts the longer this stays; observable, not vague |
 | **Trigger to revisit** | the concrete event or condition that ends it; not "someday" |
-| **Deadline** | a date (`YYYY-MM-DD`) or a sprint reference |
+| **Deadline** | a date (`YYYY-MM-DD`) or the name of an increment from `{DOCS_ROOT}/roadmap.md` |
 | **Owner** | a named person or role |
 | **Status** | `open` \| `in-progress` \| `resolved` \| `accepted-as-permanent` |
 
@@ -49,7 +49,7 @@ The canonical copy-paste shape:
 - **Why shortcut:** <the constraint that forced it — date pressure, missing API, unclear requirement>
 - **Cost if kept:** <what breaks or hurts the longer this stays>
 - **Trigger to revisit:** <the concrete event or condition that ends this; not "someday">
-- **Deadline:** <YYYY-MM-DD or "next sprint after the trigger fires">
+- **Deadline:** <YYYY-MM-DD or the increment name by which it must be gone, e.g. "mvp">
 - **Owner:** <name / role / @handle>
 - **Status:** `open` | `in-progress` | `resolved` | `accepted-as-permanent`
 ```
@@ -70,7 +70,7 @@ A shortcut that lives in code carries a back-pointer at the site, using a `// TD
 // TD-12: hardcoded region until the config service ships — see docs/standards/temporary-decisions.md
 ```
 
-The comment names the id and one line of why; the full record stays in the ledger. A grep for `TD-` across the codebase must reconcile against the ledger — an orphan `// TD-NN` with no entry, or an `active` entry with no code reference where one is expected, is a defect. Stale entries get re-dated at sprint planning (with a reason).
+The comment names the id and one line of why; the full record stays in the ledger. A grep for `TD-` across the codebase must reconcile against the ledger — an orphan `// TD-NN` with no entry, or an `active` entry with no code reference where one is expected, is a defect. Stale entries get re-dated when the next increment is planned (with a reason).
 
 ## How to write the initial artifact
 
@@ -88,9 +88,9 @@ This is what other skills do when they touch the ledger.
 - If the implementation introduces a shortcut (hardcoded value, skipped test, mocked dep, feature flag, `TODO` worth remembering), **add an entry before finishing the story.** Reference the entry id in the code (`// TD-12: see docs/standards/temporary-decisions.md`).
 - If the implementation removes a shortcut, mark the matching entry `resolved` with the PR / commit reference.
 
-**`decomposition` — when planning a sprint:**
-- Read the ledger sorted by deadline. Any `open` entry whose deadline falls inside the sprint becomes a candidate story.
-- If the sprint has slack, pull the next-cheapest entry by `cost-if-kept`.
+**`decomposition` — when planning an increment:**
+- Read the ledger sorted by deadline. Any `open` entry whose deadline falls inside the increment becomes a candidate story.
+- If the increment has slack, pull the next-cheapest entry by `cost-if-kept`.
 
 **`code-review` — when reviewing a change:**
 - If the change introduces a shortcut without an entry, the reviewer's first ask is "open a temporary-decisions entry," not "remove the shortcut." Forcing removal in-PR causes scope creep.
@@ -115,12 +115,12 @@ If a `Trigger to revisit` fires and the team decides the shortcut is now the rig
 
 - Forgotten `TODO` comments shipping to production for years.
 - The same shortcut introduced twice because the first one was invisible.
-- A sprint with slack and no one knowing what to clear.
+- An increment with slack and no one knowing what to clear.
 - An incident review surprised by a shortcut everyone forgot about.
 
 ## Update protocol
 
-- The ledger is reviewed at every sprint planning. Stale entries get a status update or a re-deadline (with reason).
+- The ledger is reviewed every time an increment is planned. Stale entries get a status update or a re-deadline (with reason).
 - The reviewer who keeps catching the same shortcut in PRs files a meta-entry to prevent it (e.g. linter rule, template fix).
 - File any change to *this standard's rules* through `authoring-standards` (review before it propagates); don't fix it in a reviewer's head. (Updating ledger *entries* is routine work, not a standards change.)
 
@@ -132,7 +132,7 @@ If a `Trigger to revisit` fires and the team decides the shortcut is now the rig
 ## Who reads this artifact
 
 - `dev` — at the end of every story (write).
-- `decomposition` — at every sprint planning (read).
+- `decomposition` — every time an increment is planned (read).
 - `code-review` — at every change touching a shortcut (read + enforce).
 - `verification-before-completion` — at every completion claim (read).
 - `doc-impact` — routes `td-entry` actions here when a fix reveals an unrecorded shortcut (write).
@@ -149,5 +149,5 @@ Authored by the tech lead or solo developer. Updated by anyone implementing or r
 - `authoring-standards` — cross-cutting authoring rules; route any change to this standard's rules through it.
 - `using-standards` — consumer protocol.
 - `adr-writing` — when a temporary decision graduates to permanent.
-- `decomposition` — pulls entries into sprint planning.
+- `decomposition` — pulls entries into increment planning.
 - `code-review` — enforces the "open an entry, do not just merge the shortcut" rule.

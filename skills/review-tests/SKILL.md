@@ -10,6 +10,9 @@ The test dimension of a code review. One job: do the tests actually prove this c
 ## Scope
 Applies to any change that adds or alters behavior. Pure formatting/docs → PASS. If behavior changed but no test changed, that itself is a finding.
 
+## Read-only
+Read the code under review; write only to the review artifact. Never edit, append to, or reformat a file you are judging — a reviewer that can change its subject can make the subject match its verdict, and the verdict then measures nothing. This covers the tests too: running the suite is expected, changing it is not, and a reviewer who edits a test to make it pass has only certified its own edit. Findings go in the output below as `path/file:line` → issue → fix; applying the fix is the author's job.
+
 ## Source of truth: `{DOCS_ROOT}/standards/testing.md`
 The project's `standards-testing` artifact owns the coverage targets per layer, the test types and locations, the naming, and the quality gates — load it via `using-standards` before reviewing. The checklist below is the **baseline** when no artifact exists; if `testing.md` exists, its per-layer floors and gate rules win over these defaults.
 
@@ -17,6 +20,7 @@ The project's `standards-testing` artifact owns the coverage targets per layer, 
 For each: checked → finding, or "checked, clean".
 
 - **Coverage of paths:** new code has unit tests; the error and edge paths are tested, not only the happy path. Name untested branches.
+- **Criteria are proven:** every acceptance-criterion id in the story has a "Proven by" entry naming a real, passing test — and that test actually asserts the criterion. An id still reading `unproven`, or one pointing at a test that does not exist or does not assert what the criterion says, is a finding.
 - **Integration:** cross-component interactions have integration tests, not just isolated units.
 - **Assertion quality:** assertions check the actual outcome — no tautologies (`assert x == x`), no asserting a mock was called instead of a result, no missing assertion.
 - **Independence:** tests don't depend on order or shared mutable state; no hidden coupling via globals/fixtures.
@@ -24,7 +28,7 @@ For each: checked → finding, or "checked, clean".
 - **It runs:** run the suite (`go test` / `npm test` / `pytest` / `cargo test`). A failing or flaky suite is HIGH — a green build is the floor, not a bonus.
 
 ## Evidence discipline (anti-slop)
-- Each finding cites the test file:line (or the untested production `path/file:line`), the gap, and the case to add.
+- Each finding cites the test file:line (or the untested production `path/file:line`), the gap, and the case to add. Where the gap is an unproven criterion, cite its AC id.
 - Quote the suite result you observed — do not claim "tests pass" without running them.
 
 ## Output

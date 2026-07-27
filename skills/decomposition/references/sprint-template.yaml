@@ -1,6 +1,8 @@
-# Sprint Status Tracker
-# This file tracks the status of all epics and stories across sprints
-# Updated automatically by SM agent and Dev agent
+# Increment Status Tracker
+# This file tracks the status of all epics and stories across delivery increments.
+# The filename stays `sprint-status.yaml` — it is the artifact path declared in
+# FLOW.yaml and read by the platform; only the vocabulary inside it changed.
+# Updated automatically by the planning and dev roles.
 
 # =============================================================================
 # PROJECT METADATA
@@ -26,21 +28,18 @@ last_updated: "{{date}}"
 #   blocked       - Story blocked by dependency/issue
 
 # =============================================================================
-# CURRENT SPRINT
+# CURRENT INCREMENT
 # =============================================================================
-current_sprint:
-  number: 1
-  name: "Sprint 1 - Foundation"
-  start_date: "{{sprint_start}}"
-  end_date: "{{sprint_end}}"
-  goal: "{{sprint_goal}}"
-  demo_ready: "{{what_will_work_end_to_end_by_the_end_of_this_sprint}}"
-  # `stage` = which DELIVERY INCREMENT this sprint advances. A name from the
-  # Increments table in {DOCS_ROOT}/roadmap.md; omit if the project has not
-  # named its increments ahead. A sprint is a time-box, an increment is a
-  # slice of delivered product — one sprint never redefines an increment's
-  # definition of done, it only moves it forward. Read it in the roadmap.
+# An increment is scope, not calendar: it is done when its epics are complete and
+# demo-ready, not when a date passes. There is deliberately no start/end date here.
+current_increment:
+  # `stage` = the name of this increment. A name from the Increments table in
+  # {DOCS_ROOT}/roadmap.md; omit if the project has not named its increments
+  # ahead. The increment's definition of done lives in the roadmap and is never
+  # copied here — this file only tracks progress toward it.
   stage: "{{increment}}"
+  goal: "{{increment_goal}}"
+  demo_ready: "{{what_will_work_end_to_end_when_this_increment_is_delivered}}"
   capacity: "{{1L_epic_or_2M_epics}}"  # T-shirt or points
   definition_of_done:
     - "Works end-to-end (UI → API → DB)"
@@ -63,9 +62,9 @@ development_status:
   2-1-story-name: draft
 
 # =============================================================================
-# SPRINT BACKLOG (Stories for current sprint)
+# INCREMENT BACKLOG (Stories for the current increment)
 # =============================================================================
-sprint_backlog:
+increment_backlog:
   - key: "1-1-story-name"
     epic: "epic-1"
     title: "Story Title"
@@ -95,4 +94,4 @@ blockers: []
 # NOTES
 # =============================================================================
 notes: |
-  Sprint planning notes and decisions go here.
+  Increment planning notes and decisions go here.

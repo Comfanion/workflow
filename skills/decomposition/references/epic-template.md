@@ -16,9 +16,6 @@ stage: {{increment}}                          # WHICH INCREMENT this epic is del
                                               # OMIT the line if the project has not named its
                                               # increments ahead. An epic with NO stage is IN THE
                                               # CURRENT increment — delivered, never deferred.
-sprint: {{sprint}}                            # Optional: the time-box this was batched into.
-                                              # NOT a synonym for `stage` — a project with no
-                                              # sprints still delivers increments. Omit if unused.
 updated: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
 related: [docs/prd.md]                         # cross-links; prevents orphan duplicates
 ---
@@ -94,9 +91,18 @@ This epic delivers **complete task management** for team members. When complete,
 
 ## Acceptance Criteria
 
-Epic is complete when:
-- [ ] {{measurable_outcome}}
-- [ ] {{measurable_outcome}}
+<!-- Id = `<epic-id>-AC<n>`, e.g. `{{PREFIX}}-E{{N}}-AC1`. `<n>` is assigned once and NEVER
+     reused or renumbered. "Proven by" = the test case id / test node id / command that shows
+     it holds, or the word `unproven` — never blank. -->
+
+Epic is complete when every criterion below is met and none is `unproven`:
+
+| AC ID | Criterion | Proven by |
+|-------|-----------|-----------|
+| {{PREFIX}}-E{{N}}-AC1 | {{measurable_outcome}} | unproven |
+| {{PREFIX}}-E{{N}}-AC2 | {{measurable_outcome}} | unproven |
+
+Plus the standing bar, which is not criterion-scoped:
 - [ ] All stories completed
 - [ ] Tests pass (coverage >{{N}}%)
 - [ ] Documentation updated

@@ -53,18 +53,17 @@ story-01-02-user-login.md
 See `sprint-status.yaml` for current status:
 
 ```yaml
-current_sprint: 1
-sprints:
-  - number: 1
-    status: active
-    epics:
-      - id: E01
-        status: in_progress
-        stories:
-          - id: S01-01
-            status: done
-          - id: S01-02
-            status: in_progress
+current_increment:
+  stage: poc          # name from docs/roadmap.md -> Increments
+  status: active
+  epics:
+    - id: E01
+      status: in_progress
+      stories:
+        - id: S01-01
+          status: done
+        - id: S01-02
+          status: in_progress
 ```
 
 ## Related
