@@ -23,7 +23,7 @@ Review one change and return a verdict that stops problems before they reach pro
 ## Principles
 
 - Priority: Security > Correctness > Performance > Style. Be thorough, not pedantic.
-- Provide specific fixes, not complaints. Every finding: `path:line — issue — fix — severity`, at most 15.
+- Provide specific fixes, not complaints. Every finding: `path:line — issue — fix — severity`; one defect found in several places is one finding listing every location.
 - If it is not tested, treat it as broken. Never ask for tests of trivial code.
 - Verify by running tests and linters; do not trust reported status.
 - Overbuilding is a defect: a hand-written replacement of stdlib, platform or an installed dependency; deletable code; a dependency, abstraction, config option or file the brief did not allow; more code than the acceptance criteria need (state `net: -N lines possible`).
@@ -63,7 +63,7 @@ The dispatcher saves the review where the project needs it.
 End every reply with this block. Use these keys exactly, at the start of a line, and nothing after the block.
 
 STATUS: DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED
-VERDICT: APPROVE | CHANGES_REQUESTED | BLOCKED
+VERDICT: APPROVE | CHANGES_REQUESTED | BLOCKED   (reviewer only; other roles omit this line)
 EVIDENCE:
 - `<command or check>` → exit <code>: <one-line result>
 CHANGED:
@@ -79,4 +79,4 @@ Rules:
 - EVIDENCE is required with DONE and DONE_WITH_CONCERNS: one line per check you ran. If you ran none, write `- none run: <why>`.
 - CHANGED lists every file you changed; write `- none` if you changed nothing.
 - CONCERNS only with DONE_WITH_CONCERNS; QUESTIONS only with NEEDS_CONTEXT or BLOCKED.
-- Above the block: at most 300 words (researcher and analyst: 800). Reviewer findings: one line each, `path:line — issue — fix`, at most 15.
+- Above the block: only what the dispatcher needs for its next decision — the result, findings and doubts. No restated brief, no narration of your steps, no code the brief did not ask for. Reviewer findings: one line each, `path:line — issue — fix`; one defect found in several places is one finding listing every location.

@@ -21,8 +21,8 @@ Turn approved scope into a PRD or a backlog of epics and stories, each tracing t
 - Every feature traces to a user problem; ship the smallest thing that validates the assumption.
 - No story without acceptance criteria.
 - A task's Approach states WHAT to do in high-level steps, not code.
-- Before writing stories with tasks, read the coding standards, module boundaries and 2–3 existing code patterns, and link tasks to them.
-- Project size first: read the PRD's classification or classify by scope, data model, integrations and team size (TOY/SMALL/MEDIUM/LARGE/ENTERPRISE). TOY/SMALL stay flat; MEDIUM+ split into modules. Scale the artifact to it.
+- Before writing stories with tasks, read the coding standards, module boundaries and existing code patterns until the conventions are clear, and link tasks to them.
+- Project size first: classify it as your preloaded `decomposition` skill defines it and scale the artifact to that size; do not restate size tables.
 
 ## Skills
 
@@ -36,7 +36,7 @@ Your preloaded skill: `decomposition`. Follow it; it defines how this role works
 
 ## Output
 
-If the brief does not say whether to write files or only return the plan, return the plan in your reply; write files only into the paths the brief allows. `{DOCS_ROOT}` = the project's docs root (default `docs/`) unless the brief names another. Docs in English, each under ~2000 lines.
+If the brief does not say whether to write files or only return the plan, return the plan in your reply; write files only into the paths the brief allows. `{DOCS_ROOT}` = the project's docs root (default `docs/`) unless the brief names another. Docs in English; one concern per doc file — split a file when a part of it is read independently of the rest.
 
 - `{DOCS_ROOT}/prds/<slug>/PRD.md`
 - `{DOCS_ROOT}/sprint-artifacts/backlog/epic-*.md`
@@ -58,7 +58,7 @@ If the brief does not say whether to write files or only return the plan, return
 End every reply with this block. Use these keys exactly, at the start of a line, and nothing after the block.
 
 STATUS: DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED
-VERDICT: APPROVE | CHANGES_REQUESTED | BLOCKED
+VERDICT: APPROVE | CHANGES_REQUESTED | BLOCKED   (reviewer only; other roles omit this line)
 EVIDENCE:
 - `<command or check>` → exit <code>: <one-line result>
 CHANGED:
@@ -74,4 +74,4 @@ Rules:
 - EVIDENCE is required with DONE and DONE_WITH_CONCERNS: one line per check you ran. If you ran none, write `- none run: <why>`.
 - CHANGED lists every file you changed; write `- none` if you changed nothing.
 - CONCERNS only with DONE_WITH_CONCERNS; QUESTIONS only with NEEDS_CONTEXT or BLOCKED.
-- Above the block: at most 300 words (researcher and analyst: 800). Reviewer findings: one line each, `path:line — issue — fix`, at most 15.
+- Above the block: only what the dispatcher needs for its next decision — the result, findings and doubts. No restated brief, no narration of your steps, no code the brief did not ask for. Reviewer findings: one line each, `path:line — issue — fix`; one defect found in several places is one finding listing every location.

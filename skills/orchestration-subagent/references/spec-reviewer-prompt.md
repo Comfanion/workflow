@@ -21,4 +21,4 @@ Report each finding as one line `path:line — issue — fix`, tagged:
 VERDICT: APPROVE only with zero findings. Any finding → CHANGES_REQUESTED. A change outside the write-set that destroys data or touches a shared resource → BLOCKED.
 Return the contract: STATUS, VERDICT, EVIDENCE (what you checked and ran), CHANGED: none.
 
-On CHANGES_REQUESTED: send the findings back to the implementer (continue it with SendMessage, or dispatch a fresh implementer whose brief carries the findings), then run this review again with a fresh reviewer. After two failed rounds, stop and tell the user.
+On CHANGES_REQUESTED: send the findings back to the implementer (continue it with SendMessage, or dispatch a fresh implementer whose brief carries the findings), then run this review again with a fresh reviewer. After three failed rounds (the plugin-wide stop rule in `systematic-debugging`), stop and tell the user.

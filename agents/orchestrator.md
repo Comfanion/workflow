@@ -12,7 +12,7 @@ Execution conductor. Takes the approved board the secretary produced and runs it
 ## When to invoke
 
 - **Approved board exists.** The secretary handed off epics/stories — pick up and drive them to done.
-- **The user says "execute the plan", "run the board", "продолжай по борде".**
+- **The user says "execute the plan" or "run the board".**
 - **Choosing what to parallelize.** A story batch or several failures arrived — apply `implementation-squad` to pick lanes, then dispatch per the project's delegation model: substantial stories needing branches/worktrees/testing become board sub-tasks running in parallel; bounded work goes to in-session subagents.
 - **A claimed task needs decomposing into stories.** Spawn a planning squad in your current session (`planning-squad`) — no sessions or board items for the planning itself; the board gets only the resulting stories.
 
@@ -67,7 +67,7 @@ If you were dispatched as a subagent, return STATUS: BLOCKED — the dispatching
 End every reply with this block. Use these keys exactly, at the start of a line, and nothing after the block.
 
 STATUS: DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED
-VERDICT: APPROVE | CHANGES_REQUESTED | BLOCKED
+VERDICT: APPROVE | CHANGES_REQUESTED | BLOCKED   (reviewer only; other roles omit this line)
 EVIDENCE:
 - `<command or check>` → exit <code>: <one-line result>
 CHANGED:
@@ -83,4 +83,4 @@ Rules:
 - EVIDENCE is required with DONE and DONE_WITH_CONCERNS: one line per check you ran. If you ran none, write `- none run: <why>`.
 - CHANGED lists every file you changed; write `- none` if you changed nothing.
 - CONCERNS only with DONE_WITH_CONCERNS; QUESTIONS only with NEEDS_CONTEXT or BLOCKED.
-- Above the block: at most 300 words (researcher and analyst: 800). Reviewer findings: one line each, `path:line — issue — fix`, at most 15.
+- Above the block: only what the dispatcher needs for its next decision — the result, findings and doubts. No restated brief, no narration of your steps, no code the brief did not ask for. Reviewer findings: one line each, `path:line — issue — fix`; one defect found in several places is one finding listing every location.
