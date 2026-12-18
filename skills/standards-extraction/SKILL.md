@@ -45,7 +45,7 @@ Uniform entries, so ratification is a walk down a list:
 
 ## Never asserted
 
-The output ships `status: draft`, `provenance: inferred`. It is **not** a standards document and `using-standards` must not consume it as one. Ratification path: human review → the matching `standards-<topic>` skill authors the rule via `authoring-standards` → the candidate entry is removed with a pointer. (Mirrors the temporary-decisions graduate-to-ADR pattern: proposal ledger in, ratified artifact out.)
+The output ships `status: draft`, `provenance: inferred`. It is **not** a standards document and `using-standards` must not consume it as one. Ratification path: human review → the rule is authored by following `../standards-<topic>/SKILL.md` and `authoring-standards` → the candidate entry is removed with a pointer. (Mirrors the temporary-decisions graduate-to-ADR pattern: proposal ledger in, ratified artifact out.)
 
 ## Feeding the authors
 

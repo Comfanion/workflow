@@ -17,7 +17,7 @@ related:
 
 # Convention Candidates — {{repo}}
 
-> Ratification: human review → `standards-<topic>` authors the rule via
+> Ratification: human review → the rule is authored per the `standards-<topic>` guide via
 > `authoring-standards` → entry removed with a pointer. `using-standards`
 > must not consume this file as rules.
 
