@@ -1,37 +1,35 @@
-# Implementer subagent prompt
+# Implementer brief
 
-Construct the dispatch from this shape. Fill every bracket with concrete content — the subagent has no other context.
+Use for every implementation dispatch. The agent sees nothing but this brief, so fill every field. Scale it to the unit: a trivial unit gets one line per field. Never drop a field; write `none`.
+
+Dispatch: `subagent_type` = `fullstack-developer` by default (`backend-developer` / `frontend-developer` for a single-layer unit), `model` = the MODEL below. Exactly one unit per dispatch. Run units in parallel only when their write-sets are disjoint.
 
 ```
-You are implementing one task. You have a fresh, isolated context — everything you need is below.
-
-## Where this fits
-[1-3 sentences: what's being built, where this task sits in it. Just enough to orient.]
-
-## Your task
-[The full task text, verbatim. Do not assume the agent can read the plan.]
-
-## Required reading
-[Exact files + sections to read first: the relevant design doc, the unit's data model, the project coding standards. Paths only — let it read.]
-
-## Constraints
-- Follow the project's coding standards and existing patterns.
-- Touch only what this task requires; don't refactor adjacent code.
-- [Any task-specific constraint.]
-
-## Definition of done
-- Implemented to the task spec.
-- Tests written and passing (use the dev skill's TDD loop).
-- Self-reviewed; committed.
-
-## How to report back
-End with one status line and a short summary:
-- DONE — completed, tests pass.
-- DONE_WITH_CONCERNS — completed but flag doubts (list them).
-- NEEDS_CONTEXT — say exactly what information was missing.
-- BLOCKED — say what stopped you and what you tried.
-
-If anything is ambiguous, ask before you start rather than guessing.
+UNIT: <one story/task id + one-sentence goal. If it needs two units, dispatch twice.>
+WHY: <1–2 sentences: what the user asked for and where this unit fits.>
+ACCEPTANCE:
+- AC1: <observable outcome>
+WRITE-SET: <files/dirs it may change>. Everything else is read-only.
+SOURCE OF TRUTH: <files, docs, user decisions that define the target>. Do not invent targets, specs, APIs or values. If the source is missing or contradicts itself, stop and return NEEDS_CONTEXT.
+PRIOR ART: before writing any mechanism, search this codebase, the standard library, the platform and installed dependencies; reuse what exists and name it above the return block.
+STANDARDS: <project standards that apply, or none>.
+SIZE: the smallest change that meets ACCEPTANCE. Allowed beyond that: <new dependency / abstraction / config / file — or none>.
+VERIFY: <exact command(s)>, must exit 0. Write a failing test first for non-trivial logic (a branch, loop, parser, money or security path); a change with no logic branch needs no new test.
+DONE WHEN: every AC is shown by evidence (command + exit code, or file:line) and VERIFY passes.
+OUT OF SCOPE: <what not to touch>. No commit, push, deploy or further agents unless allowed here: <or none>. Report adjacent issues under CONCERNS; do not fix them.
+MODEL: <haiku | sonnet | opus> — <reason in a few words>
+RETURN: the return contract in your agent definition.
 ```
 
-Pick the model by complexity: 1-2 files with a complete spec → fast/cheap; multi-file integration → standard; design judgment → most capable.
+## Choosing MODEL
+- haiku — fully specified, mechanical: listed edits, renames, run-and-report.
+- sonnet — one story that needs judgement. The default.
+- opus — cross-module design, hard debugging, security-sensitive change.
+The reviewer of this unit must run on a different model (see the reviewer briefs).
+
+## Before you relay anything — acceptance step
+1. Footer present and well-formed? If not, continue the same agent (SendMessage to its id) and ask for it. Never accept prose as a result.
+2. NEEDS_CONTEXT: answer what the code, docs or conversation already answer and continue the same agent. Take to the user only questions of intent, merged, each with your recommendation.
+3. DONE: check every AC against EVIDENCE and CHANGED, and check the result against every requirement the user stated, not only this unit's. Re-run VERIFY yourself when it is cheap. Any gap → re-brief.
+4. Run the spec review, then the quality review.
+5. Only then report to the user: what is done and its evidence, what is not, what is unverified.
