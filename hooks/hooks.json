@@ -12,6 +12,18 @@
         ]
       }
     ],
+    "SubagentStop": [
+      {
+        "matcher": "comfanion:.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.cmd\" check-return-contract",
+            "async": false
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Skill",

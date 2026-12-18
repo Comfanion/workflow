@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# SubagentStop hook (matcher: comfanion:.*): checks the agent's last reply for the
+# Return contract footer. On a violation prints one {"decision":"block",...} object so
+# the agent is sent back once to fix it. Fails open: any doubt means no output, exit 0.
+# Bash + POSIX tools only (runs under macOS bash 3.2 and Git Bash).
+
+[ -t 0 ] && exit 0
+awk '
+function hex(s,   i, n, c) {
+  n = 0
+  for (i = 1; i <= length(s); i++) {
+    c = index("0123456789abcdef", tolower(substr(s, i, 1)))
+    if (c == 0) return -1
+    n = n * 16 + c - 1
+  }
+  return n
+}
+{ buf = buf $0 "\n" }
+END {
+  if (match(buf, /"stop_hook_active"[ \t\n]*:[ \t\n]*true/)) exit 0
+  t = buf; nat = 0; anyc = 0; doubt = 0; at = ""
+  while (match(t, /"agent_type"[ \t\n]*:[ \t\n]*"[^"]*"/)) {
+    v = substr(t, RSTART, RLENGTH); sub(/^.*:[ \t\n]*"/, "", v); sub(/"$/, "", v)
+    t = substr(t, RSTART + RLENGTH)
+    if (substr(v, 1, 10) == "comfanion:") anyc = 1
+    if (nat++ == 0) at = v
+    else if (v != at) doubt = 1
+  }
+  if (!anyc) exit 0
+  if (!match(buf, /"last_assistant_message"[ \t\n]*:[ \t\n]*"/)) exit 0
+  s = substr(buf, RSTART + RLENGTH); n = length(s); msg = ""; closed = 0
+  # Known limit: per-character decode is quadratic; replies over 200 KB skip the check. Copy plain runs with match() if large replies become common.
+  if (n > 200000) exit 0
+  for (i = 1; i <= n; i++) {
+    c = substr(s, i, 1)
+    if (c == "\"") { closed = 1; break }
+    if (c != "\\") { msg = msg c; continue }
+    i++; c = substr(s, i, 1)
+    if (c == "n") msg = msg "\n"
+    else if (c == "t") msg = msg " "
+    else if (c == "u") {
+      v = hex(substr(s, i + 1, 4)); i += 4
+      if (v == 10) msg = msg "\n"
+      else if (v >= 32 && v < 127) msg = msg sprintf("%c", v)
+      else if (v > 127) msg = msg "?"
+    }
+    else if (c == "\"" || c == "\\" || c == "/") msg = msg c
+  }
+  if (!closed) exit 0
+  nl = split(msg, L, "\n")
+  status = ""; ev = 0; eo = 0; evok = 0; changed = 0; q = 0; qn = 0; verdict = 0; vline = 0
+  for (i = 1; i <= nl; i++) {
+    l = L[i]
+    if (l ~ /^STATUS: (DONE|DONE_WITH_CONCERNS|NEEDS_CONTEXT|BLOCKED)([ \t(]|$)/ && l !~ /^[A-Z]+: [A-Z_]+[ \t]*\|/) { status = l; sub(/^STATUS: /, "", status); sub(/[ \t(].*$/, "", status) }
+    if (l ~ /^EVIDENCE:/) { ev = 1; eo = 1; evok = 0 }
+    else if (l ~ /^(STATUS|VERDICT|CHANGED|CONCERNS|QUESTIONS):/) eo = 0
+    else if (eo && l ~ /^[ \t]*[-*] /) evok = 1
+    if (l ~ /^CHANGED:/) changed = 1
+    if (l ~ /^QUESTIONS:/) q = 1
+    if (l ~ /^[ \t]*[0-9]+\. /) qn = 1
+    if (l ~ /^VERDICT: (APPROVE|CHANGES_REQUESTED|BLOCKED)([ \t(]|$)/ && l !~ /^[A-Z]+: [A-Z_]+[ \t]*\|/) verdict = 1
+    if (l ~ /^VERDICT:/) vline = 1
+  }
+  r = ""
+  if (status == "") r = r "; missing a line STATUS: DONE, DONE_WITH_CONCERNS, NEEDS_CONTEXT or BLOCKED at the start of a line"
+  if (status == "DONE" || status == "DONE_WITH_CONCERNS") {
+    if (!ev) r = r "; missing a line starting EVIDENCE:"
+    else if (!evok) r = r "; EVIDENCE: needs at least one line starting with a dash and a space before the next key (write - none run: <why> if you ran no check)"
+    if (!changed) r = r "; missing a line starting CHANGED: (write - none if you changed nothing)"
+    if (!doubt && at == "comfanion:reviewer" && !verdict) r = r "; missing a line VERDICT: APPROVE, CHANGES_REQUESTED or BLOCKED (reviewer only)"
+  }
+  if (status == "NEEDS_CONTEXT") {
+    if (!q) r = r "; missing a line starting QUESTIONS:"
+    if (!qn) r = r "; QUESTIONS: needs at least one numbered line such as 1. <question> - recommended: <answer>"
+  }
+  if (!doubt && at != "comfanion:reviewer" && vline) r = r "; only the reviewer returns VERDICT; remove the VERDICT line"
+  if (r == "") exit 0
+  printf "{\"decision\":\"block\",\"reason\":\"Return contract incomplete: %s. End your reply with the Return contract block from your agent definition.\"}\n", substr(r, 3)
+}
+' 2>/dev/null
+exit 0

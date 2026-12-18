@@ -56,6 +56,7 @@ done
 [[ -f hooks/hooks.json     ]] && ok "hooks/hooks.json"     || fail "missing hooks/hooks.json"
 [[ -f hooks/session-start  ]] && ok "hooks/session-start"  || fail "missing hooks/session-start"
 [[ -f hooks/run-hook.cmd   ]] && ok "hooks/run-hook.cmd"   || fail "missing hooks/run-hook.cmd"
+[[ -f hooks/check-return-contract ]] && ok "hooks/check-return-contract" || fail "missing hooks/check-return-contract"
 
 # --- Workflow control files at root (not under docs/) ---
 [[ -f FLOW.yaml           ]] && ok "FLOW.yaml"           || fail "missing FLOW.yaml"
