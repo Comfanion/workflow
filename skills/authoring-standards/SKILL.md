@@ -1,6 +1,6 @@
 ---
 name: authoring-standards
-description: Author or update a single standards artifact correctly — write it in the canonical standards source, state rules (not runnable artifacts), cite the governing ADR, keep it platform-wide, record the change, and put it through review before it propagates. Use whenever the user adds or changes a coding/architecture/testing/security/performance/api/database/git standard, consolidates a rule scattered across places into the one source, or mentions "update the standard", "add a standard", "write the coding standard". This is the cross-cutting discipline every `standards-<topic>` author obeys — the `standards` umbrella decides which artifacts exist; this decides how each one is written.
+description: "How to write or change one standards document; used by standards and ADRs."
 ---
 
 # Authoring Standards

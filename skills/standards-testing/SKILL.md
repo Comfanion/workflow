@@ -1,6 +1,7 @@
 ---
 name: standards-testing
 description: Author and maintain the project's testing standards artifact — testing pyramid, coverage targets per layer, test types and where they live, naming, Arrange-Act-Assert structure, mocking guidelines, and the quality gates. Use this whenever the user wants to "write the testing standards", "set coverage targets", "define test naming", "document the test pyramid", or mentions "testing standards", "coverage policy", "test types", or "mocking rules". Authors `{DOCS_ROOT}/standards/testing.md`. The source of truth for `review-tests`, `test-design`, and `dev`'s red-green-refactor loop; keep production code conventions in `standards-coding`.
+disable-model-invocation: true
 ---
 
 # Standards — Testing

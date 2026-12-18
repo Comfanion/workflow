@@ -1,6 +1,6 @@
 ---
 name: requirements-gathering
-description: Use when gathering, eliciting, collecting, refining, writing, reviewing, or validating requirements — i.e., turning a vague idea or stakeholder brief into atomic, measurable, testable, traceable functional (FR) and non-functional (NFR) statements, or checking an existing requirements document/spec for SMART quality, ambiguity, conflicts, and missing metrics. Trigger phrases: "gather/write/validate requirements", "elicit requirements", "requirements doc", "FR/NFR", "stakeholder needs", "define what we're building", "interview me for requirements", "review these requirements", "discovery", "requirements spec". Fires at the start of a new project or feature when requirements don't yet exist or are too vague. NOT for writing the PRD itself (use `prd-writing`), designing architecture (use the architecture skill), or creating epics (use the planning skill) — this skill only owns the requirements document that feeds them.
+description: "Use when the goal itself is unclear or large — a new product, service or feature with unknown users, scope or constraints: \"I want a system for…\", \"gather the requirements\", \"what do we need to…\". Interviews, then writes requirements with acceptance criteria. A bounded change to existing code goes to task-brief."
 ---
 
 # Requirements Gathering

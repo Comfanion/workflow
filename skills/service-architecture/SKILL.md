@@ -1,6 +1,6 @@
 ---
 name: service-architecture
-description: Use when designing, describing, reviewing, or validating the INTERNAL architecture of ONE service or application — the SERVICE altitude. Fire when the user wants to define internal module boundaries, pick the internal style (Layered, Hexagonal, Clean, Vertical Slices), record technology/stack decisions, decide whether DDD/CQRS/Event Sourcing applies, or check the design against the PRD and NFRs. Trigger phrases: "service architecture", "internal design", "service internals", "module boundaries within X", "high-level design / HLD", "architect the X service", "layered / hexagonal / clean architecture", "vertical slices", "technology stack", "validate service architecture". NOT for the system landscape (which services exist, how they interact, inter-service contracts, topology, Saga across services) — that is one altitude up, use `system-architecture`. NOT for one module's detailed data model, API, or event contract — that is one altitude down, use `unit-writing`.
+description: "Use to design or check the inside of ONE service — \"how should this service be built\", \"service architecture\", \"modules and layers\", \"pick the stack\". Module boundaries, internal style, stack decisions, checked against requirements. Several services and their contracts: system-architecture."
 ---
 
 # Service Architecture

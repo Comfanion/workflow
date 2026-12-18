@@ -1,6 +1,7 @@
 ---
 name: standards-temporary-decisions
 description: Author and maintain the project's temporary-decisions artifact — a living backlog of conscious shortcuts taken to ship faster (hardcoded values, skipped tests, deferred refactors, feature-flag stubs, "TODO until X"), each with the cost of keeping it, the trigger that ends it, the deadline, and the owner. Use this whenever the user wants to "track tech debt", "log a shortcut", "record a temporary decision", "manage TODOs at the project level", or mentions "tech debt backlog", "deferred work", "temporary fix", or "TODO ledger". Authors `{DOCS_ROOT}/standards/temporary-decisions.md` and provides the read/write protocol so `dev`, `decomposition`, and `code-review` keep it honest. Distinct from per-file `// TODO` comments — this is the project-wide ledger they should graduate to.
+disable-model-invocation: true
 ---
 
 # Standards — Temporary Decisions

@@ -1,6 +1,7 @@
 ---
 name: standards-git
 description: Author and maintain the project's git workflow artifact — branching model, branch naming, commit message format, PR/MR process, merge rules, and branch protection. Use this whenever the user wants to "write the git standards", "define branch naming", "set the commit format", "document the PR process", or mentions "git workflow", "trunk-based", "git flow", "conventional commits", or "branch protection". Authors `{DOCS_ROOT}/standards/git.md`. CI/CD pipeline definitions and deploy procedures belong to `release-engineering`; this artifact only sets the source-control conventions.
+disable-model-invocation: true
 ---
 
 # Standards — Git

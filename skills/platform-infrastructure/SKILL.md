@@ -1,6 +1,6 @@
 ---
 name: platform-infrastructure
-description: Write or review the platform-level infrastructure document — the shared substrate every service runs on: compute and servers, networks and boundaries, the clusters (message broker / database / cache), environments and their promotion gates, shared infra services (secrets, observability, gateway), the build and CI/CD conventions every repo follows, the deploy strategy, and the common platform-wide rules. Use whenever the user wants to document the shared/platform infrastructure, the cluster topology, environments, CI/CD conventions, the deploy strategy, or the platform-wide ops rules, or mentions "platform infra", "shared infrastructure", "clusters", "environments", "CI/CD conventions", or "deploy strategy". This is the SYSTEM-level infra (shared, standing reference) — for one service's place in it use `service-deployment`; for the act of shipping a specific version use `release-engineering`.
+description: "Platform infra doc (compute, networks, clusters, envs); used by system-architecture."
 ---
 
 # Platform Infrastructure

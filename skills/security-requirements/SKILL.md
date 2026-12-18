@@ -1,6 +1,6 @@
 ---
 name: security-requirements
-description: The requirements-time security skill: define what "secure" means for a feature *before* design begins. Elicit abuse and misuse cases (the malicious mirror of each user story), security non-functional requirements (authn, authz, audit, data protection, retention, rate limiting), compliance obligations for this feature (GDPR/PCI/HIPAA), and testable security acceptance criteria phrased as Given/When/Then. Run during requirements gathering — when the user says "security requirements", "abuse cases", "what are the security NFRs", "compliance needs for this feature", or when a story touches authentication, authorization, PII, financial, health, or external-input data; if none apply, record that and skip. Do NOT run this for: threat modeling, attack-surface, STRIDE, or data-flow threat analysis (use `threat-modeling` at design time); reviewing existing code, SAST, dependency, or secret scanning (use `review-security` at code level); or authoring and maintaining the org security standard / policy / checklist itself (use `standards-security`). This skill *consumes* a standard if one exists; it does not write one. Output: a Security section in requirements.md with testable acceptance criteria that feed `threat-modeling` and `review-security`.
+description: "Define what secure means for a feature before code; used by requirements work."
 ---
 
 # Security Requirements

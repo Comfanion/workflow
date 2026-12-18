@@ -1,6 +1,6 @@
 ---
 name: refactoring
-description: Use for planned, behavior-preserving restructuring that stands on its own — "refactor this module", "untangle X", "extract a layer", "pay down TD-NN", "restructure without changing behavior", "clean up this area before the next feature". This is MACRO refactoring with its own motivation, scope map, and batch plan; it drives the `refactor` flow (FLOW.yaml). Iron Law is absolute: TESTS GREEN BEFORE AND AFTER EVERY BATCH, AND NO BATCH MIXES BEHAVIOR CHANGE WITH STRUCTURE CHANGE. Where coverage is missing, characterization tests come first — you cannot preserve behavior you cannot observe. Do NOT use for: the micro refactor step inside `dev`'s red-green-refactor loop (that cleans code you just wrote, inside the story, under the same tests — no plan needed); fixing wrong behavior (`systematic-debugging` — if behavior is wrong it's a bug, and "refactoring" it is how bugs hide); a change that intentionally alters behavior (`dev`, with a story); reviewing someone else's refactor (`review-complexity` / `code-review`).
+description: "Use to restructure code without changing behaviour — \"refactor this\", \"clean up the code\", \"split into modules\", \"remove duplication\", \"simplify\". Name the motive, map the scope, keep tests green, move in small safe batches. New behaviour goes to dev; a bug to systematic-debugging."
 ---
 
 # Refactoring

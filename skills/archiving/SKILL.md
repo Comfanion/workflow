@@ -1,6 +1,7 @@
 ---
 name: archiving
 description: Archive an outdated document or piece of code instead of deleting it — move it under {DOCS_ROOT}/archive/ with metadata recording when, why, and what superseded it, then fix references and update the archive index. Use when retiring a document, shelving an old version after a major revision or scope pivot, or cleaning up superseded material. Archiving preserves history; deletion is not the goal here.
+disable-model-invocation: true
 ---
 
 # Archiving
