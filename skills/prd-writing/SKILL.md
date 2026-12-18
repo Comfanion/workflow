@@ -37,22 +37,22 @@ Detailed requirements are the source of truth the PRD summarizes. Before writing
 
 ## Project classification drives everything
 
-This is the mandatory first section of the PRD. The size you pick sets the depth of the PRD and the granularity of every downstream artifact — including how many epics the work decomposes into. Getting this right prevents both under-specifying large work and over-decomposing small work.
+This is the mandatory first section of the PRD. The class sets how deep the PRD and every downstream artifact go — what each must settle, not how long it is or how many units it holds. Getting this right prevents both under-specifying large work and over-building small work. Classify by the properties of the product, not by output size.
 
-| Size | Examples | PRD depth | Epics | Units? |
-|------|----------|-----------|-------|--------|
-| **TOY** | Calculator, Tetris, todo list | 2-3 pages, bullets OK | 3-5 (major features) | No |
-| **SMALL** | Blog, REST API, CLI tool | 3-5 pages | 5-10 (feature areas) | No |
-| **MEDIUM** | E-commerce, CRM | 5-10 pages, think in modules | 8-15 (one epic ≈ one module) | Yes — per module |
-| **LARGE** | SaaS, marketplace, payments | 10-20 pages, think in domains | 15-30 (one epic ≈ one domain) | Yes — full |
-| **ENTERPRISE** | Banking, healthcare, ERP | 20-50 pages, strategic | 30+ | Yes — audit-ready |
+| Class | Defined by | Examples | PRD must settle | Units? |
+|-------|-----------|----------|-----------------|--------|
+| **TOY** | One person builds and uses it; nothing depends on it; a mistake costs a retry | Calculator, Tetris, todo list | Goal, in/out of scope, how success is checked (bullets are enough) | No |
+| **SMALL** | One product with real users or one consuming system; one deployable; a mistake costs a fix, and no data others rely on is at risk | Blog, REST API, CLI tool | Plus measurable success criteria and the business rules | No |
+| **MEDIUM** | Several modules built in parallel by different people or agents, with contracts between them; holds user data that must not be lost | E-commerce, CRM | Plus scope per module and the boundaries between modules named | Yes — per module |
+| **LARGE** | Several domains or services that deploy independently, with external integrations; handles money, or data whose loss or leak has a legal or financial cost | SaaS, marketplace, payments | Plus scope per domain, integration constraints and risks | Yes — full |
+| **ENTERPRISE** | Regulated or audited; decisions need recorded evidence and sign-off | Banking, healthcare, ERP | Plus compliance constraints and who signs off | Yes — audit-ready |
 
-"One epic ≈ one module/domain" is the anti-over-decomposition rule: don't split a medium feature into many tiny epics, and don't cram a large platform into a handful.
+A section exists only if a decision depends on it; the PRD is as long as the decisions it must settle. How many epics, stories and sprints is decided in `decomposition` (see "The granularity ladder") from the distinct user capabilities in scope, never from the class.
 
 ## How to write it
 
 1. Read the requirements document (or gather requirements first).
-2. Load the template: `references/template.md`. It carries the full section structure, size-impact guidance, and worked examples.
+2. Load the template: `references/template.md`. It carries the full section structure, what each class requires, and worked examples.
 3. Fill every `{{placeholder}}`. Remove sections that genuinely don't apply (e.g. the AI-specific section for a non-AI product), rather than leaving them empty.
 4. Make every goal measurable. "Improve UX" gives nobody a target; "reduce checkout abandonment from 40% to 25%" does.
 5. Make non-goals explicit. If mobile is out of scope, write it — an absent non-goal reads as "build it".

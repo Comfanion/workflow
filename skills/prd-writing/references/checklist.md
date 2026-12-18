@@ -27,16 +27,16 @@ Use this checklist to validate PRD before proceeding to architecture design.
 
 ## Functional Requirements Quality
 
-### SMART Validation (Score each FR 1-5)
+### SMART Validation (pass/fail each FR per criterion)
 
-| FR # | Specific | Measurable | Attainable | Relevant | Traceable | Avg | Flag |
-|------|----------|------------|------------|----------|-----------|-----|------|
-| FR-001 | | | | | | | |
-| FR-002 | | | | | | | |
-| ... | | | | | | | |
+| FR # | Specific | Measurable | Attainable | Relevant | Traceable | Flag |
+|------|----------|------------|------------|----------|-----------|------|
+| FR-001 | | | | | | |
+| FR-002 | | | | | | |
+| ... | | | | | | |
 
-**Legend:** 1=Poor, 3=Acceptable, 5=Excellent
-**Flag:** X = Any score < 3
+**Legend:** each cell is pass or fail.
+**Flag:** the reason, for any criterion that fails
 
 ### Acceptance Criteria
 - [ ] Every FR has acceptance criteria
@@ -113,23 +113,21 @@ Use this checklist to validate PRD before proceeding to architecture design.
 
 ## Validation Summary
 
-| Category | Score | Status | Notes |
-|----------|-------|--------|-------|
-| Structure Completeness | /10 | | |
-| FR Quality (SMART) | /10 | | |
-| NFR Quality | /10 | | |
-| Traceability | /10 | | |
-| Consistency | /10 | | |
-| Risk Coverage | /10 | | |
+| Category | Status | Failed items |
+|----------|--------|--------------|
+| Structure Completeness | pass / fail | |
+| FR Quality (SMART) | pass / fail | |
+| NFR Quality | pass / fail | |
+| Traceability | pass / fail | |
+| Consistency | pass / fail | |
+| Risk Coverage | pass / fail | |
 
-**Overall Score:** /60
+A category passes, or lists the items it failed. The status follows from the failed items:
+
 **Status:** APPROVED / NEEDS REVISION / BLOCKED
-
-### Severity Levels
-- **60-54:** Excellent - Ready for architecture
-- **53-42:** Good - Minor improvements recommended
-- **41-30:** Acceptable - Some revisions needed
-- **<30:** Needs Work - Significant revision required
+- **APPROVED:** every category passes
+- **NEEDS REVISION:** a category failed; its failed items are listed with the fix for each
+- **BLOCKED:** a prerequisite, such as the requirements document, is missing
 
 **Action Items:**
 1. [High priority item]
