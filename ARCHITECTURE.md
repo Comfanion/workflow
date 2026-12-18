@@ -15,7 +15,7 @@ the portable model.
 
 The toolkit separates **who** is looking at the problem from **how** the work gets done.
 Roles are viewpoints; skills are a shared library. The two are **not** wired together —
-no role owns a fixed set of skills.
+no role owns a fixed set of skills (a role's frontmatter may preload a few it always uses).
 
 ### Roles (WHO — viewpoints)
 
@@ -28,8 +28,9 @@ Each role:
 
 1. Carries a mission and a defined scope of responsibility.
 2. Applies the judgment and priorities of that viewpoint.
-3. Does **not** own a skill list and does **not** reference other roles.
+3. Does **not** reference other roles; its frontmatter sets its `model`, its restricted tools and, for most roles, the few skills it preloads.
 4. Selects whatever skills the task at hand needs — drawing freely from the shared library.
+5. Ends its reply with one return contract: `STATUS`, `EVIDENCE`, `CHANGED`, `CONCERNS`, `QUESTIONS`, plus `VERDICT` for the `reviewer`.
 
 ### Skills (HOW — shared library)
 
@@ -44,7 +45,8 @@ Each skill:
 2. Ships its templates and checklists under `references/`.
 3. Is role-agnostic — **any** role may load **any** skill.
 4. **Auto-surfaces by its own description** when a task matches it; it is not bound to a
-   role and is loaded on demand, not always-on.
+   role and is loaded on demand, not always-on. Skills marked `disable-model-invocation` do
+   not auto-surface; the agent reads them from their file.
 
 ---
 
@@ -92,7 +94,7 @@ roles — they run the work rather than author an artifact (see [Coordination La
 
 ---
 
-## Skills (62)
+## Skills (63)
 
 A single shared library. Any role draws from it; skills surface by task match (each skill's
 own description), **not** by role assignment. The grouping below is by purpose only — it
@@ -101,12 +103,13 @@ does not bind any skill to a role.
 ### Toolkit entry point
 | Skill | Purpose |
 |-------|---------|
-| `using-comfanion` | The router: at the start of a task, check whether a skill applies and invoke it before improvising; user instructions outrank skills. The one skill surfaced automatically (others load on demand) — on Claude Code via an optional SessionStart hook |
+| `using-comfanion` | The router: at the start of a task, check whether a skill applies and invoke it before improvising; user instructions outrank skills. Not injected at session start (the SessionStart hook injects a short static router instead); it is `disable-model-invocation`, so it is read from its file, not through the Skill tool |
 | `using-standards` | The consumer of already-written standards — at the start of design / dev / review, find the project's standards index and load only the artifacts the task touches |
 
 ### Planning & Requirements
 | Skill | Purpose |
 |-------|---------|
+| `task-brief` | Intake for a vague, new or multi-part request, before any edit: restate the goal and done criteria, list assumptions, plan with a check per step, ask only blocking questions |
 | `requirements-gathering` | Elicit FR/NFR; also covers requirements validation (SMART, no conflicts) |
 | `prd-writing` | Write the PRD; also covers PRD validation / completeness |
 | `acceptance-criteria` | Write testable acceptance criteria (Given/When/Then) |
@@ -144,7 +147,7 @@ does not bind any skill to a role.
 ### Decomposition
 | Skill | Purpose |
 |-------|---------|
-| `decomposition` | Break work into epics → stories → sprints |
+| `decomposition` | Break work into epics → stories → sprints; each cut unit gets an S / M / L estimate |
 
 ### Implementation & Quality
 | Skill | Purpose |
@@ -154,7 +157,7 @@ does not bind any skill to a role.
 | `test-scenarios` | Author concrete test cases / scenarios (also done during implementation) |
 | `test-execution` | Run tests and apply the QA gate |
 | `unit-writing` | Write per-module/domain unit docs (data model, API surface, event schemas) |
-| `code-review` | Umbrella router: runs the review dimensions below and aggregates one PASS/CHANGES/BLOCKED verdict |
+| `code-review` | Umbrella router: runs the review dimensions below and aggregates one APPROVE / CHANGES_REQUESTED / BLOCKED verdict |
 | `review-security` | Review dimension — code-level security (secrets, injection, authz); always blocks on a real finding |
 | `review-correctness` | Review dimension — logic, unmet acceptance criteria, races |
 | `review-tests` | Review dimension — suite health and coverage of core paths |
@@ -244,10 +247,14 @@ typically drives it, dispatches the work via one of the two mechanics, and gates
 result before advancing. Each role is a viewpoint that selects whatever skills the task needs; the
 coordination layer decides *who* runs *when* and whether the output is good enough.
 
-The conducting agent enters through **`using-comfanion`** — the router that, at the start of
-a task, checks whether a skill applies and invokes it before improvising. On Claude Code an
-optional `SessionStart` hook (the toolkit's one harness-specific addition, under `hooks/`)
-surfaces that skill automatically; remove `hooks/` to run purely multi-harness. Two craft
+The conducting agent enters through a short router, backed by **`using-comfanion`** (read from
+its file): at the start of a task it checks whether a skill applies and invokes it before
+improvising. On Claude Code and Codex an
+optional `SessionStart` hook (under `hooks/`) injects a short skill router that sends the agent to the matching skill, or to
+`task-brief` for a vague request. The same directory holds a `SubagentStop` hook that checks the
+return contract of `comfanion:` role agents and a `PreToolUse` hook that logs skill use locally
+(both target Claude Code);
+remove `hooks/` to run purely multi-harness. Two craft
 gates apply across every phase regardless of role: **`verification-before-completion`** (no
 completion claim without fresh evidence) and **`systematic-debugging`** (root cause before
 any fix). **`receiving-code-review`** governs the author's side of the review gate.
@@ -287,15 +294,23 @@ is no harness-specific prefix — packaging for a given harness is layered on el
 │   │       └── checklist.md
 │   └── ...
 │
-└── hooks/                       # OPTIONAL, Claude Code only — the one
-    ├── hooks.json               # harness-specific layer: a SessionStart
-    ├── run-hook.cmd             # hook that surfaces `using-comfanion`.
-    └── session-start            # Delete this dir to stay fully neutral.
+├── scripts/
+│   ├── check-skill-budget.py       # skill tiers, listing size, session-start payload size
+│   ├── test-return-contract.sh    # fixture tests for check-return-contract
+│   └── verify-plugin-structure.sh # manifests and symlinks intact
+│
+└── hooks/                       # OPTIONAL — the harness-specific layer:
+    ├── hooks.json               # three hooks (SessionStart, SubagentStop,
+    ├── run-hook.cmd             # PreToolUse). Delete this dir to stay
+    ├── session-start            # fully neutral.
+    ├── check-return-contract    # SubagentStop: role-agent return contract
+    └── log-skill-use            # PreToolUse(Skill): local usage log
 ```
 
 The skill/role library is multi-harness Markdown. The only harness-specific piece is the
-optional `hooks/` directory: on Claude Code it injects the `using-comfanion` router at
-session start so the library is actually used rather than skipped. It is opt-in by presence —
+optional `hooks/` directory: it injects a short skill router at session start so the
+library is actually used rather than skipped, checks role-agent replies, and logs skill use locally
+(off with `COMFANION_USAGE_LOG=0`). It is opt-in by presence —
 removing `hooks/` changes nothing about the skills themselves.
 
 Examples of `references/` payloads:
