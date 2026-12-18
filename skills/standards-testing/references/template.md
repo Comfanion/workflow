@@ -55,17 +55,17 @@ Section-addressable — read only the sections your task needs; the whole doc is
 
 | Layer | Minimum | Target | Priority |
 |-------|---------|--------|----------|
-| **Domain** | 90% | **100%** | HIGHEST |
-| Application | 70% | 80% | High |
-| Infrastructure | 50% | 60% | Medium |
-| Interfaces | 60% | 70% | Medium |
-| **Overall** | **75%** | **85%** | - |
+| **Domain** | {{min}} | **{{target}}** | HIGHEST |
+| Application | {{min}} | {{target}} | High |
+| Infrastructure | {{min}} | {{target}} | Medium |
+| Interfaces | {{min}} | {{target}} | Medium |
+| **Overall** | **{{min}}** | **{{target}}** | - |
 
 **Why Domain Tests First?**
 - Easiest to write - No mocks, no database, pure code
 - Fastest to run - No external dependencies
 - Most valuable - Business logic bugs affect everything
-- 100% achievable - No infrastructure complexity
+- Full coverage is achievable - No infrastructure complexity
 
 ---
 
@@ -102,7 +102,7 @@ import (
 
 **Location:** `domain/*_test.go`
 **Dependencies:** None (pure Go)
-**Speed:** < 1ms per test
+**Speed:** {{budget}} (no I/O; fast enough to run on every change)
 
 **What to test:**
 - Aggregates (business rules, state transitions)
@@ -147,7 +147,7 @@ func TestOrder_AddItem(t *testing.T) {
 
 **Location:** `application/usecase/*_test.go`
 **Dependencies:** Mocked repositories/ports
-**Speed:** < 10ms per test
+**Speed:** {{budget}} (ports mocked)
 
 **What to test:**
 - Use case orchestration
@@ -160,7 +160,7 @@ func TestOrder_AddItem(t *testing.T) {
 
 **Location:** `infrastructure/*_test.go` or `tests/integration/`
 **Dependencies:** Real database (testcontainers)
-**Speed:** 100ms - 1s per test
+**Speed:** {{budget}} (real dependencies; runs before merge)
 
 **What to test:**
 - Repository implementations
@@ -174,7 +174,7 @@ func TestOrder_AddItem(t *testing.T) {
 
 **Location:** `interfaces/http/*_test.go`
 **Dependencies:** Mocked use cases
-**Speed:** < 50ms per test
+**Speed:** {{budget}} (service mocked)
 
 **What to test:**
 - Request parsing
@@ -186,7 +186,7 @@ func TestOrder_AddItem(t *testing.T) {
 
 **Location:** `tests/e2e/`
 **Dependencies:** Full system
-**Speed:** 1-10s per test
+**Speed:** {{budget}} (critical flow only; kept few)
 
 **What to test:**
 - Critical user flows only
@@ -294,8 +294,8 @@ test:
 
 | Check | Threshold | Action |
 |-------|-----------|--------|
-| Overall coverage | < 75% | Block merge |
-| Domain coverage | < 90% | Warn |
+| Overall coverage | < {{N}}% | Block merge |
+| Domain coverage | < {{N}}% | Warn |
 | Test failures | Any | Block merge |
 | Race conditions | Any | Block merge |
 

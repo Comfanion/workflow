@@ -4,7 +4,7 @@
 - [ ] Coverage table covers every layer that exists in the architecture.
 - [ ] Per-layer reasons given, not just numbers.
 - [ ] Every test type lists: location, dependencies, speed budget, what-to-test, canonical pattern.
-- [ ] Naming pattern stated for files and for test functions, with two examples.
+- [ ] Naming pattern stated for files and for test functions, with examples that make the pattern unambiguous.
 - [ ] Structure section names a default (AAA or GWT) and shows it.
 - [ ] Mocking guidelines name the four standard mock targets (repos, external APIs, time, randomness) and forbid mocking domain.
 - [ ] Test-data section covers builders and golden files.

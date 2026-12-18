@@ -28,7 +28,7 @@ When to use which type of test and how much coverage.
 **What:** Individual components in isolation  
 **When:** Business logic, calculations, validations  
 **Speed:** Fast (milliseconds)  
-**Coverage:** 70-80%
+**Covers:** the logic of each rule and branch
 
 **Example:**
 ```typescript
@@ -43,7 +43,7 @@ it('calculates order total', () => {
 **What:** Multiple components working together  
 **When:** Module boundaries, API contracts, DB operations  
 **Speed:** Medium (seconds)  
-**Coverage:** 50-60%
+**Covers:** each contract between parts
 
 **Example:**
 ```typescript
@@ -58,7 +58,7 @@ it('creates order in database', async () => {
 **What:** Complete user scenarios  
 **When:** Critical user flows, smoke tests  
 **Speed:** Slow (minutes)  
-**Coverage:** 20-30% of critical paths
+**Covers:** the critical user flows
 
 **Example:**
 ```typescript
@@ -74,26 +74,19 @@ it('user can place order', async () => {
 
 ---
 
-## Coverage Targets
+## Depth of Testing
 
 ### By Layer
 
-| Layer | Target | Focus |
-|-------|--------|-------|
-| **Domain** | 80%+ | Business rules, state transitions |
-| **Application** | 70%+ | Use cases, orchestration |
-| **Infrastructure** | 50%+ | Adapters, repositories |
-| **API** | 60%+ | Endpoints, validation |
-| **UI** | 40%+ | Critical user flows |
+What each layer must have tested is defined once in `SKILL.md` ("Test effort follows the cost of a bug").
 
-### By Project Size
+### By Project Class
 
-| Size | Unit | Integration | E2E |
-|------|------|-------------|-----|
-| **TOY** | 60%+ | 30%+ | 10%+ |
-| **SMALL** | 70%+ | 40%+ | 20%+ |
-| **MEDIUM** | 75%+ | 50%+ | 25%+ |
-| **LARGE** | 80%+ | 60%+ | 30%+ |
+Classes are defined in `prd-writing`. Depth follows what a bug would cost:
+
+- **TOY, SMALL** (no data others rely on is at risk): a test per acceptance criterion.
+- **MEDIUM** (holds user data): plus integration tests for every contract it relies on.
+- **LARGE, ENTERPRISE** (handles money or regulated data): plus end-to-end tests for each critical flow and the failure paths.
 
 **Don't chase 100%** - Focus on critical paths.
 
@@ -242,11 +235,11 @@ stages:
 
 unit-tests:
   script: npm test
-  coverage: 80%
+  coverage: {{project gate, if any}}
   
 integration:
   script: npm run test:integration
-  coverage: 50%
+  coverage: {{project gate, if any}}
   
 e2e:
   script: npm run test:e2e

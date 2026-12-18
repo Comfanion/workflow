@@ -26,7 +26,7 @@ Use this checklist when reviewing implemented code before marking story as "done
 
 ### Code Structure
 - [ ] Single responsibility principle followed
-- [ ] Functions are focused and small (<50 lines)
+- [ ] Each function does one thing
 - [ ] No code duplication
 - [ ] Clear naming conventions
 - [ ] Appropriate abstractions used
@@ -51,7 +51,7 @@ Use this checklist when reviewing implemented code before marking story as "done
 - [ ] Integration tests for component interactions
 - [ ] Edge cases tested
 - [ ] Error scenarios tested
-- [ ] Coverage meets requirements (80%+ for domain)
+- [ ] Every acceptance criterion and every non-trivial branch of domain logic has a test; the project's coverage gate, if it sets one, is met
 
 ### Test Quality
 - [ ] Tests are independent
