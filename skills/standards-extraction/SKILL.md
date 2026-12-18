@@ -13,9 +13,9 @@ Checkable, not vibes:
 
 | Observation | Class |
 |-------------|-------|
-| ≥5 occurrences AND ≥80% consistency | **candidate** convention |
-| 50–80% consistency | **contested** — record both variants, flag for a human decision |
-| <50% consistency or <3 occurrences | accident — drop it |
+| The clear majority, seen across unrelated parts of the codebase | **candidate** convention |
+| Two variants both in real use, neither dominant | **contested** — record both variants, flag for a human decision |
+| A minority variant or isolated occurrences | accident — drop it |
 
 Recency tiebreak: when the newest files consistently use one variant, note the drift direction — the team may already be migrating, and the candidate should follow where they are going, not where they were.
 
@@ -37,7 +37,7 @@ Uniform entries, so ratification is a walk down a list:
 ```markdown
 ### C-{{NN}} — {{one-line rule, do/don't phrasing}}
 
-- **Evidence:** {{n}} occurrences · {{2-3 file:line citations}}
+- **Evidence:** {{n}} occurrences · {{file:line citations that let a reviewer check the claim}}
 - **Exceptions:** {{where the code deviates, cited}}
 - **Confidence:** candidate | contested ({{variant split if contested}})
 - **Target artifact:** standards/{{coding|testing|api|database|…}}.md

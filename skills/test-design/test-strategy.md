@@ -228,9 +228,9 @@ Write code first, then tests.
 # Example CI pipeline
 stages:
   - lint
-  - unit-tests      # Fast (1-2 min)
-  - integration     # Medium (5-10 min)
-  - e2e            # Slow (15-30 min)
+  - unit-tests      # Fast
+  - integration     # Medium
+  - e2e            # Slow
   - deploy
 
 unit-tests:

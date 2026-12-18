@@ -39,7 +39,7 @@ Read `{DOCS_ROOT}/standards/README.md`. It enumerates the artifacts that exist a
 | Any story that takes a shortcut | `temporary-decisions.md` (write) |
 | Architecture / stack decision | `coding.md` (for layering vocabulary), plus whichever sibling the decision is about |
 
-If two or three artifacts apply, load them all — they are small on purpose. If you think more than four apply to a single story, the story is probably too big; flag it to `decomposition` before loading everything.
+If several artifacts apply, load them all — they are short on purpose. If a single story seems to need most of them, it probably spans several concerns; flag it to `decomposition` before loading everything.
 
 ## Selective load, level 2 — read the artifact's Reading guide
 

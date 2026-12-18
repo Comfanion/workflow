@@ -24,7 +24,7 @@ Index types, when to use, and optimization.
 - **JOIN conditions** - Both sides
 
 ### ❌ Don't Index
-- Small tables (< 1000 rows)
+- Tables small enough that a full scan is cheap
 - Columns with low cardinality (few unique values)
 - Frequently updated columns (write overhead)
 - Every column (storage waste)

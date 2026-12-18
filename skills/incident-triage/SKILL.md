@@ -53,11 +53,11 @@ If all three: roll back now (mechanics → `release-engineering`), confirm the s
 
 ## Hotfix vs normal flow
 
-A hotfix skips nothing except the calendar — verify, review, and doc-impact still run (backfilled within 48h if truly racing). Hotfix path only when **ALL** hold:
+A hotfix skips nothing except the calendar — verify, review, and doc-impact still run (backfilled before the incident is closed if truly racing). Hotfix path only when **ALL** hold:
 
 1. S1/S2 with ongoing user-facing impact or active data corruption.
 2. Rollback is unavailable or insufficient (the rollback-first rule did not resolve it).
-3. The fix is estimated at ≤2 production files with no schema or contract change.
+3. The fix is confined to the failing code path, with no schema or contract change.
 
 Any criterion false → normal story path, even for an incident whose bleeding a rollback already stopped. If mid-fix the patch outgrows criterion 3, demote to the story path — the estimate was wrong, not the rule.
 

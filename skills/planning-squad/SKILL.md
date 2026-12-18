@@ -41,7 +41,7 @@ Each agent's prompt must carry:
 
 ## Synthesize
 
-You merge; agents don't see each other's output. Read all four returns, fill the epic/story templates from `decomposition`, and resolve conflicts between perspectives yourself — you hold the goal, so a PO/architect disagreement is yours to settle (or to raise with the user if it changes scope).
+You merge; agents don't see each other's output. Read every return, fill the epic/story templates from `decomposition`, and resolve conflicts between perspectives yourself — you hold the goal, so a PO/architect disagreement is yours to settle (or to raise with the user if it changes scope).
 
 Then validate exactly as `decomposition` requires: story checklist, dependency graph is a DAG, every named skill exists in the catalog. The squad's output is raw material — the validation gate is still yours.
 

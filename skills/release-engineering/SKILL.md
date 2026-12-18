@@ -81,7 +81,7 @@ Never trigger a production deploy, `git push` to a deploy branch, or run a relea
 HTTP 200 is not "working." After the switch:
 
 - **Smoke checks** — run the critical-path checks against the deployed version (a real request through the main flow), and quote the result before declaring success.
-- **Observability** — watch error rate, latency, saturation, and the one or two business metrics that prove the feature works, across the post-deploy window. A clean deploy with a quietly broken feature is a failed release.
+- **Observability** — watch error rate, latency, saturation, and the business metrics that prove the feature works — only those, across the post-deploy window. A clean deploy with a quietly broken feature is a failed release.
 - **Decision point** — healthy → close the release; degraded → execute the rollback plan, don't debug in place under load.
 
 Only after smoke checks pass and metrics hold is the release "done."
