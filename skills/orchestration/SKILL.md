@@ -1,6 +1,6 @@
 ---
 name: orchestration
-description: "Use when work should run across subagents — \"do it with agents\", \"parallelize\", \"orchestrate\", or an approved plan with several stories. One story per agent, parallel only for disjoint files, model set explicitly, read-only review on a different model after each unit."
+description: "Use when work should run across subagents — \"do it with agents\", \"parallelize\", \"orchestrate\", or an approved plan with several stories. One story per agent, parallel only for disjoint files, the least capable model that can do each unit, a review gate after each unit before the next starts."
 ---
 
 # Orchestration

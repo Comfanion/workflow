@@ -1,6 +1,6 @@
 ---
 name: dev
-description: "Use to implement an agreed change or story — \"implement this\", \"build it per the plan\", \"write the code\", \"take the next story\". Study nearby code, failing test first for non-trivial logic, minimal code to green, refactor, review. Needs an agreed goal (task-brief or a story). A failure to diagnose goes to systematic-debugging."
+description: "Use to implement an agreed change or story — \"implement this\", \"build it per the plan\", \"write the code\", \"take the next story\". Study nearby code, failing test first for any change to logic, minimal code to green, refactor, review. Needs an agreed goal (task-brief or a story). A failure to diagnose goes to systematic-debugging."
 ---
 
 # Dev

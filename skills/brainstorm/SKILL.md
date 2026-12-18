@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: "Use when a problem has open options and no chosen solution — \"think this through\", \"what's the best way to\", \"what are the options\", \"let's figure out\". Generates options, compares them against the constraints, recommends one with its trade-offs, before any plan or code. Facts from outside the project: research-methodology."
+description: "Use when a problem has open options and no chosen solution — \"think this through\", \"let's figure out\", \"what are the options\". Runs a brainstorm with the user: picks a technique, generates and groups ideas, and the user chooses, before any plan or code. Facts from outside the project: research-methodology."
 ---
 
 # Brainstorm — Interactive Ideation Facilitator

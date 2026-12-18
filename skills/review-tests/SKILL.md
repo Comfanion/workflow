@@ -1,6 +1,6 @@
 ---
 name: review-tests
-description: "Test-quality lens (coverage of criteria, real assertions) used by code-review."
+description: "Test-quality lens (path coverage, real assertions) used by code-review and the reviewer."
 user-invocable: false
 ---
 
