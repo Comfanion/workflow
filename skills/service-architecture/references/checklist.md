@@ -139,23 +139,21 @@ Use this checklist to validate architecture before proceeding to epic/story crea
 
 ## Validation Summary
 
-| Category | Score | Status | Notes |
-|----------|-------|--------|-------|
-| Structure Completeness | /10 | | |
-| PRD Alignment | /10 | | |
-| Design Quality | /10 | | |
-| Integration | /10 | | |
-| ADR Quality | /10 | | |
-| Implementation Readiness | /10 | | |
+| Area | Status | Failed items |
+|------|--------|--------------|
+| Structure Completeness | pass / fail | |
+| PRD Alignment | pass / fail | |
+| Design Quality | pass / fail | |
+| Integration | pass / fail | |
+| ADR Quality | pass / fail | |
+| Implementation Readiness | pass / fail | |
 
-**Overall Score:** /60
+An area passes, or lists the items it failed. The status follows from the failed items:
+
 **Status:** APPROVED / NEEDS REVISION / BLOCKED
-
-### Severity Levels
-- **60-54:** Excellent - Ready for implementation planning
-- **53-42:** Good - Minor improvements recommended
-- **41-30:** Acceptable - Some revisions needed
-- **<30:** Needs Work - Significant revision required
+- **APPROVED:** every area passes
+- **NEEDS REVISION:** an area failed; its failed items are listed with the fix for each
+- **BLOCKED:** a prerequisite, such as the PRD or requirements document, is missing
 
 **Action Items:**
 1. [High priority item]
