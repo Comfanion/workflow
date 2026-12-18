@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # SessionStart hook for the comfanion plugin.
 #
-# This is the toolkit's ONE optional, harness-specific addition: on Claude Code
-# it surfaces the harness-neutral `using-comfanion` dispatcher skill at session
-# start, so the skill library actually gets invoked instead of skipped. The
-# skill itself is portable Markdown; only this injection is CC-specific. Remove
-# this hooks/ directory to run the toolkit purely harness-neutral.
+# Injects a short STATIC skill router (<= 1.5 KB by design; enforced by
+# scripts/check-skill-budget.py) instead of the full using-comfanion skill, and
+# appends a local usage line (see log_usage; off with COMFANION_USAGE_LOG=0).
+# Harness-specific and optional: remove hooks/ to run the toolkit harness-neutral.
 
 set -euo pipefail
 
@@ -19,7 +18,19 @@ if [ -z "$PLUGIN_ROOT" ]; then
   PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 fi
 
-using_comfanion_content=$(cat "${PLUGIN_ROOT}/skills/using-comfanion/SKILL.md" 2>&1 || echo "Error reading using-comfanion skill")
+# Local usage log: records only ts, event, session id, skill name, subagent flag.
+log_usage() { # event session skill subagent
+  if [ "${COMFANION_USAGE_LOG:-}" = "0" ] || [ -z "${CLAUDE_PLUGIN_DATA:-}" ]; then return 0; fi
+  local s="${2//[\"\\]/}" k="${3//[\"\\]/}"
+  { mkdir -p "$CLAUDE_PLUGIN_DATA" &&
+    printf '{"ts":"%s","event":"%s","session":"%s","skill":"%s","subagent":%s}\n' \
+      "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$1" "$s" "$k" "$4" >> "$CLAUDE_PLUGIN_DATA/skill-usage.jsonl"; } 2>/dev/null || true
+}
+
+input=""
+[ -t 0 ] || input=$(cat 2>/dev/null || true)
+sid=$(printf '%s' "$input" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1 || true)
+log_usage session "$sid" "" false
 
 # Escape for JSON embedding via bash parameter substitution (single-pass each).
 escape_for_json() {
@@ -32,8 +43,27 @@ escape_for_json() {
     printf '%s' "$s"
 }
 
-content_escaped=$(escape_for_json "$using_comfanion_content")
-session_context="<IMPORTANT>\nThis project uses the comfanion toolkit. Below is the full 'using-comfanion' skill — your entry point for finding and using the skill library. Follow it: check for an applicable skill before responding. For every other skill, use the harness's skill mechanism (the 'Skill' tool on Claude Code).\n\n${content_escaped}\n</IMPORTANT>"
+router=$(cat <<'ROUTER'
+comfanion skills are installed. User and project rules come first.
+Before the first file edit on a new request, size it. Trivial (a question, or one obvious edit with no logic branch): just do it. Plainly one row below: invoke that skill. Otherwise (vague, new or several things): invoke comfanion:task-brief first.
+- goal unclear, new product: requirements-gathering; open options: brainstorm
+- split work into tasks: decomposition
+- implement an agreed change: dev
+- something fails: systematic-debugging; production down: incident-triage
+- review code: code-review; review comments received: receiving-code-review
+- restructure code: refactoring; learn an unknown codebase: codebase-archaeology
+- design one service: service-architecture; several: system-architecture
+- work across subagents: orchestration; outside facts: research-methodology
+- before saying done: verification-before-completion
+Scale the process to the task: fewest stories that deliver, smallest change that works. Overbuilding is a defect.
+Skills the Skill tool refuses (standards-<topic>, using-comfanion, orchestration-team, archiving, changelog, doc-todo): read <ROOT>/skills/<name>/SKILL.md.
+ROUTER
+)
+if [ -f "${CLAUDE_PROJECT_DIR:-$PWD}/project-state.yaml" ]; then
+  router="${router}"$'\n'"project-state.yaml is at the project root: read it first, it is the resume point. Workflow rules: <ROOT>/skills/using-comfanion/SKILL.md."
+fi
+router="${router//<ROOT>/$PLUGIN_ROOT}"
+session_context=$(escape_for_json "$router")
 
 # Both Claude Code and Codex read hookSpecificOutput.additionalContext for SessionStart.
 # Use the structured format whenever either harness variable is set; fall back to
