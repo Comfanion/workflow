@@ -45,7 +45,7 @@ escape_for_json() {
 
 router=$(cat <<'ROUTER'
 comfanion skills are installed. User and project rules come first.
-Before the first file edit on a new request, size it. Trivial (a question, or one obvious edit with no logic branch): just do it. Plainly one row below: invoke that skill. Otherwise (vague, new or several things): invoke comfanion:task-brief first.
+On each new request, pick the skill before you read code or edit. Trivial (a question, or one obvious edit with no logic branch): just do it. Plainly one row below: invoke it first. Otherwise (vague, new or several things): invoke comfanion:task-brief first.
 - goal unclear, new product: requirements-gathering; open options: brainstorm
 - split work into tasks: decomposition
 - implement an agreed change: dev
@@ -55,12 +55,12 @@ Before the first file edit on a new request, size it. Trivial (a question, or on
 - design one service: service-architecture; several: system-architecture
 - work across subagents: orchestration; outside facts: research-methodology
 - before saying done: verification-before-completion
-Scale the process to the task: fewest stories that deliver, smallest change that works. Overbuilding is a defect.
+Scale process to the task: fewest stories that deliver, smallest change that works. Overbuilding is a defect.
 Skills the Skill tool refuses (standards-<topic>, using-comfanion, orchestration-team, archiving, changelog, doc-todo): read <ROOT>/skills/<name>/SKILL.md.
 ROUTER
 )
 if [ -f "${CLAUDE_PROJECT_DIR:-$PWD}/project-state.yaml" ]; then
-  router="${router}"$'\n'"project-state.yaml is at the project root: read it first, it is the resume point. Workflow rules: <ROOT>/skills/using-comfanion/SKILL.md."
+  router="${router}"$'\n'"Read project-state.yaml first; it is the resume point. Rules: <ROOT>/skills/using-comfanion/SKILL.md."
 fi
 router="${router//<ROOT>/$PLUGIN_ROOT}"
 session_context=$(escape_for_json "$router")
