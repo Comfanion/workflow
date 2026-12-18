@@ -12,5 +12,5 @@
 - [ ] Idempotency rule for state-creating writes.
 - [ ] Source-of-truth spec path referenced in the boilerplate (OpenAPI / proto / SDL), not pasted here.
 - [ ] Governing ADR linked for any envelope/code/versioning rule that traces to a decision.
-- [ ] File size 8-15 KB.
+- [ ] Rules only — no explanation or history that belongs in an ADR; short enough to read in full before a task.
 - [ ] No `{{placeholders}}` left.

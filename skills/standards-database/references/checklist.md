@@ -15,5 +15,5 @@
 - [ ] Governing ADR linked for engine, money, and delete policy — no invented numbers.
 - [ ] Backup cadence, PITR window, runbook pointer.
 - [ ] Read replica / partitioning / sharding policy.
-- [ ] File size 8-15 KB.
+- [ ] Rules only — no explanation or history that belongs in an ADR; short enough to read in full before a task.
 - [ ] No `{{placeholders}}` left.

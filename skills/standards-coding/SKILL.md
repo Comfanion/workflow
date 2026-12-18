@@ -9,7 +9,7 @@ The coding standards artifact is the contract that makes every file in the codeb
 
 The artifact lives at `{DOCS_ROOT}/standards/coding.md`. `{DOCS_ROOT}` defaults to `docs/`; honor the project's configured docs location.
 
-Target size: **8-15 KB**. Past that, an agent spends more context reading the rules than writing the code.
+Keep it short enough to read in full before every task: an agent must not spend more context on the rules than on the code. Rules only; reasons live in the ADRs.
 
 ## What this artifact must cover
 
@@ -43,7 +43,7 @@ Keeping the artifacts orthogonal is what lets each one stay small enough to be l
 4. **Cite the governing ADR for any rule that traces to a decision.** When a rule exists because of a recorded architectural decision (a chosen pattern, a banned library class, a money/enum convention), link the ADR so the *why* stays one hop away. The ADR is the source of truth — if a rule here ever conflicts with its ADR, the ADR wins and this rule gets corrected. See `authoring-standards` and `adr-writing`.
 5. **Keep this artifact rules-only — runnable config lives in the boilerplate.** Formatter/linter config, the pre-commit hook, and logger setup are runnable artifacts maintained in `reference/boilerplate`, not pasted here. State the rule and reference the artifact; a pasted copy drifts from the one that actually runs.
 6. **Re-read as if you were the implementer.** If you would have to open another file to know how to name a function, structure a handler, or wrap an error, that rule is in the wrong place — move it up.
-7. **Validate against the checklist** in `references/checklist.md`: every section present, every rule has an example, forbidden libraries each have an alternative, the file is within the 8-15 KB budget.
+7. **Validate against the checklist** in `references/checklist.md`: every section present, every rule has an example, forbidden libraries each have an alternative, the file holds rules only, with no explanation that belongs in an ADR.
 
 ## Naming conventions baseline
 
@@ -79,7 +79,7 @@ The rules that most often fail review, and why each matters:
 - **Wrap errors with context** — a bare error tells you what failed but not where; wrapping makes production failures diagnosable.
 - **No global mutable state** — globals make tests order-dependent and concurrency unsafe.
 
-Keep this list short on purpose. Five items reviewers actually remember beats twenty they skim.
+Keep this list short on purpose. A few items reviewers actually remember beat a long list they skim.
 
 ## Dependencies — forbidden needs an alternative
 
@@ -89,12 +89,12 @@ A forbidden-libraries entry without a sanctioned alternative is dead text. Forma
 
 The artifact stays current only if updates land when reality moves:
 
-- A new pattern adopted in two or more PRs without being in the standards → propose an update before adopting it in a third.
+- A new pattern adopted repeatedly without being in the standards → propose an update before it spreads further.
 - A code-review finding repeats across stories → file the rule here so future stories cannot miss it.
 - The architecture introduces a new module type or technology → extend the layering and naming tables.
 - A library is added to the forbidden list → never without naming the alternative.
 
-Re-read the whole artifact at least once per quarter against the codebase. Rules that no longer match reality should be either re-asserted in code or removed.
+Re-read the whole artifact against the codebase on the schedule the project sets, and whenever the architecture changes. Rules that no longer match reality should be either re-asserted in code or removed.
 
 Route every update through `authoring-standards` (review before it propagates) — don't fix a rule in a reviewer's head and leave the artifact stale.
 

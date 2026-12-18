@@ -9,5 +9,5 @@
 - [ ] Mocking guidelines name the four standard mock targets (repos, external APIs, time, randomness) and forbid mocking domain.
 - [ ] Test-data section covers builders and golden files.
 - [ ] Quality gates enumerate every blocker (overall floor, domain floor, race, failure, new-behavior-without-test).
-- [ ] File size 8-15 KB.
+- [ ] Rules only — no explanation or history that belongs in an ADR; short enough to read in full before a task.
 - [ ] No `{{placeholders}}` left.

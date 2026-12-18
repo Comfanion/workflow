@@ -7,7 +7,7 @@ description: Author and maintain the project's testing standards artifact — te
 
 The testing standards artifact answers four questions every developer agent needs before writing a test: **what to test, where it lives, how to name it, and when it is enough.** Without a written answer, every story re-decides — and the cheap habit (assert the happy path only) wins every time.
 
-The artifact lives at `{DOCS_ROOT}/standards/testing.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: **8-15 KB**.
+The artifact lives at `{DOCS_ROOT}/standards/testing.md`. `{DOCS_ROOT}` defaults to `docs/`. Keep it to the rules an implementer needs while working on this surface; reasons and history live in the ADRs it cites.
 
 This artifact is the source of truth for `review-tests`. If a test review repeatedly flags the same gap (e.g. error-path coverage missing), the fix is to update this artifact, not to keep flagging it.
 

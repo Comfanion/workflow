@@ -13,5 +13,5 @@
 - [ ] Performance-test section names location, tool, scenario; runnable scripts referenced in the boilerplate, not pasted.
 - [ ] Regression gate enumerates every blocker (p95, p99, throughput, error rate, benchmark regression).
 - [ ] Every budget number traces to a PRD NFR or an architecture decision; governing ADR linked where one exists.
-- [ ] File size 8-15 KB.
+- [ ] Rules only — no explanation or history that belongs in an ADR; short enough to read in full before a task.
 - [ ] No `{{placeholders}}` left.

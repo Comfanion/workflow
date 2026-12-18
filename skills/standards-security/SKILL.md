@@ -7,7 +7,7 @@ description: Author and maintain the project's security standards artifact — w
 
 Without a written security standard, every code review has to re-invent the checklist from scratch. That is how the same vulnerability class slips past three reviewers — each one remembered a different subset of OWASP. This artifact closes that gap: **the project's checklist, scoped to the project's surface, with the concrete how-to-comply for each item.**
 
-The artifact lives at `{DOCS_ROOT}/standards/security.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: **8-15 KB**.
+The artifact lives at `{DOCS_ROOT}/standards/security.md`. `{DOCS_ROOT}` defaults to `docs/`. Keep it to the rules an implementer needs while working on this surface; reasons and history live in the ADRs it cites.
 
 `review-security` reads this file directly. A "checklist drift" between this artifact and the review skill is a defect — fix the artifact, not the reviewer's memory.
 
