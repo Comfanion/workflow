@@ -1,6 +1,7 @@
 ---
 name: standards-observability
 description: Author or update the project's observability standard — the three signals (metrics, tracing, structured logging), what to instrument (RED/USE), naming and label conventions, cardinality rules, span and context-propagation conventions, the correlation id that ties signals together, and the rules for what must never reach a log. Use whenever the user wants to write/define observability standards, set metric naming or label rules, define tracing/span conventions, write logging rules, or mentions "observability standards", "metrics conventions", "logging standards", or "tracing rules". Writes one topic doc into the project's standards source. Rules only — the runnable collector/agent config, dashboards, and alert rules live in the project's infrastructure/deployment docs and the boilerplate; this doc states the convention and cites its governing ADR. Tool-neutral: the metrics/tracing/logging vendor is a placeholder. The source of truth `dev` and code-review use to judge instrumentation.
+disable-model-invocation: true
 ---
 
 # Standards — Observability

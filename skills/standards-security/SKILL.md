@@ -1,6 +1,7 @@
 ---
 name: standards-security
 description: Author and maintain the project's security standards artifact — what surfaces must be secured and exactly how, scoped to the project's actual attack surface. Replaces "the reviewer makes up a checklist every time" with a written, project-specific checklist that `review-security`, `threat-modeling`, and `dev` read directly. Use this whenever the user wants to "write the security standards", "set the security checklist", "document auth/authz rules", "lock down input validation", or mentions "security policy", "OWASP coverage", "what must be secure", or "review-security checklist". Authors `{DOCS_ROOT}/standards/security.md`. Keep this artifact about preventive rules in code; runtime detection / incident response belong elsewhere.
+disable-model-invocation: true
 ---
 
 # Standards — Security

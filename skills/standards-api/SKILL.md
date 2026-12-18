@@ -1,6 +1,7 @@
 ---
 name: standards-api
 description: Author and maintain the project's API conventions artifact — URL structure, methods and status codes, request/response envelope, error shape, pagination, versioning, authentication on the wire, and the rate-limit policy. Use this whenever the user wants to "write the API standards", "define the response envelope", "document the error format", "set up versioning", or mentions "REST conventions", "API style guide", "response shape", or "client contract". Authors `{DOCS_ROOT}/standards/api.md`. Distinct from `api-design`, which designs a specific API; this artifact is the **project-wide style** every API in the project must follow.
+disable-model-invocation: true
 ---
 
 # Standards — API

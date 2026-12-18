@@ -1,6 +1,6 @@
 ---
 name: standards
-description: The umbrella router for a project's standards artifacts — decide which of the ten standards documents (coding, testing, security, performance, api, database, git, temporary-decisions, events, observability) a project actually needs and route to the matching authoring skill. Use this whenever the user wants to "set up project standards", "write the standards", "what standards do we need", "scaffold the standards folder", or mentions "standards", "conventions document", or "rules of the project" without naming which one. Routes to `standards-coding`, `standards-testing`, `standards-security`, `standards-performance`, `standards-api`, `standards-database`, `standards-git`, `standards-temporary-decisions`, `standards-events`, and `standards-observability`; the cross-cutting authoring discipline they all obey is `authoring-standards`; pair with `using-standards` when the goal is to consume already-written standards during design or implementation.
+description: "Decide which project standards documents exist; routes to standards-<topic>."
 ---
 
 # Standards (umbrella)

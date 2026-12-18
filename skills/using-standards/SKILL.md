@@ -1,6 +1,6 @@
 ---
 name: using-standards
-description: Consume the project's already-written standards during design, implementation, and review — find the index, load only the artifacts the task touches, apply the rules, and write back when the work introduces or removes a temporary decision. Use this whenever a developer agent, architect, or reviewer is about to act on a story or change; specifically when `dev` starts a story, `decomposition` writes a story's "Required Reading", `system-architecture` or `service-architecture` makes a stack decision, or any `review-*` skill needs the project's checklist. Mentions that trigger it: "what are the project standards", "follow project conventions", "apply our patterns", "use the coding standards", or any work where `{DOCS_ROOT}/standards/` exists. Distinct from `standards` (which decides which artifacts to author) — this skill is about consumption, not authoring.
+description: "Load only the project standards a task touches; used by dev and reviewers."
 ---
 
 # Using Standards

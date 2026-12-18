@@ -1,6 +1,7 @@
 ---
 name: standards-events
 description: Author or update the project's eventing standard — transport-neutral, for ANY event-streaming system (Kafka / NATS / Pulsar / RabbitMQ / SQS+SNS / Kinesis / Redis Streams). Covers stream/topic naming, the message envelope, required metadata headers, schema + backward-compatible evolution, delivery semantics and the idempotent consumer rule, ordering and partition keys, retries + dead-letter policy, producer and consumer rules, and the shared-schema-package reference rule (schemas defined once, never redeclared). Use whenever the user wants to write/define eventing standards, pick the event envelope, set topic naming, document schema evolution, or define delivery/ordering/DLQ rules, or mentions "event standards", "messaging standards", "topic naming", or "schema evolution". Writes one topic doc into the project's standards source. Rules only — the broker/schema-registry config and the shared schema package live in the boilerplate; this doc states the rule and cites its governing ADR. The source of truth `system-architecture`, `dev`, and code-review use to judge an event.
+disable-model-invocation: true
 ---
 
 # Standards — Events

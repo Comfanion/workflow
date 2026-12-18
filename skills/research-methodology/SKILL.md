@@ -1,6 +1,6 @@
 ---
 name: research-methodology
-description: Run when the user wants to actually perform the research and produce a cited report — triggers like "research X", "do a deep dive", "compare options / technologies", "evaluate X against Y", "size the market", "map competitors", "understand the domain", or "gather background". Turns a question into a structured, cited report (technical, market, domain, or competitive) with findings and recommendations. Do NOT use this to scope or plan the investigation — that is `research-planning` ("plan the research", "run a spike", "what do we need to find out", "de-risk", "list open questions / unknowns", "prioritize spikes"). Do NOT use this to write requirements (PRD, user stories, acceptance criteria) or to make the final choice / write an ADR — this skill produces a report that feeds the people who decide, it does not decide. If the user has not yet decided what to investigate, or needs timeboxed spikes with exit criteria, route to `research-planning` instead.
+description: "Use when a decision needs facts from outside the code — \"research\", \"compare options / libraries\", \"how do others do it\", \"find best practice\". Plan the questions, collect sources, cite each claim, separate evidence from opinion. The project's own code: codebase-archaeology."
 ---
 
 # Research Methodology

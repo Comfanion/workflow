@@ -1,6 +1,7 @@
 ---
 name: doc-todo
 description: Mark incomplete work with structured TODO markers — in code (TASK, STORY, EPIC, BACKLOG, TECH_DEBT, FIXME, HACK) and in documentation (DRAFT, EXPAND, RESEARCH, REVIEW, DECISION, EXAMPLE, DIAGRAM). Use when leaving a placeholder, flagging future work, or marking something as incomplete or to-be-decided. This skill standardizes how a marker is written; it does not do the deferred work itself.
+disable-model-invocation: true
 ---
 
 # Structured TODOs

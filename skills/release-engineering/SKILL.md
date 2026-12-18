@@ -1,6 +1,6 @@
 ---
 name: release-engineering
-description: Plan and document how a change gets versioned, built, promoted across environments, and shipped to production — pick a SemVer bump, lay out the CI/CD pipeline stages, choose a deploy strategy (blue-green, canary, rolling), define a rollback plan, and enforce a hard deploy gate (nothing ships without explicit confirmation and green checks). Use this whenever the user wants to cut a release, ship a change, set up or reason about CI/CD, plan a deployment strategy, or prepare a rollback, or mentions "release", "deploy", "ship it", "CI/CD", "rollback", "cut a release", or "deployment strategy". This produces the release/deploy runbook and gate — it does not write feature code or decide product scope.
+description: "Plan versioning, release and rollback for a change; used before deploys."
 ---
 
 # Release Engineering

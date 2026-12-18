@@ -1,6 +1,6 @@
 ---
 name: system-architecture
-description: Use when designing the SYSTEM landscape — the map of *multiple* services, their boundaries, contracts, data ownership, and deployment topology. Fire when the user is designing a multi-service or distributed system, choosing monolith vs microservices vs event-driven, defining *inter-service* communication (REST/gRPC/events, sync vs async), assigning data ownership across services, or planning system-wide cross-cutting concerns (auth, observability, resilience). Trigger phrases: "system architecture", "service landscape", "boundaries *between* services", "inter-service contracts", "microservices vs monolith", "deployment topology", "platform architecture", "event-driven across services". Requires ≥2 independently deployable units — a monolith with internal modules is a `service-architecture` concern, not system. NOT for: the internals/modules/layers of *one* service (use `service-architecture`); one endpoint or module contract (use `unit-writing`).
+description: "Use to design or check how SEVERAL services fit together — \"system architecture\", \"how do the services talk\", \"contracts between services\", topology, events, sagas. The landscape and inter-service contracts. The inside of one service: service-architecture."
 ---
 
 # System Architecture

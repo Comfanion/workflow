@@ -1,6 +1,7 @@
 ---
 name: standards-database
 description: Author and maintain the project's database conventions artifact — table and column naming, ID and timestamp rules, migration policy (forward-only, reversible, zero-downtime), query patterns (parameterized, transactions, no `SELECT *` on hot paths), and the index baseline. Use this whenever the user wants to "write the database standards", "define schema conventions", "set the migration policy", "document query patterns", or mentions "DB naming", "migration rules", "schema conventions", or "SQL style". Authors `{DOCS_ROOT}/standards/database.md`. Distinct from `database-design`, which models a specific feature's schema; this artifact is the **project-wide rules** every model must follow.
+disable-model-invocation: true
 ---
 
 # Standards — Database

@@ -36,7 +36,7 @@ for f in "${staged[@]}"; do
     *.yaml|*.yml) yaml_files+=("$f") ;;
     *.json)       json_files+=("$f") ;;
   esac
-  if [[ "$f" =~ ^(\.claude-plugin|\.codex-plugin|gemini-extension\.json|GEMINI\.md|hooks/|plugins/comfanion|project-state|FLOW\.yaml|protected) ]]; then
+  if [[ "$f" =~ ^(\.claude-plugin|\.codex-plugin|gemini-extension\.json|GEMINI\.md|hooks/|skills/|scripts/|plugins/comfanion|project-state|FLOW\.yaml|protected) ]]; then
     plugin_touched=true
   fi
 done

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# PreToolUse hook (matcher: Skill): appends one local usage line per Skill call.
+# Records only ts, event, session id, skill name, subagent flag. Never prints,
+# never blocks. Off with COMFANION_USAGE_LOG=0 or when CLAUDE_PLUGIN_DATA is unset.
+
+log_usage() { # event session skill subagent
+  if [ "${COMFANION_USAGE_LOG:-}" = "0" ] || [ -z "${CLAUDE_PLUGIN_DATA:-}" ]; then return 0; fi
+  local s="${2//[\"\\]/}" k="${3//[\"\\]/}"
+  { mkdir -p "$CLAUDE_PLUGIN_DATA" &&
+    printf '{"ts":"%s","event":"%s","session":"%s","skill":"%s","subagent":%s}\n' \
+      "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$1" "$s" "$k" "$4" >> "$CLAUDE_PLUGIN_DATA/skill-usage.jsonl"; } 2>/dev/null || true
+}
+
+input=""
+[ -t 0 ] || input=$(cat 2>/dev/null || true)
+sid=$(printf '%s' "$input" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
+skill=$(printf '%s' "$input" | sed -n 's/.*"skill"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
+sub=false
+case "$input" in *'"agent_id"'*) sub=true ;; esac
+log_usage skill "$sid" "$skill" "$sub" >/dev/null 2>&1 || true
+exit 0

@@ -1,6 +1,6 @@
 ---
 name: test-scenarios
-description: Use when the user wants to enumerate the concrete test cases and scenarios for a feature — the actual inputs, expected results, and edge/abuse/boundary cases to run, with real data (not placeholders). Triggers: "test cases", "test scenarios", "edge cases", "boundary cases", "negative tests", "what should I test", "what am I missing", "cover this case", "what inputs do I throw at this", "what else could break", "stress cases". Author cases at any point — before coding (TDD), during, or after a bug — and trace each to an acceptance criterion in a coverage matrix. Do NOT fire for: deciding test strategy/levels or unit-vs-integration (that is `test-design`); writing the upstream Given/When/Then acceptance criteria (that is `acceptance-criteria`); or running/executing the tests and reporting pass-fail or coverage numbers (that is `test-execution`). This skill produces the case list; it neither plans the levels nor runs them.
+description: "Turn acceptance criteria into concrete test cases; used by the tester."
 ---
 
 # Test Scenarios

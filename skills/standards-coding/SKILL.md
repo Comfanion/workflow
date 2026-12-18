@@ -1,6 +1,7 @@
 ---
 name: standards-coding
 description: Author and maintain the project's coding standards artifact — naming conventions, project structure, code organization (layering and dependency direction), error handling, language idioms, dependencies allow/forbid list, formatting and logging conventions, and the critical rules whose violation blocks review. Use this whenever the user wants to "write the coding standards", "define naming conventions", "document the layering", "set up project structure", "add forbidden libraries", or mentions "code style", "coding conventions", "naming", "structure", "patterns", or "critical rules". Authors `{DOCS_ROOT}/standards/coding.md` and (optionally) scaffolds the repo skeleton from the bundled template. Rules only — runnable formatter/linter/logger config lives in the boilerplate, and rules that trace to a decision cite the governing ADR. Specialized testing, security, performance, API, database, and git rules live in their own skills — keep this artifact focused on how production code is written.
+disable-model-invocation: true
 ---
 
 # Standards — Coding
