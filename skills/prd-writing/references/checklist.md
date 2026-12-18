@@ -124,15 +124,17 @@ Use this checklist to validate PRD before proceeding to architecture design.
 
 A category passes, or lists the items it failed. The status follows from the failed items:
 
-**Status:** APPROVED / NEEDS REVISION / BLOCKED
-- **APPROVED:** every category passes
-- **NEEDS REVISION:** a category failed; its failed items are listed with the fix for each
-- **BLOCKED:** a prerequisite, such as the requirements document, is missing
+**Verdict:** APPROVE / CHANGES_REQUESTED / BLOCKED
+- **APPROVE:** no finding above Minor; Minor findings are listed, not required
+- **CHANGES_REQUESTED:** at least one Important finding (an untestable or ambiguous requirement, a size or scope beyond what the goal needs) and no Critical one; each is listed with the fix
+- **BLOCKED:** at least one Critical finding (contradicts a user decision or the source of truth, scope outside what was approved, or the PRD needs re-planning rather than fixing)
+
+If a prerequisite, such as the requirements document, is missing, the validation cannot run — stop and report what is missing.
 
 **Action Items:**
-1. [High priority item]
-2. [Medium priority item]
-3. [Low priority item]
+1. [Critical item]
+2. [Important item]
+3. [Minor item]
 
 **Validated By:** <reviewer>
 **Date:** {{date}}

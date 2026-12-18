@@ -86,17 +86,17 @@ How the document is written matters as much as what it decides:
 
 ## Validating service architecture
 
-Validation is the same skill from the other side — run it before epics are created, or when asked to review a service's architecture. The PRD must be validated first. Work through `references/checklist.md` and produce a **PASS / WARN / FAIL** verdict saved to `{DOCS_ROOT}/validation/service-architecture-validation-<date>.md`. The checks that catch the most real problems:
+Validation is the same skill from the other side — run it before epics are created, or when asked to review a service's architecture. The PRD must be validated first. Work through `references/checklist.md` and produce an **APPROVE / CHANGES_REQUESTED / BLOCKED** verdict (document meanings in `references/checklist.md`) saved to `{DOCS_ROOT}/validation/service-architecture-validation-<date>.md`. The checks that catch the most real problems:
 
 - **PRD coverage** — every functional area this service owns has an internal home; every P0/P1 it's responsible for maps to a module.
-- **NFR compliance** — every NFR has concrete, documented support (caching for latency, HA for uptime). "We'll handle performance" is a FAIL; name the mechanism.
+- **NFR compliance** — every NFR has concrete, documented support (caching for latency, HA for uptime). "We'll handle performance" is an Important finding; name the mechanism.
 - **Module quality** — each internal module has a single responsibility, owns specific entities, documents its events, and defines its interface.
-- **No circular dependencies** — the internal module graph is a DAG. A cycle is a hard FAIL.
+- **No circular dependencies** — the internal module graph is a DAG. A cycle is a Critical finding.
 - **Style compliance** — the chosen style is justified by an ADR, dependency direction follows it, business logic is isolated from infrastructure; aligns with `{DOCS_ROOT}/standards/coding.md` (and `database.md` / `api.md` where the service exposes those surfaces).
 - **ADR quality** — major decisions each have Context, Decision, Alternatives, Consequences, status.
 - **Altitude check** — the document is about THIS service's internals, not the service landscape. If it's deciding which services exist or how they interconnect, that content belongs in `system-architecture`.
 
-Name each failing check with a concrete fix ("NFR-005: no caching strategy for the < 200ms target — add one"; "Orders → Catalog → Orders cycle — invert the dependency"). On PASS, the service is ready for epic creation; on WARN/FAIL, fix and re-check.
+Name each failing check with a concrete fix ("NFR-005: no caching strategy for the < 200ms target — add one"; "Orders → Catalog → Orders cycle — invert the dependency"). On APPROVE, the service is ready for epic creation; on CHANGES_REQUESTED or BLOCKED, fix and re-check.
 
 ## Roles
 

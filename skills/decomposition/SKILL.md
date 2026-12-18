@@ -95,7 +95,7 @@ Trigger words in a unit — **review, verify, test, QA, audit** — mean: do not
 
 ## Validating decomposition
 
-Before stories go to development, check them against `references/story-checklist.md` and emit a **READY-FOR-DEV / NEEDS REVISION** verdict. The checks that matter most: single focus and passing the split/merge tests; AC in Given/When/Then covering happy + error + edge; tasks atomic and ordered with file paths; traceability back to epic and FR; and a complete Definition of Done. For epics, verify each delivers demonstrable value, has explicit dependencies, and passes the epic split/merge tests (a capability one story covers is a story, not an epic).
+Before stories go to development, check them against `references/story-checklist.md` and emit an **APPROVE / CHANGES_REQUESTED / BLOCKED** verdict (APPROVE — the stories are READY-FOR-DEV; meanings in `references/story-checklist.md`). The checks that matter most: single focus and passing the split/merge tests; AC in Given/When/Then covering happy + error + edge; tasks atomic and ordered with file paths; traceability back to epic and FR; and a complete Definition of Done. For epics, verify each delivers demonstrable value, has explicit dependencies, and passes the epic split/merge tests (a capability one story covers is a story, not an epic).
 
 Two more checks are mandatory before any unit reaches an execution board, because they fail the board hard rather than producing a weak story:
 

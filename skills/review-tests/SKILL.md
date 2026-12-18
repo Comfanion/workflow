@@ -21,7 +21,7 @@ For each: checked → finding, or "checked, clean".
 - **Assertion quality:** assertions check the actual outcome — no tautologies (`assert x == x`), no asserting a mock was called instead of a result, no missing assertion.
 - **Independence:** tests don't depend on order or shared mutable state; no hidden coupling via globals/fixtures.
 - **Naming:** test names state what they assert.
-- **It runs:** run the suite (`go test` / `npm test` / `pytest` / `cargo test`). A failing or flaky suite is HIGH — a green build is the floor, not a bonus.
+- **It runs:** run the suite (`go test` / `npm test` / `pytest` / `cargo test`). A failing or flaky suite is a finding — a green build is the floor, not a bonus.
 
 ## Evidence discipline (anti-slop)
 - Each finding cites the test file:line (or the untested production `path/file:line`), the gap, and the case to add.
@@ -30,6 +30,6 @@ For each: checked → finding, or "checked, clean".
 ## Output
 ```
 TESTS: {PASS (n/n) | FINDINGS | FAIL — detail}
-- [HIGH] `path/file:line` — {untested path or fake assert} → {test to add}
+- [Important] `path/file:line` — {untested path or fake assert} → {test to add}
 ```
-A failing suite or an untested error path on core logic is HIGH. PASS only after the suite was actually run green.
+A failing suite is Important, or Critical when it shows a wrong main-path result; an untested error path on core logic is Important (definitions in `code-review`). PASS only after the suite was actually run green.

@@ -125,7 +125,8 @@ Use this checklist to validate stories before marking them "ready-for-dev".
 | Traceability | | | |
 | DoD | | | |
 
-**Status:** READY-FOR-DEV / NEEDS REVISION
+**Verdict:** APPROVE / CHANGES_REQUESTED / BLOCKED
+- APPROVE: no finding above Minor — the stories are READY-FOR-DEV. CHANGES_REQUESTED: an Important finding (a story with no acceptance criteria, an ambiguous requirement, a size beyond what the goal needs), no Critical one. BLOCKED: a Critical finding (contradicts a user decision or the source of truth, scope outside what was approved, needs re-planning).
 
 **Issues Found:**
 1. [Issue if any]

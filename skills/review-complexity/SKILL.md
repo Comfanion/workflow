@@ -26,12 +26,12 @@ For each: checked → finding, or "checked, clean".
 
 ## Evidence discipline (anti-slop)
 - Each finding cites `path/file:line`, why it costs maintainability, and the simpler shape.
-- Maintainability findings are MEDIUM/LOW — flag, do not inflate to blockers. The exception: a new dependency or a layer the approved plan does not name is HIGH and blocks until the plan's owner accepts it. Distinguish "this is wrong" from "I would have done it differently".
+- Maintainability findings are Important or Minor — never inflated to Critical (definitions in `code-review`); overbuilding (reinvention, removable code, a dependency or layer the approved plan does not name) is Important; it is Critical only when it contradicts something the approved plan explicitly forbids. Distinguish "this is wrong" from "I would have done it differently".
 
 ## Output
 ```
 COMPLEXITY: {PASS | FINDINGS}
-- [MED] `path/file:line` — {what makes it hard to maintain} → {simpler shape}
+- [Important] `path/file:line` — {what makes it hard to maintain} → {simpler shape}
 Removable: {what this change could drop, with an estimate of lines — or "none"}
 ```
-Blocks only on an unplanned dependency or layer. Otherwise surfaces should-fix maintainability debt before it compounds.
+Overbuilding leads to CHANGES_REQUESTED in the umbrella verdict; BLOCKED only when it contradicts what the approved plan forbids.

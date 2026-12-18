@@ -45,18 +45,18 @@ Capture answers directly as FR/NFR rows. Where an answer is missing or contested
 
 ## Validating requirements
 
-Validation is this same skill from the other side — run it before the requirements feed a PRD, or whenever asked to review a requirements document. Work through `references/checklist.md` and produce a **PASS / WARN / FAIL** verdict saved to `{DOCS_ROOT}/validation/requirements-validation-<date>.md`.
+Validation is this same skill from the other side — run it before the requirements feed a PRD, or whenever asked to review a requirements document. Work through `references/checklist.md` and produce an **APPROVE / CHANGES_REQUESTED / BLOCKED** verdict (document meanings in `references/checklist.md`) saved to `{DOCS_ROOT}/validation/requirements-validation-<date>.md`.
 
 The checks that catch the most real problems:
 
-- **SMART** — each FR is specific, measurable, attainable, relevant, traceable. Score and flag anything that fails.
+- **SMART** — each FR is specific, measurable, attainable, relevant, traceable. Check and flag anything that fails.
 - **Ambiguous language scan** — flag "should" without a "must", and "might/could/possibly", "fast/quick/responsive", "user-friendly", "etc./and so on". Each is a hidden untestable requirement.
-- **Measurable NFRs** — every NFR has a target number and a verification method. "System should be fast" is a FAIL; rewrite as "< 200ms p95".
+- **Measurable NFRs** — every NFR has a target number and a verification method. "System should be fast" is an Important finding; rewrite as "< 200ms p95".
 - **IDs & priorities** — unique, sequential, P0/P1/P2 present; P0 items are genuinely critical.
 - **Conflicts** — no contradictory requirements, no circular dependencies, priorities consistent with dependencies.
 - **No implementation leakage** — requirements say *what*, not *how*; no technology mandates unless a real constraint.
 
-Name every failing requirement with the current text and a concrete fix ("FR-023: add testable AC"; "NFR-005: define a response-time target"). On PASS, proceed to the PRD; on WARN/FAIL, fix and re-check.
+Name every failing requirement with the current text and a concrete fix ("FR-023: add testable AC"; "NFR-005: define a response-time target"). On APPROVE, proceed to the PRD; on CHANGES_REQUESTED or BLOCKED, fix and re-check.
 
 ## Roles
 

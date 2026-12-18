@@ -150,10 +150,12 @@ Use this checklist to validate architecture before proceeding to epic/story crea
 
 An area passes, or lists the items it failed. The status follows from the failed items:
 
-**Status:** APPROVED / NEEDS REVISION / BLOCKED
-- **APPROVED:** every area passes
-- **NEEDS REVISION:** an area failed; its failed items are listed with the fix for each
-- **BLOCKED:** a prerequisite, such as the PRD or requirements document, is missing
+**Verdict:** APPROVE / CHANGES_REQUESTED / BLOCKED
+- **APPROVE:** no finding above Minor; Minor findings are listed, not required
+- **CHANGES_REQUESTED:** at least one Important finding (an untestable or ambiguous requirement, a size or scope beyond what the goal needs) and no Critical one; each is listed with the fix
+- **BLOCKED:** at least one Critical finding (contradicts a user decision or the source of truth, scope outside what was approved, or the design needs re-planning rather than fixing)
+
+If a prerequisite, such as the PRD or requirements document, is missing, the validation cannot run — stop and report what is missing.
 
 **Action Items:**
 1. [High priority item]

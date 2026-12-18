@@ -83,9 +83,9 @@ Work through `references/checklist.md` and produce a short verdict:
 - **Quality** — the summary explains the *why*; success criteria are measurable; scope boundaries are explicit on all three sides; MVP is minimal but viable; growth depends on MVP; priorities match the requirements document.
 - **No implementation leakage** — no task breakdown, no architecture, no stack mandate (unless a real constraint).
 
-Write the verdict as **PASS / WARN / FAIL** with the failing checks named and concrete fix actions. Save it to `{DOCS_ROOT}/validation/prd-validation-<date>.md`. On PASS, the PRD is ready for architecture design; on WARN/FAIL, return to the relevant section above and fix, then re-check.
+Write the verdict as **APPROVE / CHANGES_REQUESTED / BLOCKED** (document meanings in `references/checklist.md`) with the failing checks named, each with a severity (`Critical` / `Important` / `Minor`, defined in `code-review`) and a concrete fix action. Save it to `{DOCS_ROOT}/validation/prd-validation-<date>.md`. On APPROVE, the PRD is ready for architecture design; on CHANGES_REQUESTED or BLOCKED, return to the relevant section above and fix, then re-check.
 
-If the project tracks acceptance criteria as a separate QA artifact, confirm it exists and covers every functional requirement (see the `acceptance-criteria` skill) — treat a missing one as a FAIL when your workflow requires it.
+If the project tracks acceptance criteria as a separate QA artifact, confirm it exists and covers every functional requirement (see the `acceptance-criteria` skill) — treat a missing one as an Important finding when your workflow requires it.
 
 ## Roles
 

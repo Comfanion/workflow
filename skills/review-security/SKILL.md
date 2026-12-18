@@ -5,12 +5,12 @@ description: Use when reviewing **already-written code or a diff** for exploitab
 
 # Review — Security
 
-The security dimension of a code review. One job: find ways this change can be abused. Security findings are never "medium" — a single real one blocks the merge. The cost of being wrong is a breach, irreversible in a way a style issue never is.
+The security dimension of a code review. One job: find ways this change can be abused. Security findings are never Minor — a real, exploitable one is Critical (severities are defined in `code-review`). The cost of being wrong is a breach, irreversible in a way a style issue never is.
 
 ## The Iron Law
 
 ```
-A REAL SECURITY FINDING BLOCKS THE MERGE — NEVER DOWNGRADE IT TO PASS
+A REAL SECURITY FINDING IS CRITICAL — NEVER DOWNGRADE IT TO PASS
 ```
 
 There is no "ship it and fix the auth check next sprint." Every checklist item is actually checked against the diff — "looks secure" is a rubber stamp, not a review — and PASS is earned only when every item was checked and is clean. A finding is downgraded only by being proven not exploitable, never by schedule pressure or because the rest of the change is good.
@@ -40,6 +40,6 @@ For each item: state checked → finding, or "checked, clean". A blanket "looks 
 ## Output
 ```
 SECURITY: {PASS | FINDINGS}
-- [HIGH] `path/file:line` — {how it is exploited} → {fix}
+- [Critical] `path/file:line` — {how it is exploited} → {fix}
 ```
 PASS only when every checklist item was checked and clean. Any real finding → the umbrella `code-review` verdict is at least CHANGES_REQUESTED, BLOCKED if exploitable.

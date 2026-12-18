@@ -31,6 +31,6 @@ For each: checked → finding, or "checked, clean".
 ## Output
 ```
 CORRECTNESS: {PASS | FINDINGS}
-- [HIGH] `path/file:line` — {input/sequence that fails} → {fix}
+- [Critical] `path/file:line` — {input/sequence that fails} → {fix}
 ```
-Unmet acceptance criterion or a logic/race bug is HIGH (blocks). PASS only when every criterion is traced to satisfying code.
+A wrong result on a main path is Critical; an unmet acceptance criterion is Important (definitions in `code-review`). PASS only when every criterion is traced to satisfying code.

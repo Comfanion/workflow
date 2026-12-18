@@ -117,9 +117,9 @@ Use this checklist when reviewing implemented code before marking story as "done
 
 | Issue | Severity | Description |
 |-------|----------|-------------|
-| | High | Security, correctness, data loss - must fix |
-| | Medium | Code quality, maintainability - should fix |
-| | Low | Style, minor improvements - nice to fix |
+| | Critical | Security hole, data loss, wrong result on a main path - must not proceed |
+| | Important | Untested criterion, missing requirement, overbuilding - fix, then re-review |
+| | Minor | Style, minor improvements - listed, not required |
 
 ### Issues Found
 
@@ -131,9 +131,9 @@ Use this checklist when reviewing implemented code before marking story as "done
 
 ## Review Outcome
 
-- [ ] **APPROVE** - Ready to merge, all criteria met
-- [ ] **CHANGES REQUESTED** - Issues need addressing (see above)
-- [ ] **BLOCKED** - Major issues prevent approval
+- [ ] **APPROVE** - No finding above Minor; may proceed
+- [ ] **CHANGES_REQUESTED** - At least one Important finding, no Critical (see above)
+- [ ] **BLOCKED** - At least one Critical finding; must not proceed
 
 ### Summary
 
