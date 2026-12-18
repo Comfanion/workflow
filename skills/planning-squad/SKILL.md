@@ -1,6 +1,6 @@
 ---
 name: planning-squad
-description: Use when a planning task needs the same scope examined **in parallel by specialist roles** (PO, architect, analyst, + devops when deploys are in scope) before stories are cut — i.e., when a single viewpoint would silently skip the questions another role would ask. Fires on: "decompose this", "break this epic into stories", "plan this feature", "split this into tasks", "plan this from multiple angles", or any decomposition request where multi-perspective coverage matters, not just any cut. Does NOT fire for: (1) template structure, story sizing, validation rules, or "what makes a good cut" — that is `decomposition`; (2) executing/building the planned work — that is `implementation-squad`; (3) the mechanics of spawning sub-agents, model selection, dispatch gates — that is `orchestration-subagent`. This skill is the **composition layer for the planning phase**: it defines WHO to spawn, WHAT each role returns, and how to merge their outputs into the `decomposition` templates. Dispatch mechanics live in `orchestration-subagent` — do not duplicate them here. Runs entirely inside the current session: sub-agents are ephemeral, no per-role sessions, no board items for the squad's own work (the board records only the validated outcome).
+description: "Parallel PO, architect and analyst views on a plan; used by decomposition."
 ---
 
 # Planning Squad
@@ -41,7 +41,7 @@ Each agent's prompt must carry:
 
 ## Synthesize
 
-You merge; agents don't see each other's output. Read all four returns, fill the epic/story templates from `decomposition`, and resolve conflicts between perspectives yourself — you hold the goal, so a PO/architect disagreement is yours to settle (or to raise with the user if it changes scope).
+You merge; agents don't see each other's output. Read every return, fill the epic/story templates from `decomposition`, and resolve conflicts between perspectives yourself — you hold the goal, so a PO/architect disagreement is yours to settle (or to raise with the user if it changes scope).
 
 Then validate exactly as `decomposition` requires: story checklist, dependency graph is a DAG, every named skill exists in the catalog. The squad's output is raw material — the validation gate is still yours.
 

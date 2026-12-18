@@ -1,6 +1,6 @@
 ---
 name: requirements-gathering
-description: Use when gathering, eliciting, collecting, refining, writing, reviewing, or validating requirements — i.e., turning a vague idea or stakeholder brief into atomic, measurable, testable, traceable functional (FR) and non-functional (NFR) statements, or checking an existing requirements document/spec for SMART quality, ambiguity, conflicts, and missing metrics. Trigger phrases: "gather/write/validate requirements", "elicit requirements", "requirements doc", "FR/NFR", "stakeholder needs", "define what we're building", "interview me for requirements", "review these requirements", "discovery", "requirements spec". Fires at the start of a new project or feature when requirements don't yet exist or are too vague. NOT for writing the PRD itself (use `prd-writing`), designing architecture (use the architecture skill), or creating epics (use the planning skill) — this skill only owns the requirements document that feeds them.
+description: "Use when the goal itself is unclear or large — a new product, service or feature with unknown users, scope or constraints: \"I want a system for…\", \"gather the requirements\", \"what do we need to…\". Interviews, then writes requirements with acceptance criteria. A bounded change to existing code goes to task-brief."
 ---
 
 # Requirements Gathering
@@ -45,18 +45,18 @@ Capture answers directly as FR/NFR rows. Where an answer is missing or contested
 
 ## Validating requirements
 
-Validation is this same skill from the other side — run it before the requirements feed a PRD, or whenever asked to review a requirements document. Work through `references/checklist.md` and produce a **PASS / WARN / FAIL** verdict saved to `{DOCS_ROOT}/validation/requirements-validation-<date>.md`.
+Validation is this same skill from the other side — run it before the requirements feed a PRD, or whenever asked to review a requirements document. Work through `references/checklist.md` and produce an **APPROVE / CHANGES_REQUESTED / BLOCKED** verdict (document meanings in `references/checklist.md`) saved to `{DOCS_ROOT}/validation/requirements-validation-<date>.md`.
 
 The checks that catch the most real problems:
 
-- **SMART** — each FR is specific, measurable, attainable, relevant, traceable. Score and flag anything that fails.
+- **SMART** — each FR is specific, measurable, attainable, relevant, traceable. Check and flag anything that fails.
 - **Ambiguous language scan** — flag "should" without a "must", and "might/could/possibly", "fast/quick/responsive", "user-friendly", "etc./and so on". Each is a hidden untestable requirement.
-- **Measurable NFRs** — every NFR has a target number and a verification method. "System should be fast" is a FAIL; rewrite as "< 200ms p95".
+- **Measurable NFRs** — every NFR has a target number and a verification method. "System should be fast" is an Important finding; rewrite as "< 200ms p95".
 - **IDs & priorities** — unique, sequential, P0/P1/P2 present; P0 items are genuinely critical.
 - **Conflicts** — no contradictory requirements, no circular dependencies, priorities consistent with dependencies.
 - **No implementation leakage** — requirements say *what*, not *how*; no technology mandates unless a real constraint.
 
-Name every failing requirement with the current text and a concrete fix ("FR-023: add testable AC"; "NFR-005: define a response-time target"). On PASS, proceed to the PRD; on WARN/FAIL, fix and re-check.
+Name every failing requirement with the current text and a concrete fix ("FR-023: add testable AC"; "NFR-005: define a response-time target"). On APPROVE, proceed to the PRD; on CHANGES_REQUESTED or BLOCKED, fix and re-check.
 
 ## Roles
 

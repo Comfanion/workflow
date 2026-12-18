@@ -1,6 +1,6 @@
 ---
 name: dev
-description: Use when the user wants to turn an **already-approved story** into code via a test-driven loop — "implement this story", "start on story E3-S2", "pick up the next approved story", "make the story pass acceptance criteria", "build the epic", "work the sprint", "run the backlog", or asks for "TDD / red-green-refactor". Front-loads study-first: read 2-3 existing examples, design the interface, write the failing test, make it green, refactor, then review — one task at a time, never the whole story in one shot. Iron Law is rigid: **NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST**; code written before its test is deleted and restarted from the test, not "kept as reference". Handles three scopes through the same loop: a single story (core loop), a whole epic (N stories in planned order), a whole sprint (N epics). Precondition: an approved story file must already exist. Do NOT use for: authoring/decomposing epics into stories (`decomposition`); root-causing an already-failing test or a live bug (`systematic-debugging` — fires whenever a red appears that is not the expected RED step of TDD); running the suite as a verification/QA gate (`test-execution`); or one-off "write me a quick function/snippet" with no story behind it.
+description: "Use to implement an agreed change or story — \"implement this\", \"build it per the plan\", \"write the code\", \"take the next story\". Study nearby code, failing test first for any change to logic, minimal code to green, refactor, review. Needs an agreed goal (task-brief or a story). A failure to diagnose goes to systematic-debugging."
 ---
 
 # Dev
@@ -15,7 +15,7 @@ This skill turns an approved story into working, reviewed code. The unit of work
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 ```
 
-The TDD core of this loop is rigid: write the test, watch it fail for the right reason, then write the code. Wrote the code first? Delete it and start from the test — do not keep it "as reference" and adapt it, because adapting it is testing-after wearing a disguise. The only exceptions are throwaway prototypes and generated code, and those are the user's call, not yours. (The STUB-before-test case — a concrete type that must exist before the test compiles — moves the ordering of a *declaration*, not of the implementation; the test-first principle holds.)
+The TDD core of this loop is rigid: write the test, watch it fail for the right reason, then write the code. Wrote the code first? Delete it and start from the test — do not keep it "as reference" and adapt it, because adapting it is testing-after wearing a disguise. The law covers every change that adds or alters logic (a branch, a loop, a calculation, a parser, a state transition, anything on a money or security path). A change with no logic of its own — a value, a rename, copy text, a comment, documentation — adds no new test: run the existing suite and it must stay green. Throwaway prototypes and generated code remain exceptions, and those are the user's call, not yours. (The STUB-before-test case — a concrete type that must exist before the test compiles — moves the ordering of a *declaration*, not of the implementation; the test-first principle holds.)
 
 ## Keep context minimal
 
@@ -31,7 +31,7 @@ Do **not** read the PRD or the full architecture document. The story already car
 
 ### 1. Study existing code first (mandatory)
 
-Before writing anything, learn how this codebase already solves similar problems. Search the codebase for a similar feature and read 2-3 real examples, noting:
+Before writing anything, learn how this codebase already solves similar problems. Search the codebase for a similar feature and read existing examples until the conventions are clear (if none exist, say so), noting:
 
 - how entities / services / handlers are structured
 - what error-handling pattern is used
@@ -49,7 +49,7 @@ Read the story's Required Reading and each task's "Read First", extracting the s
 - **Sequential** when tasks share a file or depend on each other's output.
 - **Parallel** only when tasks touch *different files*, share an agreed interface, and have no dependency between them.
 
-When parallel work is possible, **design the shared interface first** — the contract (signatures), the shared request/response types, the error approach. Why first: parallel implementations that agree on an interface integrate cleanly; ones that don't produce merge conflicts and rework. The interface is the thing that makes parallelism safe.
+When parallel work is possible, **design the shared interface first** — the contract (signatures), the shared request/response types, the error approach. Why first: parallel implementations that agree on an interface integrate cleanly; ones that don't produce merge conflicts and rework. The interface is the thing that makes parallelism safe. Here the interface is the contract — signatures and shared types — not an extra abstraction layer; add a layer only when a second implementation or a test seam is needed now.
 
 Plan the work as ordered batches:
 
@@ -65,7 +65,7 @@ Never implement a whole story in one shot. Take one task (or one safe parallel g
 
 Default methodology is **TDD red-green-refactor**, in this spirit:
 
-- **RED — write one failing test first.** It states what the code *should* do, in the codebase's existing test style. Then run it and watch it fail. Why: a test you never saw fail proves nothing — it might test the wrong thing, test a mock instead of behavior, or pass by accident. Watching it fail for the *expected reason* (feature missing, not a typo) is what pins the behavior and proves the test has teeth. A test written after the code passes immediately and certifies nothing.
+- **RED — write one failing test first.** It states what the code *should* do, in the codebase's existing test style. Then run it and watch it fail. Why: a test you never saw fail proves nothing — it might test the wrong thing, test a mock instead of behavior, or pass by accident. Watching it fail for the *expected reason* (feature missing, not a typo) is what pins the behavior and proves the test has teeth. A test written after the code passes immediately and certifies nothing. The tests a story needs are one per acceptance criterion and one per bug fixed, in the codebase's existing test style — no suite beyond what the criteria need.
 - **GREEN — minimal code to pass.** Write the simplest thing that makes the test pass. No extra options, no speculative flags, no "while I'm here" features. Run the test; confirm it passes and nothing else broke, output clean.
 - **REFACTOR — clean up under green.** Remove duplication, improve names, extract helpers — without changing behavior and without adding any. Tests stay green throughout. A refactor that outgrows the current story's tests and scope is not this step — stop and use `refactoring` (its own motivation, scope map, and batch plan).
 
@@ -73,9 +73,9 @@ Use **STUB** instead only when a concrete interface must exist before the tests 
 
 Give direction, not a solution: pattern references, signatures, the error approach. The implementation is written fresh from the test, not pasted in.
 
-After each batch, hit a **sync point**: verify the files compile together, the interfaces line up, and all tests pass. If a sync fails, fix it (up to two attempts) before moving on; if it still fails, stop and report rather than building on a broken base. Mark finished tasks done in the story file and your task tracker, and write each task's output to the files named in its instruction.
+After each batch, hit a **sync point**: verify the files compile together, the interfaces line up, and all tests pass. If a sync fails, fix it (up to three attempts; the limit is the same everywhere in this loop — after three failed attempts or rounds of the same kind, stop and report, see `systematic-debugging`, the 3-fix rule) before moving on; if it still fails, stop and report rather than building on a broken base. Mark finished tasks done in the story file and your task tracker, and write each task's output to the files named in its instruction.
 
-The sync point is the **integration gate** the orchestrator checks before transitioning a story from `in_progress` to `review` (see `FLOW.yaml#gates.integration`). A non-green sync means the story cannot leave `in_progress` — there is no "almost green" or "should pass after review". The commands you run at the sync point (typically `make build && make test`, or the project's equivalent) and their output are the evidence the orchestrator reads; without that evidence, the transition is blocked. This is the same `verification-before-completion` discipline, applied to the story-as-a-unit rather than to a single claim.
+The sync point is the **integration gate** the orchestrator checks before transitioning a story from `in_progress` to `review`. A non-green sync means the story cannot leave `in_progress` — there is no "almost green" or "should pass after review". The commands you run at the sync point (typically `make build && make test`, or the project's equivalent) and their output are the evidence the orchestrator reads; without that evidence, the transition is blocked. This is the same `verification-before-completion` discipline, applied to the story-as-a-unit rather than to a single claim.
 
 ### 4. Review before done
 
@@ -85,7 +85,7 @@ When all tasks are green, set the story to **review** and run the full test suit
 
 If the verdict is **changes requested**, turn the returned action items into fix tasks, run them through the same red-green loop, and re-review (up to three rounds). On **approved**, set the story to **done**.
 
-Before claiming done, the story must clear its **Definition of Done** and **security checklist**: acceptance criteria met, all tasks complete, code follows the loaded `docs/standards/*.md` artifacts (notably `coding.md` and any sibling that applied), tests pass, no lint errors, reviewed. The security checks are not optional — drawn from `docs/standards/security.md`: input validated/sanitized, protected endpoints require auth, **a user can only reach their own data** (the most common production hole), no hardcoded secrets, parameterized queries, output escaped, no PII or secrets in logs or error messages. If the story introduced a conscious shortcut, an entry must exist in `docs/standards/temporary-decisions.md` before "done".
+Before claiming done, the story must clear its **Definition of Done** and **security checklist**: acceptance criteria met, all tasks complete, code follows the loaded `docs/standards/*.md` artifacts (notably `coding.md` and any sibling that applied), tests pass, no lint errors, reviewed. The security checks are not optional — drawn from `docs/standards/security.md`: input validated/sanitized, protected endpoints require auth, **a user can only reach their own data** (the most common production hole), no hardcoded secrets, parameterized queries, output escaped, no PII or secrets in logs or error messages. A conscious shortcut gets exactly one record before "done": an entry in the project's `temporary-decisions.md` when the project keeps that file (the code comment carries its `TD-NN`), otherwise a `TODO(TECH_DEBT:<id>)` marker (see `doc-todo`); never both.
 
 ## Batch modes: epic and sprint
 
@@ -112,7 +112,7 @@ The sprint finalizes the same way: all epics done → sprint to review → run s
 - Writing implementation before the test exists
 - A test that passes the moment you write it (you tested existing behavior, or tested a mock)
 - Jumping a story straight to `done` without the review step
-- "I'll add tests after" / "too simple to test" / "just this once"
+- "I'll add tests after" / "too simple to test" / "just this once" — for any change that adds or alters logic
 - Implementing a whole story in one shot instead of task-by-task
 - Reordering, merging, or "optimizing" the story sequence in batch mode
 - Marking done on the strength of "it should work" — done requires the `verification-before-completion` gate: run the suite, read the output, then claim it

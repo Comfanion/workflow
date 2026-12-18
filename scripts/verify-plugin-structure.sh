@@ -56,6 +56,7 @@ done
 [[ -f hooks/hooks.json     ]] && ok "hooks/hooks.json"     || fail "missing hooks/hooks.json"
 [[ -f hooks/session-start  ]] && ok "hooks/session-start"  || fail "missing hooks/session-start"
 [[ -f hooks/run-hook.cmd   ]] && ok "hooks/run-hook.cmd"   || fail "missing hooks/run-hook.cmd"
+[[ -f hooks/check-return-contract ]] && ok "hooks/check-return-contract" || fail "missing hooks/check-return-contract"
 
 # --- Workflow control files at root (not under docs/) ---
 [[ -f FLOW.yaml           ]] && ok "FLOW.yaml"           || fail "missing FLOW.yaml"
@@ -72,6 +73,13 @@ fi
 for f in docs/FLOW.yaml docs/project-state.yaml docs/protected.yaml; do
   [[ -e "$f" ]] && fail "$f must not live under docs/ — workflow control files belong at repo root" || :
 done
+
+# --- Skill listing / hook payload budget (scripts/check-skill-budget.py) ---
+if python3 scripts/check-skill-budget.py >/dev/null 2>&1; then
+  ok "skill budget (scripts/check-skill-budget.py)"
+else
+  fail "skill budget exceeded — run: python3 scripts/check-skill-budget.py"
+fi
 
 echo ""
 if (( errors > 0 )); then

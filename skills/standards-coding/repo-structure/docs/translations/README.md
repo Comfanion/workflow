@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This folder contains translations of technical documentation for non-English speakers (e.g., Ukrainian for Confluence export).
+This folder contains translations of technical documentation for non-English speakers.
 
 ## Structure
 

@@ -1,6 +1,6 @@
 ---
 name: verification-before-completion
-description: The completion gate. Iron Law: NO COMPLETION CLAIM WITHOUT FRESH VERIFICATION EVIDENCE — run the command that proves the claim *this turn*, read its full output and exit code, and only then state the result. Fire this whenever you are about to say work is done, fixed, passing, ready, green, or "works"; before committing, pushing, opening a PR, merging, deploying, or handing off to another agent/role; and especially when you catch yourself writing "should pass now", "probably fixed", "seems to work", or "the subagent said it succeeded". A previous run does not count (the code changed since) and a dispatched agent's own success report is a claim, not evidence — re-inspect the diff. If the check genuinely cannot run, do not claim done; name the gap and downgrade ("unverified, run `<cmd>` to confirm"). Does NOT decide what to build, review, or test, and does not itself execute or report test suites — `test-execution` produces the output this gate reads, `systematic-debugging` owns the verify step inside its own loop, and `code-review` issues quality verdicts. This skill only decides whether you have earned the right to call something done.
+description: "Use before saying done, fixed, ready or works, and when asked \"check that it works\", \"is it really done?\", \"prove it\". Run the real checks, read the output, compare with each done criterion, list unmet ones first, quote the evidence (command, exit code, file:line)."
 ---
 
 # Verification Before Completion

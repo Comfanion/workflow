@@ -1,6 +1,7 @@
 ---
 name: review-performance
-description: Review a code change for performance defects only — the performance dimension of a code review. Use when the user says "performance review", "perf pass", "is this slow", "will this scale", "too many queries", "check for N+1", "any allocation/blocking issues", or when code-review dispatches the performance pass. Finds: N+1 queries, hot-path allocations, inefficient queries/algorithms, blocking IO on latency paths, unbounded work, leaked resources — each cited at `file:line` with the cost and fix, severity pinned to whether the path is hot (per-request / core data path / user-visible latency). One focused lens: does NOT judge security, style, or correctness and does NOT author performance standards or budgets — for "what's our latency budget", "what counts as a hot path", or "add an anti-pattern to the standard", use `standards-performance` instead; this skill consumes that artifact. Returns performance findings with a PERFORMANCE: PASS | FINDINGS verdict.
+description: "Performance lens (hot paths, N+1, memory) used by code-review and the reviewer."
+user-invocable: false
 ---
 
 # Review — Performance
@@ -32,9 +33,9 @@ For each: checked → finding, or "checked, clean".
 ## Output
 ```
 PERFORMANCE: {PASS | FINDINGS}
-- [MED] `path/file:line` — {what scales badly, at what N} → {fix}
+- [Important] `path/file:line` — {what scales badly, at what N} → {fix}
 ```
-Performance findings are usually MEDIUM (shape, rarely block) — except an O(n²)/N+1 on a hot path at real scale, which is HIGH.
+Performance findings are Important or Minor (definitions in `code-review`); an O(n²)/N+1 on a hot path at real scale is Important.
 
 **What counts as a hot path** — pin the call, don't leave it to reviewer mood. A path is hot when any of these holds:
 
@@ -42,4 +43,4 @@ Performance findings are usually MEDIUM (shape, rarely block) — except an O(n�
 - it sits on a core data path — ingestion, search, sync — where volume is the product;
 - its cost is visible in a user-facing response time.
 
-A finding **blocks** (HIGH) when the impact is user-visible or the cost grows unbounded with data or traffic — O(n²)/N+1 qualifies regardless of today's frequency, because n grows even when req/s doesn't. Everything else on a cold path is MEDIUM at most. The rule is auditable: name which clause fired in the finding.
+A finding is **Important** when the impact is user-visible or the cost grows unbounded with data or traffic — O(n²)/N+1 qualifies regardless of today's frequency, because n grows even when req/s doesn't. Everything else on a cold path is Minor. The rule is auditable: name which clause fired in the finding.

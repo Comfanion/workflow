@@ -1,6 +1,7 @@
 ---
 name: changelog
 description: Maintain a changelog after code or document changes — add entries to the repository CHANGELOG.md (Keep a Changelog + SemVer) or append a revision row to a document's own changelog table. Use whenever a story/feature ships, a release is cut, or a document is updated and the change should be recorded. This skill only records changes that already happened; it does not decide what to build or write the change itself.
+disable-model-invocation: true
 ---
 
 # Changelog

@@ -1,6 +1,6 @@
 ---
 name: system-architecture
-description: Use when designing the SYSTEM landscape — the map of *multiple* services, their boundaries, contracts, data ownership, and deployment topology. Fire when the user is designing a multi-service or distributed system, choosing monolith vs microservices vs event-driven, defining *inter-service* communication (REST/gRPC/events, sync vs async), assigning data ownership across services, or planning system-wide cross-cutting concerns (auth, observability, resilience). Trigger phrases: "system architecture", "service landscape", "boundaries *between* services", "inter-service contracts", "microservices vs monolith", "deployment topology", "platform architecture", "event-driven across services". Requires ≥2 independently deployable units — a monolith with internal modules is a `service-architecture` concern, not system. NOT for: the internals/modules/layers of *one* service (use `service-architecture`); one endpoint or module contract (use `unit-writing`).
+description: "Use to design or check how SEVERAL services fit together — \"system architecture\", \"how do the services talk\", \"contracts between services\", topology, events, sagas. The landscape and inter-service contracts. The inside of one service: service-architecture."
 ---
 
 # System Architecture
@@ -71,16 +71,16 @@ Read as authoritative by every team, so how it's written matters as much as what
 
 ## Validating system architecture
 
-Run before service design or epics, or when asked to review the landscape. Work through `references/checklist.md` and produce a **PASS / WARN / FAIL** verdict at `{DOCS_ROOT}/validation/system-architecture-validation-<date>.md`. Highest-value checks:
+Run before service design or epics, or when asked to review the landscape. Work through `references/checklist.md` and produce an **APPROVE / CHANGES_REQUESTED / BLOCKED** verdict (document meanings in `references/checklist.md`) at `{DOCS_ROOT}/validation/system-architecture-validation-<date>.md`. Highest-value checks:
 
-- **Split is justified** — every service boundary traces to a real pressure (independent scaling, team autonomy, fault isolation). Splits with no driver → WARN (you're paying distribution cost for nothing).
-- **Single data owner** — no two services own the same data; no shared database across services. A violation is a hard FAIL.
+- **Split is justified** — every service boundary traces to a real pressure (independent scaling, team autonomy, fault isolation). Splits with no driver → a Minor finding (you're paying distribution cost for nothing).
+- **Single data owner** — no two services own the same data; no shared database across services. A violation is a Critical finding.
 - **Contracts defined** — every inter-service interaction names its protocol, contract, and sync/async choice; cross-service transactions have a Saga or an explicit consistency story.
 - **No service cycle** — the service dependency graph is a DAG.
 - **NFR support** — system NFRs map to topology decisions, not hand-waving.
 - **Altitude check** — the document stays at the landscape level; per-service internals belong in `service-architecture`.
 
-Name each failing check with a concrete fix. On PASS, proceed to per-service `service-architecture`; on WARN/FAIL, fix and re-check.
+Name each failing check with a concrete fix. On APPROVE, proceed to per-service `service-architecture`; on CHANGES_REQUESTED or BLOCKED, fix and re-check.
 
 ## Roles
 

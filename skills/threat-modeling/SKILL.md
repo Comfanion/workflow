@@ -1,6 +1,6 @@
 ---
 name: threat-modeling
-description: Use when modeling security threats against a system or feature **design before code is written** — enumerating assets, trust boundaries, and attack surface, walking STRIDE (spoofing, tampering, repudiation, info disclosure, denial of service, elevation of privilege) per element, and proposing mitigations tied to the architecture. Fire on "threat model", "threat assessment", "attack surface", "walk STRIDE", "security architecture review", "is this design secure", "what could attack this design", or when committing to a design that handles auth, PII, money, multi-tenant data, external input, or a new trust boundary. This is a **design-time, architecture-level** lens for the architect: it analyzes how the *design* can be attacked and rates each credible threat with a named mitigation or an owner-tagged accepted risk. Output feeds forward — mitigations become security requirements for `security-requirements` and acceptance criteria for `review-security`. Do **not** use this when the user wants the security *requirements*/NFRs/abuse cases/compliance obligations of a feature (that is `security-requirements`, requirements-time), or a *code-level* security review of an existing change (that is `review-security`), or to author the project's security standards/checklist artifact (that is `standards-security`). Skip for internal/toy systems with no sensitive data and say so.
+description: "Map attack surfaces and trust boundaries of a design; used by architecture skills."
 ---
 
 # Threat Modeling

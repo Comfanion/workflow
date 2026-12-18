@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Use when finished code needs a pre-merge verdict — the reviewer's side, not the author's. Fires on "review this code", "code review", "review the diff / PR", "is this safe to merge?", "should I merge this?", "run the review dimensions on this change", or any request to evaluate an implementation against its approved plan and the project's security/quality gate. This is the **umbrella router and aggregator**: it loads the plan + standards, dispatches each focused dimension as its own pass — `review-security`, `review-correctness`, `review-tests`, `review-performance`, `review-complexity` — then aggregates them into one verdict: `APPROVE`, `CHANGES_REQUESTED`, or `BLOCKED`, decided by the highest-severity finding with every action item pinned to `file:line → issue → fix`. For a single-axis ask ("just check security"), route directly to the matching dimension instead of the umbrella. Do NOT fire when the user is on the **author's** side responding to feedback they already received — use `receiving-code-review`. Do NOT fire for "are you actually done / verify completion" — use `verification-before-completion`. This skill does not write the feature, gather requirements, or design architecture; it only reviews code that already exists.
+description: "Use to judge finished code before merge — \"review this\", \"check the code / MR / PR\", \"is it safe to merge?\". Runs security, correctness, tests, performance and complexity lenses; returns APPROVE, CHANGES_REQUESTED or BLOCKED with file:line fixes. Overbuilding is a finding. Comments you received: receiving-code-review."
 ---
 
 # Code Review (umbrella)
@@ -20,23 +20,23 @@ Reviewing code without knowing what it was supposed to do produces opinions, not
 
 Dispatch each applicable dimension as its own focused review. Each returns a dimension verdict and evidence-backed findings (`path/file:line` → issue → fix). A dimension that does not apply to this change returns PASS explicitly — it is never silently skipped.
 
-| Dimension | Skill | Blocks? |
+| Dimension | Skill | Typical severity |
 |---|---|---|
-| Security | `review-security` | HIGH — always blocks on a real finding |
-| Correctness | `review-correctness` | HIGH — unmet criterion / logic / race blocks |
-| Tests | `review-tests` | HIGH — failing suite / untested core path blocks |
-| Performance | `review-performance` | MED — blocks when impact is user-visible or cost grows unbounded (hot-path rule defined in `review-performance`) |
-| Complexity / maintainability | `review-complexity` | LOW/MED — shapes, rarely blocks |
+| Security | `review-security` | Critical — a real, exploitable finding |
+| Correctness | `review-correctness` | Critical — wrong result on a main path; Important — unmet criterion |
+| Tests | `review-tests` | Important — untested criterion or non-trivial path; Critical — failing suite that shows a wrong main-path result |
+| Performance | `review-performance` | Important — impact is user-visible or cost grows unbounded (hot-path rule defined in `review-performance`); otherwise Minor |
+| Complexity / maintainability | `review-complexity` | Important — overbuilding; Minor — other maintainability |
 
 On a team each dimension can run as a separate reviewer pass (parallel); solo, work them in the order above. Do not let one dimension's findings excuse skipping another — run all that apply.
 
 ## Aggregate the verdict
 
-The overall verdict is decided by the highest-severity finding across all dimensions:
+The overall verdict is decided by the highest-severity finding across all dimensions. Every finding is `Critical`, `Important` or `Minor`; these definitions are the single source for every review skill.
 
-- **APPROVE** — every dimension PASS, no HIGH findings, tests green. Ready to merge.
-- **CHANGES_REQUESTED** — findings exist that must be addressed (any HIGH, or MEDIUM the author should fix). The default outcome of most first reviews.
-- **BLOCKED** — a HIGH finding that prevents approval outright (security hole, broken tests, unmet core criterion).
+- **APPROVE** — no finding above Minor; the change may proceed. Minor findings are listed, not required.
+- **CHANGES_REQUESTED** — at least one Important finding and no Critical one; fixable inside the current scope, then a fresh review. Examples: an untested acceptance criterion or non-trivial path, a requirement missing or built differently, overbuilding (a hand-written replacement of a standard-library / platform / installed-dependency feature, deletable code, a dependency / abstraction / config / file the brief does not allow).
+- **BLOCKED** — at least one Critical finding; must not proceed. Examples: a security hole, data loss or corruption, a wrong result on a main path.
 
 A finding is only useful if the author can act on it. Every action item names the exact location, the problem, and a concrete fix — `path/file.go:42 — DB timeout error swallowed → wrap and return a domain error`. "This could be cleaner" is not an action item. Prioritize ruthlessly: a hardcoded secret and a long function are not the same severity, and burying the first under ten of the second gets the dangerous one merged.
 
@@ -54,9 +54,9 @@ Performance: {PASS | n findings}
 Complexity:  {PASS | n findings}
 
 Action items (omit if APPROVE):
-- [HIGH] `path/file.go:42` — {issue} → {fix}
-- [MED]  `path/file.go:100` — {issue} → {fix}
-- [LOW]  `path/file.go:15` — {issue}
+- [Critical]  `path/file.go:42` — {issue} → {fix}
+- [Important] `path/file.go:100` — {issue} → {fix}
+- [Minor]     `path/file.go:15` — {issue}
 ```
 
 On APPROVE, state it plainly and note what was done well — confirming the strengths tells the author the review was real, not rubber-stamped. If the project keeps review history on the plan/story file, append each round as a dated block (Review #1, #2, …) rather than overwriting.

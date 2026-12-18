@@ -1,6 +1,6 @@
 ---
 name: research-planning
-description: Use when the user wants to **plan** investigations before doing them: surface unknowns, risky assumptions, and open questions that block a confident decision, then turn each surviving item into a scoped, timeboxed spike (sharp question + exit criterion + timebox + owner + decision-it-unblocks). Trigger phrases: "plan research", "what do we need to find out", "we don't know yet", "list the unknowns / open questions", "de-risk this decision", "scope the spikes", "what are our assumptions". Output is a prioritized research plan only — it does not run the spikes or make the final call. Do NOT use when the user wants the research **executed**: "investigate X", "research X", "compare A vs B", "look into X and report back", "run the spike", "is X viable?", or any request to read sources and form a conclusion. Those route to `research-methodology`, which takes a planned question and produces a cited report. The dividing line: this skill **writes** the sharp questions and timeboxes; `research-methodology` **answers** them. Also do not use to make the final product/architecture decision once evidence is in.
+description: "Turn unknowns into scoped, timeboxed spikes; used by research-methodology."
 ---
 
 # Research Planning

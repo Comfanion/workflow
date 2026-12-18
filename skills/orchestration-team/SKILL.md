@@ -1,6 +1,7 @@
 ---
 name: orchestration-team
 description: Route here when work is large, ongoing, or naturally splits across **persistent role-specialized agents coordinated via a shared board or dispatcher** — i.e. a standing named team (Hermes profiles under a kanban dispatcher, or a defined roster of role agents) where items get created, assigned by role, dependency-linked, and gated rather than spawned and collected one-shot. Positive triggers: "the agent team", "the team", "kanban", "the board", "assign to the team", "route to profiles", "Hermes profiles", "standing team", hand-offs across roles, or multi-story work with dependencies between roles. This is the mechanics skill the `orchestration` router hands off to once it has decided team-mode applies — you do not arrive here by keyword "orchestrate" alone. **Not** this: for ephemeral one-shot agent calls whose results you collect directly in the same session, use `orchestration-subagent` instead; for merely deciding *which* orchestration style fits, that's the `orchestration` router. Reach for team mode only when a tracked board earns its keep — genuinely large or ongoing work — not for bounded tasks a subagent round can close.
+disable-model-invocation: true
 ---
 
 # Orchestration via a Standing Agent-Team

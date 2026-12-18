@@ -1,6 +1,7 @@
 ---
 name: standards-api
 description: Author and maintain the project's API conventions artifact — URL structure, methods and status codes, request/response envelope, error shape, pagination, versioning, authentication on the wire, and the rate-limit policy. Use this whenever the user wants to "write the API standards", "define the response envelope", "document the error format", "set up versioning", or mentions "REST conventions", "API style guide", "response shape", or "client contract". Authors `{DOCS_ROOT}/standards/api.md`. Distinct from `api-design`, which designs a specific API; this artifact is the **project-wide style** every API in the project must follow.
+disable-model-invocation: true
 ---
 
 # Standards — API
@@ -9,7 +10,7 @@ A single response envelope means every client writes one parser instead of one p
 
 This is distinct from `api-design`, which designs the endpoints of one feature. **`standards-api` sets the style; `api-design` applies it.** When a story designs a new endpoint, the question "what does the response look like?" is answered by this artifact, not re-decided.
 
-The artifact lives at `{DOCS_ROOT}/standards/api.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: **8-15 KB**.
+The artifact lives at `{DOCS_ROOT}/standards/api.md`. `{DOCS_ROOT}` defaults to `docs/`. Keep it to the rules an implementer needs while working on this surface; reasons and history live in the ADRs it cites.
 
 Skip this skill entirely if the project does not expose an API surface clients depend on.
 

@@ -1,6 +1,6 @@
 ---
 name: service-deployment
-description: Write or review one service's deployment document — its position in the platform infrastructure: where it deploys (cluster / namespace / environment), its build artifact and image, its CI/CD pipeline, its infra dependencies (which database instance, which broker cluster and topics, which secret paths), its networking (ingress/egress), its scaling unit, its rollback, and any platform rule it overrides. Use whenever the user wants to document how or where a service deploys, its pipeline, its infra dependencies, scaling, or rollback, or mentions "service deployment", "infrastructure.md", "where does it run", "its pipeline", "scaling", or "rollback for this service". This is the SERVICE-level infra (standing reference) — for the shared platform infra use `platform-infrastructure`; for the act of shipping a specific version use `release-engineering`.
+description: "One service's deployment doc (target, image, pipeline, deps); used by releases."
 ---
 
 # Service Deployment

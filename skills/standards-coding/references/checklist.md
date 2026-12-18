@@ -12,18 +12,18 @@ Walk this list before declaring `docs/standards/coding.md` done. A "yes" needs e
 - [ ] Section 6 — Dependencies: approved table and forbidden list; every forbidden entry names an alternative.
 - [ ] Section 7 — Formatting: rule stated; runnable config and pre-commit hook referenced in the boilerplate, not pasted.
 - [ ] Section 8 — Logging: style and level meanings stated; logger setup referenced in the boilerplate; trace/correlation cross-referenced to observability.
-- [ ] Section 9 — Critical rules: short numbered list (≤7 items).
+- [ ] Section 9 — Critical rules: short numbered list (short enough to remember).
 
 ## Quality
 
 - [ ] Every rule has at least one short example.
 - [ ] No section overlaps with sibling artifacts (testing / security / performance / api / db / git / temp-decisions).
-- [ ] Naming table matches the existing codebase (sampled at least three files).
+- [ ] Naming table matches the existing codebase (checked against real files in the codebase).
 - [ ] Dependency direction matches the architecture document.
 - [ ] Any rule tracing to a decision links its governing ADR.
 
 ## Hygiene
 
-- [ ] File size 8-15 KB.
+- [ ] Rules only — no explanation or history that belongs in an ADR; short enough to read in full before a task.
 - [ ] Cross-links to sibling standards listed at the bottom.
 - [ ] No placeholders (`{{...}}`) left unfilled.

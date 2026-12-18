@@ -1,6 +1,7 @@
 ---
 name: standards-database
 description: Author and maintain the project's database conventions artifact — table and column naming, ID and timestamp rules, migration policy (forward-only, reversible, zero-downtime), query patterns (parameterized, transactions, no `SELECT *` on hot paths), and the index baseline. Use this whenever the user wants to "write the database standards", "define schema conventions", "set the migration policy", "document query patterns", or mentions "DB naming", "migration rules", "schema conventions", or "SQL style". Authors `{DOCS_ROOT}/standards/database.md`. Distinct from `database-design`, which models a specific feature's schema; this artifact is the **project-wide rules** every model must follow.
+disable-model-invocation: true
 ---
 
 # Standards — Database
@@ -9,7 +10,7 @@ A consistent schema convention means a reader can guess the column name before o
 
 Distinct from `database-design`: that skill designs the schema for one feature; **this skill sets the rules every schema and every query must follow.**
 
-The artifact lives at `{DOCS_ROOT}/standards/database.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: **8-15 KB**.
+The artifact lives at `{DOCS_ROOT}/standards/database.md`. `{DOCS_ROOT}` defaults to `docs/`. Keep it to the rules an implementer needs while working on this surface; reasons and history live in the ADRs it cites.
 
 Skip this skill if the project does not own persistent storage. If it talks to a database owned by another team, the rules come from that team's standards, not this one.
 
@@ -83,7 +84,7 @@ Renaming a column is forbidden in a single deploy; it is "add-new, dual-write, b
 | Pattern | Forbidden | Use |
 |---------|-----------|-----|
 | String concatenation of user input into SQL | always | parameterized query |
-| `SELECT *` on tables with > 5 columns on a hot path | always | enumerate columns |
+| `SELECT *` on a hot path | always | enumerate columns |
 | `OR` across non-indexed columns | hot path | rewrite or add index |
 | Unbounded `LIMIT`-less list on user-driven queries | always | pagination |
 | Transaction held open across an external call | always | close, then call |

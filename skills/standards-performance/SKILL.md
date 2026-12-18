@@ -1,13 +1,14 @@
 ---
 name: standards-performance
 description: Author and maintain the project's performance standards artifact — what to measure, exactly how to measure it, the budget for each metric, and the hot paths that must stay inside the budget. Replaces "the reviewer guesses whether this is fast enough" with written, project-specific latency and throughput targets that `review-performance`, `dev`, and `service-architecture` read directly. Use this whenever the user wants to "write the performance standards", "set latency budgets", "define what to measure", "document hot paths", or mentions "performance budget", "p95 / p99 target", "what metrics matter", or "how to profile". Authors `{DOCS_ROOT}/standards/performance.md`. Runtime monitoring dashboards and alerting policies belong elsewhere; this artifact is the rules code must satisfy.
+disable-model-invocation: true
 ---
 
 # Standards — Performance
 
 Performance bugs are invisible at N=1 and fatal at N=10000. Without a written standard, every review asks the same question — "is this slow?" — and answers it from intuition. This artifact replaces intuition with budgets: **what we measure, how, the number that fails review, and which paths must hit it.**
 
-The artifact lives at `{DOCS_ROOT}/standards/performance.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: **8-15 KB**.
+The artifact lives at `{DOCS_ROOT}/standards/performance.md`. `{DOCS_ROOT}` defaults to `docs/`. Keep it to the rules an implementer needs while working on this surface; reasons and history live in the ADRs it cites.
 
 `review-performance` reads this artifact directly. The "what counts as a hot path" question lives here, decided once, instead of in every reviewer's head.
 

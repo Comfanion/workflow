@@ -1,6 +1,6 @@
 ---
 name: diagram-creation
-description: Use when the user asks to create, update, or regenerate a technical diagram that documents software. Trigger phrases: "create a diagram", "draw the architecture", "draw a diagram", "map out the system", "visualize the flow", "show how the services connect", "regenerate the ERD", "update the diagram", or any mention of "C4 diagram", "context diagram", "container diagram", "component diagram", "sequence diagram", "ER diagram", "ERD", "data model diagram", "flowchart", "state diagram", "state machine", "class diagram", "deployment diagram", or a request to render something in "Mermaid", "PlantUML", "D2", or "ASCII". Produces diagram artifacts only — in Mermaid by default, ASCII when the renderer cannot show Mermaid. Do NOT use this skill for the upstream architecture or design decisions the diagram illustrates (that is design work), for prose explanations of how code works, or for debugging/analysis of the system. If the user only wants to understand a flow or data model in words without a visual artifact, answer directly instead.
+description: "Create or update a technical diagram of software; used by the architecture skills."
 ---
 
 # Diagram Creation

@@ -1,13 +1,13 @@
 ---
 name: test-design
-description: Use when the user wants to design a test **strategy or plan** — not write individual concrete test cases. Fires on: "design a test strategy", "build a test plan", "what should I test", "what am I not testing", "test coverage gap", "which test level should I use" (unit vs integration vs E2E), "plan the test pyramid", "map acceptance criteria to tests", "what's the testing approach for this feature". This skill picks the levels, walks the four case classes (happy/error/edge/auth) per behavior, sets coverage targets, and maps every acceptance criterion to where it gets proven — i.e. it decides *what to test and at what level*. Do NOT use for: (a) authoring concrete enumerated test cases with specific inputs and expected outputs — that is `test-scenarios`; (b) running the test suite, collecting results, or reporting pass/fail — that is `test-execution`; (c) debugging one specific failing or flaky test — that is `systematic-debugging`. If the user already has a strategy and wants the actual case list written, hand off to `test-scenarios`.
+description: "Design the test strategy and levels for a feature; used by dev and the tester."
 ---
 
 # Test Design
 
 Test design answers one question before any test is written: **what must be true for this feature to be considered correct, and how do we prove each of those things cheaply and reliably?** The output is a plan — which behaviors get tested, at which level, with which inputs — that traces back to the acceptance criteria. Tests written without that plan tend to cluster around the easy happy path and miss the error, edge, and auth cases where real bugs live.
 
-The most common failure is testing implementation instead of behavior: asserting on internal calls and private state so that any refactor breaks the suite even when behavior is unchanged. Test what the code *does* (observable inputs and outputs), not *how* it does it. The second most common failure is chasing a coverage number instead of covering the cases that matter — 100% line coverage with no error-path tests is worse than 70% that exercises every failure mode.
+The most common failure is testing implementation instead of behavior: asserting on internal calls and private state so that any refactor breaks the suite even when behavior is unchanged. Test what the code *does* (observable inputs and outputs), not *how* it does it. The second most common failure is chasing a coverage number instead of covering the cases that matter — high line coverage with no error-path tests is worse than lower coverage that exercises every failure mode.
 
 ## The Iron Law
 
@@ -42,19 +42,19 @@ For each behavior under test, deliberately walk these four classes. The happy pa
 - **Edge cases** — boundaries and degenerate inputs: empty, null, zero, min, max, just-over-the-limit, duplicates, concurrent access. Bugs hide at boundaries because off-by-one and empty-collection handling are exactly the cases the happy path never exercises.
 - **Auth cases** — for anything access-controlled: no credentials (expect 401), valid credentials but wrong role/ownership (expect 403), expired/malformed token (expect 401). Skipping these is how authorization holes ship — a feature that works for the author often silently works for everyone.
 
-## Coverage targets, not coverage worship
+## Test effort follows the cost of a bug
 
-Use targets to find under-tested layers, not as a goal in themselves. Critical, hard-to-recover logic (payments, auth, data integrity) earns the most tests regardless of percentage; trivial pass-through code earns the least.
+Critical, hard-to-recover logic (payments, auth, data integrity) earns the most tests; trivial pass-through code earns the least. What must be tested, by layer:
 
-| Layer | Target | Why this level |
-|-------|--------|----------------|
-| Domain / business logic | 80%+ | Highest bug cost, cheapest to unit-test |
-| Application / use cases | 70%+ | Orchestration; integration-tested |
-| Infrastructure / adapters | 50%+ | Thin wrappers; test the contract, not the library |
-| API endpoints | 60%+ | Request/response + auth boundary |
-| UI | 40%+ | Critical flows only; E2E is expensive |
+| Layer | What must be tested | Why this level |
+|-------|---------------------|----------------|
+| Domain / business logic | Every rule, every state transition and every non-trivial branch | Highest bug cost, cheapest to unit-test |
+| Application / use cases | Every orchestration path that can end differently — success and each distinct failure | Orchestration; integration-tested |
+| Infrastructure / adapters | The contract with the external system, not the library behind it | Thin wrappers |
+| API endpoints | Request and response shape, validation, and the authorization boundary | Where callers meet the system |
+| UI | Critical user flows only | E2E is expensive |
 
-Scale the targets to project size — a throwaway prototype warrants less than a payments platform. The detail guide on strategy carries size-tiered numbers.
+A coverage percentage is a measuring tool to find untested code, never a goal. The plugin ships no default percentage: if a project wants a coverage gate, the number is the project's decision, recorded in its testing standard with the reason. Depth by project class is in `test-strategy.md`.
 
 ## How to write each test
 
@@ -71,7 +71,7 @@ Write tests first (TDD: red → green → refactor) when requirements are clear 
 
 Load these only when the situation calls for them, to keep this skill lean:
 
-- Test strategy depth — pyramid rationale, size-tiered coverage targets, cost/benefit triage, CI staging. Load when planning a suite for a whole project or deciding coverage budgets: `test-strategy.md`.
+- Test strategy depth — pyramid rationale, depth by project class, cost/benefit triage, CI staging. Load when planning a suite for a whole project or deciding how deep to test: `test-strategy.md`.
 - Unit test fundamentals — what to test, AAA, naming. Load when writing your first unit tests for a component: `unit-tests.md`.
 - Unit test patterns — table-driven tests, state-transition tests, validation, boundary cases. Load when a behavior has many input/output combinations or is a state machine: `unit-tests-patterns.md`.
 - Mocking and isolation — dependency injection, test doubles (stub/mock/spy/fake), avoiding mock hell. Load when a component has external dependencies you must isolate: `unit-tests-mocking.md`.

@@ -1,6 +1,6 @@
 ---
 name: amending-artifacts
-description: Use when changing an artifact that already exists under {DOCS_ROOT} — "update the architecture doc", "amend the PRD", "fix this section of the standard", "the doc says X but reality is Y". The pipeline's templates cover generating documents; this covers amending them — locate the owning section, make the minimal diff, preserve everything else, record the change, and never silently contradict an accepted ADR. Also owns the provenance promotion rule (a human-reviewed `inferred` doc becomes `inferred-reviewed`). Do NOT use for: creating a new artifact (the artifact's authoring skill and its template); deciding WHICH docs a fix invalidated (`doc-impact` decides, this executes); changing a standards rule (`authoring-standards` — its review gate applies on top of these mechanics); reversing an architectural decision (`adr-writing` — supersede, never edit the old record).
+description: "Change an existing doc safely with a recorded reason; used by doc-impact."
 ---
 
 # Amending Artifacts
@@ -10,7 +10,7 @@ The pipeline knows how to *generate* a document from a template. Amending is dif
 ## The rules
 
 1. **Locate before writing.** Find the owning doc via the dedup grep (`using-comfanion` §Dedup — frontmatter `type` + `domain`). Amend the found doc; never create a sibling because searching felt slow.
-2. **Minimal diff.** Touch only the invalidated section. Unchanged sections are evidence of stability, not noise to rewrite. If the edit wants to spill into three sections, stop — that is a redesign, take it to the artifact's authoring skill.
+2. **Minimal diff.** Touch only the invalidated section. Unchanged sections are evidence of stability, not noise to rewrite. If the edit wants to spill beyond the invalidated section and what directly depends on it, stop — that is a redesign, take it to the artifact's authoring skill.
 3. **Record the change.** Bump the frontmatter `timestamp`; append a row to the document's changelog table where the artifact keeps one (see `changelog` for the document-changelog rules). An amendment nobody can date is a mystery, not a record.
 4. **ADR consistency — the one hard prohibition.** If the amendment contradicts an accepted ADR: stop. Supersede the ADR first via `adr-writing`, then amend and link the new record. A document that quietly disagrees with its own decision log is worse than a stale one — readers cannot tell which is lying.
 5. **Preserve links.** The doc is a node in the cross-link graph (OKF §5). If a section moves or a heading changes, fix inbound references (`grep` the path) rather than orphaning them.

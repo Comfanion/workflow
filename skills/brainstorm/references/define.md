@@ -109,7 +109,7 @@ HMW Questions:
 8. HMW show merchants what they'll get after completing this step?
 ```
 
-**Output:** 5-15 HMW questions that open solution space
+**Output:** HMW questions that open solution space
 
 ---
 
@@ -300,13 +300,13 @@ disproportionate to the task.
 
 ## When to Use Each Method
 
-| Method | Best For | Time | Output |
+| Method | Best For | Effort | Output |
 |--------|----------|------|--------|
-| **Problem Framing** | Clear problem definition | 30-60 min | Problem statement |
-| **HMW** | Opening solution space | 15-30 min | 5-15 HMW questions |
-| **POV Statement** | Focusing ideation | 15-30 min | POV statement |
-| **JTBD** | Understanding motivation | 1-2 hours | Job statements |
-| **Affinity Clustering** | Finding patterns in data | 1-2 hours | Themed clusters |
+| **Problem Framing** | Clear problem definition | Moderate | Problem statement |
+| **HMW** | Opening solution space | Light | HMW questions |
+| **POV Statement** | Focusing ideation | Light | POV statement |
+| **JTBD** | Understanding motivation | Heavy | Job statements |
+| **Affinity Clustering** | Finding patterns in data | Heavy | Themed clusters |
 
 **Typical Workflow:**
 ```
@@ -324,10 +324,10 @@ Affinity Clustering -> Problem Framing -> POV Statement -> HMW -> Ideation
 - Update as you learn more
 
 **HMW:**
-- Generate 10-15 HMW questions per problem
+- Generate HMW questions until new ones stop differing in kind from earlier ones
 - Use ladder up/down to find the right level
-- Vote to prioritize (each person gets 3 votes)
-- Pick top 3 for ideation
+- Vote to prioritize (each person gets a small, equal number of votes)
+- Pick the few that best meet the criteria the user named for ideation
 
 **POV Statement:**
 - The insight should be non-obvious
@@ -343,4 +343,4 @@ Affinity Clustering -> Problem Framing -> POV Statement -> HMW -> Ideation
 - Don't pre-define categories (let them emerge)
 - Use actual user quotes
 - Look for surprises (not just confirmation)
-- Aim for 3-7 clusters
+- Group until every item sits in a theme and no theme mixes unrelated things

@@ -1,6 +1,6 @@
 ---
 name: incident-triage
-description: Use the moment something is broken in a running project and the next action is undecided — "production is down", "users can't log in", "the app broke after the last deploy", "how bad is this?", "hotfix or story?", "roll back or fix forward?". This skill classifies severity and blast radius with checkable criteria, applies the rollback-first rule, and forks the work — incident (mitigate now) vs bug (queue as a story), hotfix vs normal flow. It ends by handing off; it never diagnoses or fixes anything itself. Hard rule: no fix path is chosen before the classification is recorded. Entry phase of the `bugfix` flow (FLOW.yaml). Do NOT use for: root-causing the failure once the path is chosen (`systematic-debugging` — triage decides what to do first, debugging finds why); a red test during development (`dev` / `test-execution` — a failing test on a branch is not an incident); shipping or rolling back mechanics (`release-engineering`); recording what the fix invalidated afterwards (`doc-impact`).
+description: "Use when production or a shared environment is broken now — \"production is down\", \"incident\", \"users can't log in\", \"broke after the deploy\", alerts. Stabilise first (rollback or mitigate), collect evidence, decide hotfix or story, then hand the cause to systematic-debugging."
 ---
 
 # Incident Triage
@@ -53,11 +53,11 @@ If all three: roll back now (mechanics → `release-engineering`), confirm the s
 
 ## Hotfix vs normal flow
 
-A hotfix skips nothing except the calendar — verify, review, and doc-impact still run (backfilled within 48h if truly racing). Hotfix path only when **ALL** hold:
+A hotfix skips nothing except the calendar — verify, review, and doc-impact still run (backfilled before the incident is closed if truly racing). Hotfix path only when **ALL** hold:
 
 1. S1/S2 with ongoing user-facing impact or active data corruption.
 2. Rollback is unavailable or insufficient (the rollback-first rule did not resolve it).
-3. The fix is estimated at ≤2 production files with no schema or contract change.
+3. The fix is confined to the failing code path, with no schema or contract change.
 
 Any criterion false → normal story path, even for an incident whose bleeding a rollback already stopped. If mid-fix the patch outgrows criterion 3, demote to the story path — the estimate was wrong, not the rule.
 

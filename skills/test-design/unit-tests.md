@@ -60,13 +60,9 @@ describe('Order', () => {
 
 ---
 
-## Coverage Targets
+## What Must Be Tested
 
-| Layer | Target | Focus |
-|-------|--------|-------|
-| **Domain** | 80%+ | Business logic, rules |
-| **Application** | 70%+ | Use cases |
-| **Infrastructure** | 50%+ | Adapters |
+What each layer must have tested is defined once in `SKILL.md` ("Test effort follows the cost of a bug").
 
 **Don't chase 100%** - Focus on critical paths.
 

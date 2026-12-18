@@ -1,6 +1,6 @@
 ---
 name: acceptance-criteria
-description: Author testable acceptance criteria in Given/When/Then (Gherkin) format and produce the project-wide acceptance-criteria QA artifact with its requirements-to-scenarios coverage matrix. Use when the user asks to *define* acceptance criteria, write Given/When/Then or Gherkin scenarios, enumerate ACs (AC1, AC2…) for a story/epic/feature, or build a requirements coverage matrix. Trigger phrases: "acceptance criteria", "Given/When/Then", "Gherkin", "AC1/AC2/AC3", "coverage matrix", "define done for this story", "QA coverage artifact". Do NOT use to author executable test cases, test code, or automated scenarios that *verify* the ACs — that is the `test-scenarios` skill. Do NOT use to attach ACs during epic/story decomposition, or to write the PRD itself — those are the `decomposition` and `prd-writing` skills; this skill is the QA-coverage source they reference, not the author of those artifacts.
+description: "Write testable Given/When/Then acceptance criteria; used by decomposition and testers."
 ---
 
 # Acceptance Criteria
@@ -49,7 +49,7 @@ Match the granularity to where the criteria live. Over-specifying a PRD bloats i
 | Artifact | Depth of acceptance criteria |
 |----------|------------------------------|
 | **PRD** | High-level checklist — "Merchant can create a product", "Validation rejects bad input" |
-| **Epic** | Feature-level checklist — "All CRUD operations work", "Events published", "Coverage > 80%" |
+| **Epic** | Feature-level checklist — "All CRUD operations work", "Events published", "Project coverage gate met" |
 | **Story** | Full Given/When/Then for each scenario (AC1, AC2, AC3…), happy + error + edge |
 
 ## Common mistakes

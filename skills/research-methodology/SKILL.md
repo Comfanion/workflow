@@ -1,6 +1,6 @@
 ---
 name: research-methodology
-description: Run when the user wants to actually perform the research and produce a cited report — triggers like "research X", "do a deep dive", "compare options / technologies", "evaluate X against Y", "size the market", "map competitors", "understand the domain", or "gather background". Turns a question into a structured, cited report (technical, market, domain, or competitive) with findings and recommendations. Do NOT use this to scope or plan the investigation — that is `research-planning` ("plan the research", "run a spike", "what do we need to find out", "de-risk", "list open questions / unknowns", "prioritize spikes"). Do NOT use this to write requirements (PRD, user stories, acceptance criteria) or to make the final choice / write an ADR — this skill produces a report that feeds the people who decide, it does not decide. If the user has not yet decided what to investigate, or needs timeboxed spikes with exit criteria, route to `research-planning` instead.
+description: "Use when a decision needs facts from outside the code — \"research\", \"compare options / libraries\", \"how do others do it\", \"find best practice\". Plan the questions, collect sources, cite each claim, separate evidence from opinion. The project's own code: codebase-archaeology."
 ---
 
 # Research Methodology
@@ -63,10 +63,10 @@ Report sections: Competitor Overview · Feature Comparison · SWOT Analysis · D
 
 ## How to run it well
 
-- **Questions first.** Write 3–5 specific, answerable questions before searching. They are the spine of the report and the test for whether a finding is relevant.
+- **Questions first.** Write the specific, answerable questions the decision depends on before searching. They are the spine of the report and the test for whether a finding is relevant.
 - **Use the tools you have.** Search the web and fetch sources for external facts; use any codebase- or document-search capability for internal context. Prefer current documentation over memory for anything that changes — versions, pricing, API contracts.
 - **Verify non-trivial claims across at least two independent sources.** One source is a lead, not a fact.
-- **Filter by recency.** For technical and market topics, weight the last 12 months; an outdated finding is worse than a missing one.
+- **Filter by recency.** For technical and market topics, prefer recent sources and say how old a source is when it matters; an outdated finding is worse than a missing one.
 - **Cite as you go.** Every finding carries its source. A report you cannot trace back is one nobody can trust.
 - **Acknowledge limits.** Say what you could not find or could not verify. A named gap is a finding; a hidden one is a trap.
 
@@ -89,7 +89,7 @@ related: []                                    # cross-links; e.g. the PRD/ADR i
 
 Then produce the report with these sections:
 
-- **Executive Summary** — 2–3 paragraphs of the key findings, readable on its own.
+- **Executive Summary** — the key findings, short enough to read on its own.
 - **Research Questions** — the specific questions this report answers.
 - **Methodology** — how the research was conducted and which sources were used.
 - **Findings** — one subsection per finding, with detail and citations.

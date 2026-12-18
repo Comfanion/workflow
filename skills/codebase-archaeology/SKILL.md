@@ -1,6 +1,6 @@
 ---
 name: codebase-archaeology
-description: Use when landing in a brownfield codebase with missing or untrusted docs and the structure must be inferred from source — "onboard me to this repo", "map this codebase", "what are the modules here", "reverse-engineer the architecture", "where are the entry points", "propose unit docs for this project". Entry skill of the `onboarding` flow. Produces an evidence-backed survey — languages, build/entry points, module boundaries, dependency direction, data layer, test layout — plus a proposed unit list, every claim carrying a path or file:line citation and the whole artifact marked `provenance: inferred`. This is the evidence-gathering step: its output feeds `service-architecture` in describe-AS-IS mode and `unit-writing` for the proposed units. Do NOT use for: writing the architecture document itself (`service-architecture` — archaeology digs, architecture describes); inferring coding conventions rather than structure (`standards-extraction` — the sibling that reads style, not shape); designing a NEW system (`system-architecture` / `service-architecture` in design mode); debugging a specific failure (`systematic-debugging`).
+description: "Use to understand an unfamiliar codebase before changing it — \"figure out this project\", \"how does this work\", \"where is this implemented\", \"describe the current architecture\". Maps modules, flows and conventions from the code itself; findings stay marked inferred until a human reviews them."
 ---
 
 # Codebase Archaeology

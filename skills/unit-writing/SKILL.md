@@ -1,6 +1,6 @@
 ---
 name: unit-writing
-description: Use when the user wants to document ONE architectural unit — a module, domain, service, or entity — by writing its spec layer: an index, a data model, an API surface, and event schemas. Fires on phrases like "write unit docs", "document the billing module", "spec out the auth domain", "capture the service contract for X", "write the data model for the Order domain", "define the API surface for payments", "create an event schema", "write a unit index / boundaries table", "what does this module own and expose", or "document the User entity". Unit docs are the MEDIUM-and-larger artifact — one unit per folder, one concern per file; for TOY/SMALL projects, skip them and keep the design in the PRD and architecture document. This skill is the **spec layer** of the pipeline: it sits one level below `service-architecture` (which covers a whole service's internals across all its units) and one level above `decomposition` (which cuts documented scope into epics and stories). Do NOT use this skill for: whole-system or whole-service architecture → `service-architecture`; a single endpoint or route design → `api-design`; an isolated database schema with no API or events → `database-design`; backlog breakdown into epics/stories → `decomposition`; or writing the PRD. If a request says "document a service" without naming a specific module/domain/entity, default to `service-architecture`.
+description: "Document one module's model, API and events; used by service-architecture."
 ---
 
 # Unit Writing
@@ -9,7 +9,7 @@ A unit document is the detailed contract for a single architectural unit — wha
 
 **Unit docs are the spec layer of the pipeline.** They sit between `service-architecture` (one service's internals) and `decomposition` (cutting scope into epics and stories). When unit docs exist for the scope being decomposed, `decomposition` reads them as the technical basis — API contracts, data shapes, event schemas — so stories inherit concrete signatures instead of invented ones. Skipping unit docs for MEDIUM+ projects is what produces "stories that don't fit together" — each story was cut against a different mental model of the same module.
 
-The core discipline is **one concern per file, one unit per folder**. The reason is mechanical, not aesthetic: these files are read back by agents and retrieval tools, so a focused file under ~400 lines retrieves cleanly while a sprawling everything-file buries the answer. When a file outgrows its concern, split it — never stretch it.
+The core discipline is **one concern per file, one unit per folder**. The reason is mechanical, not aesthetic: these files are read back by agents and retrieval tools, and a reader should load only what the task needs — a sprawling everything-file buries the answer. Split a file when a part of it is read independently of the rest; a unit with a single concern stays one file, and becomes a folder only when it has parts that are read separately. Never stretch a file past its concern.
 
 ## When to write unit docs at all
 
@@ -70,19 +70,19 @@ Placement by type:
 - **Domain** → `domains/{name}/` (rare standalone) or `modules/{m}/domains/{name}/` — requires `index.md` and `data-model.md`; add `entities/` as needed.
 - **Entity** → always inside its domain, as `entities/{entity}.md`.
 
-Give a unit its own folder when it has its own API, events, or multiple children. Keep it a single file when it is a simple entity with no children and under ~200 lines — a folder for one short file is friction with no payoff.
+Give a unit its own folder when it has its own API, events, or multiple children. Keep it a single file when it is a simple entity with no children — a folder for one short file is friction with no payoff.
 
 Naming: folders are kebab-case and lowercase (`modules/billing/`); files are `index.md`, `data-model.md`, `{resource}.yaml` for API specs, and `{event-type}.avsc` for event schemas.
 
 ## The files and what goes in each
 
-Each file owns one concern. Keep each within its size budget — the budget is the signal to split, not a hard cap to game.
+Each file owns one concern.
 
-- **`index.md`** (~150 lines) — the entry point. A single-responsibility overview paragraph, a boundaries table (Owns / Uses / Provides), an architecture diagram if the unit is non-trivial, navigation links to the other files and child units, and any key architectural decisions. Frontmatter carries `id`, `type`, `status`, `version`, `created`.
-- **`data-model.md`** (~400 lines) — the persistent state: an entity-relationship diagram (ASCII or Mermaid), full table/field definitions with constraints, indexes, status lifecycles, and migration strategy.
-- **API specs** (`api/{resource}.yaml`, ~300 lines each) — OpenAPI 3.1, one file per resource. Splitting by resource keeps each spec focused and lets them evolve independently.
-- **`events/` index** (~200 lines) — the event flow, produced and consumed topics with partition keys, and references to the schema files.
-- **Event schemas** (`events/{event-type}.avsc`, ~100 lines each) — one Avro schema per event type.
+- **`index.md`** — the entry point. A single-responsibility overview paragraph, a boundaries table (Owns / Uses / Provides), an architecture diagram if the unit is non-trivial, navigation links to the other files and child units, and any key architectural decisions. Frontmatter carries `id`, `type`, `status`, `version`, `created`.
+- **`data-model.md`** — the persistent state: an entity-relationship diagram (ASCII or Mermaid), full table/field definitions with constraints, indexes, status lifecycles, and migration strategy.
+- **API specs** (`api/{resource}.yaml`) — OpenAPI 3.1, one file per resource. Splitting by resource keeps each spec focused and lets them evolve independently.
+- **`events/` index** — the event flow, produced and consumed topics with partition keys, and references to the schema files.
+- **Event schemas** (`events/{event-type}.avsc`) — one Avro schema per event type.
 
 Reference other units by relative link with a short pointer, e.g. `[identity](../domains/identity/)` or `→ modules/billing`. Relative links keep the docs portable when the tree moves.
 

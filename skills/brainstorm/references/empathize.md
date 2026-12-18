@@ -18,23 +18,23 @@ Methods for understanding users, their needs, emotions, and behaviors.
    - Define research goals
    - Identify user segments
    - Prepare open-ended questions
-   - Schedule 30-60 min sessions
+   - Schedule the sessions
 
 2. **Interview Structure:**
    ```
-   Opening (5 min):
+   Opening:
    - Build rapport
    - Explain purpose
    - Get consent
 
-   Main Questions (40 min):
+   Main Questions:
    - "Tell me about the last time you..."
    - "Walk me through your process for..."
    - "What frustrates you most about..."
    - "What would make this easier?"
    - "Why is that important to you?"
 
-   Closing (5 min):
+   Closing:
    - "Is there anything else I should know?"
    - Thank participant
    ```
@@ -215,11 +215,11 @@ Opportunities -> [how to improve]
 
 ## When to Use Each Method
 
-| Method | Best For | Time | Output |
+| Method | Best For | Effort | Output |
 |--------|----------|------|--------|
-| **User Interviews** | Deep understanding, discovery | 30-60 min/user | Quotes, observations |
-| **Empathy Mapping** | Synthesizing research, building empathy | 30-60 min | Visual map, insights |
-| **Journey Mapping** | Understanding full experience, finding gaps | 1-2 hours | Journey map, opportunities |
+| **User Interviews** | Deep understanding, discovery | Heavy | Quotes, observations |
+| **Empathy Mapping** | Synthesizing research, building empathy | Moderate | Visual map, insights |
+| **Journey Mapping** | Understanding full experience, finding gaps | Heavy | Journey map, opportunities |
 
 **Typical Workflow:**
 ```
@@ -231,9 +231,9 @@ User Interviews -> Empathy Map -> Journey Map -> Requirements
 ## Tips
 
 **User Interviews:**
-- Interview 5-8 users per segment (patterns emerge)
+- Interview each segment until the same patterns repeat and a new interview adds nothing new
 - Record with permission
-- Ask "Why?" at least 3 times
+- Ask "Why?" until the answer is something the user can act on
 - Look for emotions, not just facts
 
 **Empathy Mapping:**

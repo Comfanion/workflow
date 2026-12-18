@@ -17,7 +17,7 @@ Methods for understanding root causes and system dynamics behind problems.
 1. **State the problem clearly**
 2. **Ask "Why?" and answer**
 3. **Ask "Why?" about the answer**
-4. **Repeat until root cause emerges** (usually 3-7 times)
+4. **Repeat until root cause emerges** (until the answer is something the user can act on: a root cause, not a symptom)
 5. **Verify: does fixing the root cause fix the problem?**
 
 **Example:**
@@ -328,12 +328,12 @@ This breaks the R2 death spiral and reinforces R1 growth.
 
 ## When to Use Each Method
 
-| Method | Best For | Time | Output |
+| Method | Best For | Effort | Output |
 |--------|----------|------|--------|
-| **Five Whys** | Quick root cause for specific problem | 15-30 min | Root cause, actions |
-| **Fishbone Diagram** | Comprehensive cause mapping | 45-60 min | Cause categories, priorities |
-| **Is/Is Not** | Precise problem scoping | 30-45 min | Boundaries, hypotheses |
-| **Systems Thinking** | Understanding complex dynamics | 1-2 hours | System map, leverage points |
+| **Five Whys** | Quick root cause for specific problem | Light | Root cause, actions |
+| **Fishbone Diagram** | Comprehensive cause mapping | Moderate | Cause categories, priorities |
+| **Is/Is Not** | Precise problem scoping | Moderate | Boundaries, hypotheses |
+| **Systems Thinking** | Understanding complex dynamics | Heavy | System map, leverage points |
 
 **Typical Workflow:**
 ```

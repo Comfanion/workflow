@@ -10,4 +10,4 @@
 - [ ] Dependencies: scanner in CI, CVE severity that blocks merge.
 - [ ] Every rule has at least one short code example.
 - [ ] No rule borrowed from OWASP without translating to the project's library and stack.
-- [ ] File size 8-15 KB.
+- [ ] Rules only — no explanation or history that belongs in an ADR; short enough to read in full before a task.

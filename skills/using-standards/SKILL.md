@@ -1,6 +1,6 @@
 ---
 name: using-standards
-description: Consume the project's already-written standards during design, implementation, and review — find the index, load only the artifacts the task touches, apply the rules, and write back when the work introduces or removes a temporary decision. Use this whenever a developer agent, architect, or reviewer is about to act on a story or change; specifically when `dev` starts a story, `decomposition` writes a story's "Required Reading", `system-architecture` or `service-architecture` makes a stack decision, or any `review-*` skill needs the project's checklist. Mentions that trigger it: "what are the project standards", "follow project conventions", "apply our patterns", "use the coding standards", or any work where `{DOCS_ROOT}/standards/` exists. Distinct from `standards` (which decides which artifacts to author) — this skill is about consumption, not authoring.
+description: "Load only the project standards a task touches; used by dev and reviewers."
 ---
 
 # Using Standards
@@ -23,7 +23,7 @@ the task is done.
 
 Read `{DOCS_ROOT}/standards/README.md`. It enumerates the artifacts that exist and the ones intentionally skipped. If the index is missing or stale, stop and invoke the `standards` umbrella skill to repair it before continuing — guessing what exists wastes more time than fixing the index.
 
-**If a needed standard does not exist, ask — never invent.** When the task touches a surface and no matching artifact is present (and it isn't marked "skipped"), do not silently improvise a rule from generic memory. State the gap to the user, and offer to author the artifact via `authoring-standards` (through the matching `standards-<topic>` skill) before continuing. Absent is a stated condition, not a thing to guess; a fabricated rule you then code against is worse than a question.
+**If a needed standard does not exist, ask — never invent.** When the task touches a surface and no matching artifact is present (and it isn't marked "skipped"), do not silently improvise a rule from generic memory. State the gap to the user, and offer to author the artifact via `authoring-standards` (following `../standards-<topic>/SKILL.md`) before continuing. Absent is a stated condition, not a thing to guess; a fabricated rule you then code against is worse than a question.
 
 ## Selective load — match artifact to task surface
 
@@ -39,7 +39,7 @@ Read `{DOCS_ROOT}/standards/README.md`. It enumerates the artifacts that exist a
 | Any story that takes a shortcut | `temporary-decisions.md` (write) |
 | Architecture / stack decision | `coding.md` (for layering vocabulary), plus whichever sibling the decision is about |
 
-If two or three artifacts apply, load them all — they are small on purpose. If you think more than four apply to a single story, the story is probably too big; flag it to `decomposition` before loading everything.
+If several artifacts apply, load them all — they are short on purpose. If a single story seems to need most of them, it probably spans several concerns; flag it to `decomposition` before loading everything.
 
 ## Selective load, level 2 — read the artifact's Reading guide
 
@@ -106,7 +106,7 @@ The umbrella's index marks artifacts intentionally absent. If a task touches a s
 
 ## Roles
 
-This skill is for every implementing or reviewing role. It does not author standards; if an artifact needs to be created or revised, hand off to the matching `standards-<topic>` skill.
+This skill is for every implementing or reviewing role. It does not author standards; if an artifact needs to be created or revised, read `../standards-<topic>/SKILL.md` (next to this skill; those skills are not offered by the Skill tool) and follow it.
 
 ## Related
 

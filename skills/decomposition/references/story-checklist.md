@@ -27,9 +27,10 @@ Use this checklist to validate stories before marking them "ready-for-dev".
 - [ ] Benefit is clear and valuable
 
 ### Scope
-- [ ] Story is right-sized (1-3 days of work)
-- [ ] Not too large (split if needed)
-- [ ] Not too small (merge if needed)
+- [ ] Passes the split/merge tests in SKILL.md; one reviewer can verify it in a single pass
+- [ ] Size (S / M / L) assigned after cutting, by the meanings in SKILL.md — an estimate, not a target
+- [ ] Not too large (split if its criteria verify separately or its tasks share no criterion)
+- [ ] Not too small (merge if it cannot be verified without another story)
 - [ ] Single focus - does one thing well
 
 ## Acceptance Criteria Quality
@@ -125,7 +126,8 @@ Use this checklist to validate stories before marking them "ready-for-dev".
 | Traceability | | | |
 | DoD | | | |
 
-**Status:** READY-FOR-DEV / NEEDS REVISION
+**Verdict:** APPROVE / CHANGES_REQUESTED / BLOCKED
+- APPROVE: no finding above Minor — the stories are READY-FOR-DEV. CHANGES_REQUESTED: an Important finding (a story with no acceptance criteria, an ambiguous requirement, a size beyond what the goal needs), no Critical one. BLOCKED: a Critical finding (contradicts a user decision or the source of truth, scope outside what was approved, needs re-planning).
 
 **Issues Found:**
 1. [Issue if any]

@@ -1,6 +1,7 @@
 ---
 name: doc-todo
 description: Mark incomplete work with structured TODO markers — in code (TASK, STORY, EPIC, BACKLOG, TECH_DEBT, FIXME, HACK) and in documentation (DRAFT, EXPAND, RESEARCH, REVIEW, DECISION, EXAMPLE, DIAGRAM). Use when leaving a placeholder, flagging future work, or marking something as incomplete or to-be-decided. This skill standardizes how a marker is written; it does not do the deferred work itself.
+disable-model-invocation: true
 ---
 
 # Structured TODOs
@@ -17,7 +18,7 @@ Write code markers as `// TODO({type}:{id}): {description}`. The id ties the mar
 | `STORY` | Tied to a story, needs an id |
 | `EPIC` | Tied to an epic, needs an id |
 | `BACKLOG` | Idea for later, no id |
-| `TECH_DEBT` | Known shortcut to repay, needs an id |
+| `TECH_DEBT` | Known shortcut to repay, needs an id; if the project keeps `temporary-decisions.md`, record it there with a `TD-NN` comment instead — one record per shortcut |
 | `FIXME` | Broken or fragile, needs an id |
 | `HACK` | Temporary workaround, no id |
 

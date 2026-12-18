@@ -76,7 +76,8 @@ Use this checklist to validate requirements before proceeding to PRD creation.
 | SMART Criteria | | | |
 | Quality | | | |
 
-**Overall Status:** PASS / NEEDS REVISION
+**Overall Verdict:** APPROVE / CHANGES_REQUESTED / BLOCKED
+- APPROVE: no finding above Minor. CHANGES_REQUESTED: an Important finding (an untestable or ambiguous requirement), no Critical one. BLOCKED: a Critical finding (contradicts a user decision or the source of truth, scope outside what was approved).
 
 **Action Items:**
 1. [Item if any]

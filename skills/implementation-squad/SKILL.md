@@ -1,13 +1,13 @@
 ---
 name: implementation-squad
-description: Decide **who to dispatch** and **what can safely run in parallel** when executing already-decomposed stories, a batch, an epic, or a set of failures — the *composition* layer over `orchestration-subagent`'s dispatch mechanics. Use when picking up a story batch/sprint/epic and choosing between one implementer at a time and parallel lanes, when the user says "parallelize this", "fan out the work", "run these stories together", "can these run concurrently / at the same time", "why so slow, run them in parallel", "set up lanes", "how many agents should I run", or "are these independent enough to overlap". Also use for "run these N failures / fixes together" — after the shared-cause check — and for the inverse question "do these have to be sequential / can I skip the one-at-a-time queue". Core decision is the **independence test** (different files, no shared cause, no ordering, separately verifiable): items passing all four may become parallel lanes; when in doubt, run sequentially. NOT for: implementing one story (`dev`), cutting stories or building the DAG (`decomposition`), the dispatch loop/prompt mechanics (`orchestration-subagent`), or fanning out pre-work perspectives (`planning-squad`). This skill never writes code — it composes who runs.
+description: "Lanes of implementer plus reviewers over approved stories; used by orchestration."
 ---
 
 # Implementation Squad
 
 Execution speed comes from parallelism, but parallelism applied to coupled work produces conflicts that cost more than the time saved. This skill is the decision layer: given decomposed work, which agents run, in what lanes, and what must never overlap. An agent should not have to guess this per task — the rules below are the same every time.
 
-## The fixed core: one lane = implementer + two reviewers
+## The fixed core: one lane = implementer + spec reviewer + quality reviewer
 
 Within a lane, the unit of work is always the same trio, run as a pipeline per task (mechanics and prompt templates in `orchestration-subagent`):
 

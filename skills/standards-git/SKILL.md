@@ -1,13 +1,14 @@
 ---
 name: standards-git
 description: Author and maintain the project's git workflow artifact — branching model, branch naming, commit message format, PR/MR process, merge rules, and branch protection. Use this whenever the user wants to "write the git standards", "define branch naming", "set the commit format", "document the PR process", or mentions "git workflow", "trunk-based", "git flow", "conventional commits", or "branch protection". Authors `{DOCS_ROOT}/standards/git.md`. CI/CD pipeline definitions and deploy procedures belong to `release-engineering`; this artifact only sets the source-control conventions.
+disable-model-invocation: true
 ---
 
 # Standards — Git
 
 The git artifact answers four questions for every contributor: **what branch do I cut from, what do I name it, what does my commit message look like, and how does it get to main?** Without a written answer, every team improvises and the history becomes unreadable.
 
-The artifact lives at `{DOCS_ROOT}/standards/git.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: **8-15 KB**.
+The artifact lives at `{DOCS_ROOT}/standards/git.md`. `{DOCS_ROOT}` defaults to `docs/`. Keep it to the rules an implementer needs while working on this surface; reasons and history live in the ADRs it cites.
 
 ## What this artifact must cover
 
@@ -24,7 +25,7 @@ The artifact lives at `{DOCS_ROOT}/standards/git.md`. `{DOCS_ROOT}` defaults to 
 
 1. **Read the release-engineering artifact (if any).** The deploy pipeline often dictates which branch deploys; the git model has to align.
 2. **Pick one branching model** and write the reason next to it. Mixing GitFlow with trunk-based is the most common mess; the artifact prevents it by naming the model.
-3. **Use concrete examples.** Every branch-naming rule gets two examples; every commit type gets one example. Pull the actual default branch name, ticket-id format, and the host/forge (GitHub / GitLab / Bitbucket) from the real project — don't bake in a host this project doesn't run.
+3. **Use concrete examples.** Every branch-naming rule and every commit type gets examples that make the pattern unambiguous. Pull the actual default branch name, ticket-id format, and the host/forge (GitHub / GitLab / Bitbucket) from the real project — don't bake in a host this project doesn't run.
 4. **Cite the governing ADR.** When a rule (the chosen branching model, the merge strategy, a protection rule) traces to a decision, link its governing ADR (see `authoring-standards`, `adr-writing`); the ADR holds the *why*. Where the artifact and the ADR disagree, the ADR wins — fix the artifact.
 5. **Rules only — no pasted enforcement.** The runnable commit-lint config, pre-commit / commit-msg hooks, PR/MR template, and CODEOWNERS live in the project's boilerplate/reference location; the artifact **references** that path and states the rule it enforces — it never pastes a copy that drifts.
 6. **Draft from `references/template.md`.**
@@ -51,7 +52,7 @@ The artifact names the model **and the reason** — model without reason invites
 [footer]
 ```
 
-Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `ci`. Subject capped at 72 chars. Body wraps at 100. `BREAKING CHANGE:` footer when applicable. The commit-msg hook and commit-lint config that enforce this shape live in the boilerplate — this artifact states the rule they check, not a pasted copy.
+Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `ci`. Subject and body length limits are the project's own, recorded in the artifact. `BREAKING CHANGE:` footer when applicable. The commit-msg hook and commit-lint config that enforce this shape live in the boilerplate — this artifact states the rule they check, not a pasted copy.
 
 ```
 feat(catalog): add product search endpoint

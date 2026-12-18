@@ -1,6 +1,7 @@
 ---
 name: review-correctness
-description: Review a code change for logic and correctness defects only — does it satisfy the stated acceptance criteria, handle edge cases and error paths, and avoid off-by-one, race conditions, TOCTOU, and null/nil derefs. Invoke on the trigger phrases "is this logic right", "correctness review", "does this match the spec", "check the edge cases / null handling / off-by-one", "is there a race here", or when the code-review umbrella dispatches its correctness pass. This is a single dimension, not an umbrella: for a full-PR review, invoke code-review and let it fan out. Do NOT use for test-suite health, coverage gaps, or flaky tests (`review-tests`); security, injection, auth, or secret leaks (`review-security`); performance, latency, or complexity (`review-performance`); style, naming, or formatting (`review-complexity`); or for confirming the build/tests/lint were actually run (`verification-before-completion`). Output is correctness findings only, each citing path:line with the breaking input and fix, plus a CORRECTNESS: PASS | FINDINGS verdict — never comments on security, performance, or style.
+description: "Correctness lens (logic, edge cases, error paths) used by code-review and the reviewer."
+user-invocable: false
 ---
 
 # Review — Correctness
@@ -31,6 +32,6 @@ For each: checked → finding, or "checked, clean".
 ## Output
 ```
 CORRECTNESS: {PASS | FINDINGS}
-- [HIGH] `path/file:line` — {input/sequence that fails} → {fix}
+- [Critical] `path/file:line` — {input/sequence that fails} → {fix}
 ```
-Unmet acceptance criterion or a logic/race bug is HIGH (blocks). PASS only when every criterion is traced to satisfying code.
+A wrong result on a main path is Critical; an unmet acceptance criterion is Important (definitions in `code-review`). PASS only when every criterion is traced to satisfying code.
