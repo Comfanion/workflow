@@ -28,6 +28,7 @@ Use this checklist to validate stories before marking them "ready-for-dev".
 
 ### Scope
 - [ ] Passes the split/merge tests in SKILL.md; one reviewer can verify it in a single pass
+- [ ] Size (S / M / L) assigned after cutting, by the meanings in SKILL.md — an estimate, not a target
 - [ ] Not too large (split if its criteria verify separately or its tasks share no criterion)
 - [ ] Not too small (merge if it cannot be verified without another story)
 - [ ] Single focus - does one thing well

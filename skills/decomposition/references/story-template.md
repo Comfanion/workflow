@@ -7,7 +7,7 @@ status: draft                                 # draft | ready | in_progress | re
 tags: [{{tag}}, {{tag}}]                       # free-form filter labels
 id: {{PREFIX}}-S{{E}}-{{N}}
 epic: {{PREFIX}}-E{{E}}
-estimate: {{points}}                          # Optional: ENTERPRISE only (1,3,5,8,13)
+size: {{S|M|L}}                              # estimate, set after cutting — meanings in SKILL.md "Estimating"; never a target
 updated: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
 related: []                                    # cross-links; e.g. the parent epic, acceptance-criteria
 ---

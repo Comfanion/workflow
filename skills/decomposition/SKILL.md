@@ -48,11 +48,22 @@ For each capability, write stories in this order: core happy path, then validati
 
 Load `references/story-template.md`. The part that makes a story buildable-without-questions is the **Required Reading** and **Tasks** sections: each task names the exact documents and sections to read (coding standards, the unit's data model, the relevant architecture section) and the output files, and references those docs rather than restating implementation detail. Acceptance criteria describe observable outcomes ("the order appears in the user's order list"), never internals ("the INSERT executes") — internals break on refactor.
 
+## Estimating — a t-shirt size on each cut unit
+
+After a story or an epic is cut, give it a size: `S`, `M` or `L`. The size is an estimate label for planning and for comparing units. It estimates a cut unit; it does not size a request, and it never decides how many units to cut — the split / merge tests do. There is no preferred size.
+
+A size expresses relative complexity, never time. Sizes are relative: pick one finished unit as the reference and name it; size the others against it by the meanings below. With nothing finished yet (a first sprint, a new repository) the meanings apply on their own, and the first finished story of each size becomes the reference.
+- **S** — a known pattern; the change stays in one place; nothing crosses a module or service boundary.
+- **M** — a known pattern applied in several places, or one new element; stays inside one boundary.
+- **L** — something not done before in this codebase, or a change that crosses a boundary (another module, a service, an external contract).
+
+Epics use the same scale, judged for the capability as a whole, not as a sum of story sizes. A size is the complexity of the unit as cut: one that reads larger than `L` is a signal to apply the split test again — there is no fourth size, and it is a signal to re-check, not a rule to split.
+
 ## Batching into sprints
 
 A sprint's scope is whatever it takes to *complete* one or more epics so they are demo-ready — never a partial epic, never several incomplete ones in parallel.
 
-- Capacity is what the same team/agents actually completed in earlier sprints (measured), leaving room for the integration and review work the Definition of Done requires. For a first sprint: the smallest set of whole epics that yields a demo (the walking skeleton).
+- Capacity is what the same team/agents actually completed in earlier sprints (measured), counted in sized stories (how many S, M and L were completed), leaving room for the integration and review work the Definition of Done requires. For a first sprint: the smallest set of whole epics that yields a demo (the walking skeleton).
 - Definition of Done is a ladder: every sprint needs works-end-to-end + tests pass + demo-ready; SMALL+ adds code review, docs, deployable; MEDIUM+ adds integration tests and performance; ENTERPRISE adds security and load tests.
 
 Record sprints in `references/sprint-template.yaml` form into `sprint-status.yaml`: per sprint a clear goal (what becomes demo-ready), the increment (what works end-to-end), capacity, DoD, and the epics it contains with status. A vague goal is the main thing to avoid — "Order Management works end-to-end" beats "work on orders".

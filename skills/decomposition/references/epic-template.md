@@ -7,7 +7,7 @@ status: backlog                               # backlog | in_progress | review |
 tags: [{{tag}}, {{tag}}]                       # free-form filter labels
 id: {{PREFIX}}-E{{N}}
 priority: P0                                  # P0 | P1
-estimate: {{points}}                          # Optional: ENTERPRISE only (sum of story points)
+size: {{S|M|L}}                              # estimate for the capability as a whole — meanings in SKILL.md "Estimating"; not a sum
 sprint: {{sprint}}
 updated: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
 related: [docs/prd.md]                         # cross-links; prevents orphan duplicates
@@ -89,10 +89,10 @@ Epic is complete when:
 
 ## Stories
 
-| ID | Title | File | Status |
-|----|-------|------|--------|
-| E{{E}}-S01 | {{title}} | `story-{{E}}-01-{{slug}}.md` | ⬜ |
-| E{{E}}-S02 | {{title}} | `story-{{E}}-02-{{slug}}.md` | ⬜ |
+| ID | Title | Size | File | Status |
+|----|-------|------|------|--------|
+| E{{E}}-S01 | {{title}} | {{S\|M\|L}} | `story-{{E}}-01-{{slug}}.md` | ⬜ |
+| E{{E}}-S02 | {{title}} | {{S\|M\|L}} | `story-{{E}}-02-{{slug}}.md` | ⬜ |
 
 **Dependency Flow:**
 ```
