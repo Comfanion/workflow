@@ -27,9 +27,9 @@ Use this checklist to validate stories before marking them "ready-for-dev".
 - [ ] Benefit is clear and valuable
 
 ### Scope
-- [ ] Story is right-sized (1-3 days of work)
-- [ ] Not too large (split if needed)
-- [ ] Not too small (merge if needed)
+- [ ] Passes the split/merge tests in SKILL.md; one reviewer can verify it in a single pass
+- [ ] Not too large (split if its criteria verify separately or its tasks share no criterion)
+- [ ] Not too small (merge if it cannot be verified without another story)
 - [ ] Single focus - does one thing well
 
 ## Acceptance Criteria Quality

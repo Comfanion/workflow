@@ -7,7 +7,6 @@ status: draft                                 # draft | ready | in_progress | re
 tags: [{{tag}}, {{tag}}]                       # free-form filter labels
 id: {{PREFIX}}-S{{E}}-{{N}}
 epic: {{PREFIX}}-E{{E}}
-size: M                                       # XS | S | M | L | XL (prefer M)
 estimate: {{points}}                          # Optional: ENTERPRISE only (1,3,5,8,13)
 updated: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
 related: []                                    # cross-links; e.g. the parent epic, acceptance-criteria
@@ -15,13 +14,7 @@ related: []                                    # cross-links; e.g. the parent ep
 
 # Story {{E}}.{{N}}: {{title}}
 
-<!-- Size guide:
-  XS: 1-2 tasks (trivial)
-  S: 2-4 tasks
-  M: 4-8 tasks ← Prefer this!
-  L: 8-12 tasks (consider splitting)
-  XL: 12+ tasks (MUST split!)
--->
+<!-- Sizing: split/merge tests in SKILL.md (granularity ladder) — no task counts. -->
 
 ---
 

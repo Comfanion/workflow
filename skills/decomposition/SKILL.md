@@ -16,17 +16,17 @@ Two things make decomposition good, and both matter equally:
 
 ## The granularity ladder
 
-| Level | Unit of value | Size signal | Output |
+| Level | Unit of value | Split / merge test | Output |
 |-------|---------------|-------------|--------|
-| **Epic** | One complete user capability (a module/domain) | 3-30 stories, scaled by project size | `{DOCS_ROOT}/sprint-artifacts/backlog/epic-<NN>-<slug>.md` |
-| **Story** | One thin vertical slice of working behavior | XS-XL tasks, prefer M (4-8) | `{DOCS_ROOT}/sprint-artifacts/<sprint>/stories/story-<E>-<NN>-<slug>.md` |
-| **Sprint** | Scope to *complete* one or more epics, demo-ready | by project size | `{DOCS_ROOT}/sprint-artifacts/sprint-status.yaml` |
+| **Epic** | One complete user capability that can be demonstrated and shipped on its own | Split: it holds two capabilities each demonstrable and shippable without the other. Merge: it cannot be demonstrated without another epic | `{DOCS_ROOT}/sprint-artifacts/backlog/epic-<NN>-<slug>.md` |
+| **Story** | One thin vertical slice of observable behaviour for one user type, finishable by one implementer and verifiable by one reviewer in a single pass | Split: its acceptance criteria describe behaviours that verify and deliver value separately, or its tasks form groups sharing no criterion. Merge: it cannot be verified without another story | `{DOCS_ROOT}/sprint-artifacts/<sprint>/stories/story-<E>-<NN>-<slug>.md` |
+| **Sprint** | Scope to *complete* whole epics, demo-ready | Never a partial epic; capacity is measured (see Batching) | `{DOCS_ROOT}/sprint-artifacts/sprint-status.yaml` |
 
-`{DOCS_ROOT}` defaults to `docs/`. Epic count follows the project size set in the PRD classification — don't over-decompose a small feature into many tiny epics, and don't cram a large platform into a handful.
+`{DOCS_ROOT}` defaults to `docs/`. A **task** is one step with one output and one check. The number of epics follows the number of distinct user capabilities in the approved scope; the PRD classification sets how deep each artifact goes, not how many units to cut. If the approved scope is one behaviour change, it is one story — no epic, no sprint artifacts; overbuilding the backlog is a defect.
 
 ## Cutting epics
 
-An epic groups related capabilities that together deliver a major piece of product value. The test: at the end of the epic, can someone *see it working*?
+An epic groups related capabilities that together deliver a major piece of product value. The test: at the end of the epic, can someone *see it working*? If one story delivers the whole capability, it is a story — send it to the backlog without an epic.
 
 - ✅ "User Order Management" — users can create, view, cancel orders
 - ❌ "Database layer for orders" — a layer, not a capability
@@ -38,13 +38,13 @@ Load `references/epic-template.md`. Each epic must carry forward: the FR coverag
 
 ## Cutting stories
 
-One story = one thin vertical slice of working behavior, for one user type. Touch all layers needed to make that one behavior real.
+One story = one thin vertical slice of working behavior, for one user type. Touch all layers needed to make that one behavior real. Every story names the requirement (FR) it serves; a story with no requirement behind it is cut.
 
 - ✅ "User can filter products by price range" — vertical, testable end-to-end
 - ❌ "Create the UserService class" — a code artifact, not a behavior
 - ❌ "Implement all CRUD operations" — four behaviors; write one story per operation
 
-For each capability, write stories in this order: core happy path, then validation (bad input), then authorization (user can only reach their own data — a frequent source of production bugs), then edge cases. Size XS-XL; prefer **M**; an **L** that keeps growing is a signal the epic decomposition needs adjusting — split before writing.
+For each capability, write stories in this order: core happy path, then validation (bad input), then authorization (user can only reach their own data — a frequent source of production bugs), then edge cases. Apply the split/merge tests before writing; a story that keeps growing means the epic cut needs adjusting.
 
 Load `references/story-template.md`. The part that makes a story buildable-without-questions is the **Required Reading** and **Tasks** sections: each task names the exact documents and sections to read (coding standards, the unit's data model, the relevant architecture section) and the output files, and references those docs rather than restating implementation detail. Acceptance criteria describe observable outcomes ("the order appears in the user's order list"), never internals ("the INSERT executes") — internals break on refactor.
 
@@ -52,7 +52,7 @@ Load `references/story-template.md`. The part that makes a story buildable-witho
 
 A sprint's scope is whatever it takes to *complete* one or more epics so they are demo-ready — never a partial epic, never several incomplete ones in parallel.
 
-- Capacity by project size: TOY 2-3 epics, SMALL 1-2, MEDIUM 1, LARGE 1, ENTERPRISE ~0.5 (plan to ~70-80% of capacity).
+- Capacity is what the same team/agents actually completed in earlier sprints (measured), leaving room for the integration and review work the Definition of Done requires. For a first sprint: the smallest set of whole epics that yields a demo (the walking skeleton).
 - Definition of Done is a ladder: every sprint needs works-end-to-end + tests pass + demo-ready; SMALL+ adds code review, docs, deployable; MEDIUM+ adds integration tests and performance; ENTERPRISE adds security and load tests.
 
 Record sprints in `references/sprint-template.yaml` form into `sprint-status.yaml`: per sprint a clear goal (what becomes demo-ready), the increment (what works end-to-end), capacity, DoD, and the epics it contains with status. A vague goal is the main thing to avoid — "Order Management works end-to-end" beats "work on orders".
@@ -95,7 +95,7 @@ Trigger words in a unit — **review, verify, test, QA, audit** — mean: do not
 
 ## Validating decomposition
 
-Before stories go to development, check them against `references/story-checklist.md` and emit a **READY-FOR-DEV / NEEDS REVISION** verdict. The checks that matter most: single focus and right size; AC in Given/When/Then covering happy + error + edge; tasks atomic and ordered with file paths; traceability back to epic and FR; and a complete Definition of Done. For epics, verify each delivers demonstrable value, has explicit dependencies, and holds 2-10 stories (a one-story epic is a story; a 15+-story epic should split).
+Before stories go to development, check them against `references/story-checklist.md` and emit a **READY-FOR-DEV / NEEDS REVISION** verdict. The checks that matter most: single focus and passing the split/merge tests; AC in Given/When/Then covering happy + error + edge; tasks atomic and ordered with file paths; traceability back to epic and FR; and a complete Definition of Done. For epics, verify each delivers demonstrable value, has explicit dependencies, and passes the epic split/merge tests (a capability one story covers is a story, not an epic).
 
 Two more checks are mandatory before any unit reaches an execution board, because they fail the board hard rather than producing a weak story:
 
@@ -104,7 +104,7 @@ Two more checks are mandatory before any unit reaches an execution board, becaus
 
 ## Producing the decomposition
 
-This skill defines *what* a good cut looks like; it does not require you to fill the templates alone. When the scope is non-trivial, produce the decomposition as a planning squad — 3-4 specialist sub-agents in parallel (PO, architect, analyst, devops when deploys are in scope), synthesized by you in one session. The squad composition and merge discipline live in the `planning-squad` skill; the dispatch mechanics in `orchestration-subagent`. Analyze, fan out, synthesize, validate, emit board items — all without leaving your session.
+This skill defines *what* a good cut looks like; it does not require you to fill the templates alone. When the scope is non-trivial, produce the decomposition as a planning squad — one sub-agent per perspective the scope needs, in parallel (PO, architect, analyst; devops when deploys are in scope), synthesized by you in one session. The squad composition and merge discipline live in the `planning-squad` skill; the dispatch mechanics in `orchestration-subagent`. Analyze, fan out, synthesize, validate, emit board items — all without leaving your session.
 
 ## Roles
 
