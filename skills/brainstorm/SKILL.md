@@ -64,11 +64,11 @@ Ask the user (skip what is already clear from the request or arguments):
 2. **What is the goal?** Ideas, root cause, user insights, or decisions?
 3. **What context exists?** Any prior research, constraints, stakeholders?
 
-Summarize understanding back to the user in 2-3 sentences. Get confirmation before proceeding.
+Summarize understanding back to the user briefly. Get confirmation before proceeding.
 
 ### Step 2 — Technique Selection
 
-Based on the goal, recommend the best technique(s). Present 2-3 options with a brief rationale:
+Based on the goal, recommend the best technique(s). Present a few options the user can choose between, each with a brief rationale:
 
 | Goal | Recommended Techniques |
 |------|----------------------|
@@ -92,20 +92,19 @@ This is the core of the session. Rules:
 - Contribute own ideas as a creative partner.
 
 **Anti-bias pivoting.**
-- Every ~10 ideas, consciously pivot to a different domain or angle:
+- When ideas start repeating one theme, consciously pivot to a different domain or angle:
   technical → user experience → business viability → edge cases → operations.
 - This prevents clustering around the first good idea.
 
 **Push past the obvious.**
-- Ideas 1-10 will be obvious. That's fine.
-- Ideas 11-30 get more interesting.
-- Ideas 30+ are where breakthroughs happen.
+- The first ideas will be obvious. That's fine.
+- Keep going past them, until new ideas stop differing in kind from the earlier ones.
 - If the flow stalls, try a provocation: "What if we did the opposite?"
   or "What would make this problem worse?"
 
 **Facilitation rhythm:**
 - Present one element/question at a time, not walls of text.
-- After every 4-5 exchanges, check energy: "Keep going? Switch angle? Ready to organize?"
+- When the pace drops or answers get shorter, check energy: "Keep going? Switch angle? Ready to organize?"
 - Let the user control pace and transitions.
 
 ### Step 4 — Organization
@@ -113,7 +112,7 @@ This is the core of the session. Rules:
 When the user is ready (never force this — they say when):
 
 1. **Review** — list all ideas generated, grouped loosely by theme.
-2. **Cluster** — identify 3-7 themes. Name each theme in the user's language.
+2. **Cluster** — group until every idea sits in a theme and no theme mixes unrelated things. Name each theme in the user's language.
 3. **Highlight** — mark the most novel/impactful ideas within each cluster.
 4. **Prioritize** — help the user rank using simple criteria:
 
@@ -141,7 +140,7 @@ Structure:
 
 ## Top Ideas
 
-1. **{Idea name}** — {1-2 sentence description}
+1. **{Idea name}** — {short description}
    - Impact: high/medium/low
    - Next step: {concrete action}
 
