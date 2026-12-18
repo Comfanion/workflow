@@ -10,6 +10,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - FLOW.yaml v5 with 5 entry flows and 6 maintenance/adoption skills.
+- `task-brief` skill: the intake step for a vague, new or multi-part request; restates the goal and done criteria and plans a check per step before any edit.
+- Skill tiers (core, reference, off) with a size budget on skill descriptions; `scripts/check-skill-budget.py` checks the listing size and the session-start payload.
+- `SubagentStop` hook (`check-return-contract`) that sends a `comfanion:` role agent back once if its reply lacks the return-contract block; `scripts/test-return-contract.sh` tests it.
+- A local skill-usage log (`skill-usage.jsonl` in the plugin data directory), written by the SessionStart hook and a `PreToolUse` hook (`log-skill-use`); it records only time, event, session id, skill name and a subagent flag, and is off with `COMFANION_USAGE_LOG=0`.
+
+### Changed
+
+- Session start injects a short static skill router instead of the full `using-comfanion` skill.
+- `using-comfanion`, `orchestration-team`, `archiving`, `changelog`, `doc-todo` and the ten `standards-<topic>` skills are no longer invoked through the Skill tool (`disable-model-invocation`); the agent reads their `SKILL.md`.
+- Role agents declare their model and restricted tools in frontmatter, and most preload skills; `orchestrator` and `secretary` are conductors for board-based harnesses, not dispatchable subagents.
+- Every role agent ends its reply with one return contract (STATUS, EVIDENCE, CHANGED, CONCERNS, QUESTIONS; the reviewer adds VERDICT).
+- Code and document reviews use one verdict vocabulary: APPROVE, CHANGES_REQUESTED, BLOCKED, with Critical / Important / Minor severities.
+- Skills size work by meaning (known pattern, boundary crossed) instead of fixed counts and coverage percentages; decomposition gives each cut story or epic a t-shirt estimate (S, M or L).
+- Protected-path rules apply only where the project has a `protected.yaml`; without it the user's instruction stands.
+- Role agents and skill descriptions are English-only; the "greet the user in their preferred language" line is gone.
+
+### Removed
+
+- Story points, ENTERPRISE-only point estimates and `velocity_points` in the decomposition templates.
 
 ### Fixed
 

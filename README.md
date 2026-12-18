@@ -6,7 +6,7 @@
 
 A multi-harness **skills library** for running software projects with AI — reusable procedures that take a project from a rough idea through requirements, architecture, standards, decomposition, implementation, and review. The skills are the substance; agent roles are an optional layer on top that dispatches them.
 
-It is deliberately lean: no MCP servers, just skills (and roles) in clean Markdown. The same content runs anywhere an agent can read skills — Claude Code, opencode, Codex, Hermes. The one harness-specific piece is optional: a Claude Code SessionStart hook (`hooks/`) that surfaces the `using-comfanion` router at session start; delete it to stay fully neutral.
+It is deliberately lean: no MCP servers, just skills (and roles) in clean Markdown. The same content runs anywhere an agent can read skills — Claude Code, opencode, Codex, Hermes. The one harness-specific piece is optional, the hooks (`hooks/`), wired for Claude Code and Codex: a SessionStart hook that injects a short skill router, and two hooks that target Claude Code — a SubagentStop hook that checks the role agents' return contract and a PreToolUse hook for a local skill-usage log; delete `hooks/` to stay fully neutral.
 
 ## The skills, by area
 
@@ -14,7 +14,7 @@ Skills are a single shared library under `skills/`. Each surfaces by task match 
 
 | Area | What it covers | Headline skills |
 |------|----------------|-----------------|
-| **Intake & product** | Turn an idea into validated requirements and a product contract | `requirements-gathering`, `prd-writing`, `acceptance-criteria`, `security-requirements`, `brainstorm`, `research-methodology`, `research-planning` |
+| **Intake & product** | Turn an idea into validated requirements and a product contract | `task-brief`, `requirements-gathering`, `prd-writing`, `acceptance-criteria`, `security-requirements`, `brainstorm`, `research-methodology`, `research-planning` |
 | **Architecture** | The altitude ladder **system → service → unit**, never mixed | `system-architecture`, `service-architecture`, `unit-writing`, `adr-writing`, `api-design`, `database-design`, `diagram-creation`, `threat-modeling` |
 | **Maintenance & adoption** | The hot paths of a live system: bugs, small changes, refactors, brownfield onboarding | `incident-triage`, `doc-impact`, `amending-artifacts`, `refactoring`, `codebase-archaeology`, `standards-extraction` |
 | **Standards** | The project's agreed rules — one canonical, **section-addressable** source per topic | `standards` (umbrella) → `authoring-standards` + `standards-coding/-testing/-security/-performance/-api/-database/-git/-temporary-decisions/-events/-observability`; `using-standards` (consumer) |
@@ -47,9 +47,9 @@ Each phase names the role that owns it and the skills it draws on. Phases are gu
 
 ## Agent roles (optional execution layer)
 
-`agents/` holds 13 role viewpoints — secretary, orchestrator, analyst, architect, pm, designer, fullstack/backend/frontend-developer, tester, reviewer, researcher, devops. A role is a **perspective with a mission and scope**; it does not own a fixed set of skills and never references another role — it draws from whichever skills the task needs. The conducting agent (`secretary` for planning, `orchestrator` for execution) dispatches work and enforces review gates via the `orchestration*` skills.
+`agents/` holds 13 role viewpoints — secretary, orchestrator, analyst, architect, pm, designer, fullstack/backend/frontend-developer, tester, reviewer, researcher, devops. A role is a **perspective with a mission and scope**; it never references another role, and it draws from the skills the task needs (its frontmatter preloads the few it always uses). The conducting agent (`secretary` for planning, `orchestrator` for execution) dispatches work and enforces review gates via the `orchestration*` skills.
 
-Roles are **optional** — the skills work without them. Where a harness supports subagents (Claude Code, opencode), each role loads as a dispatchable subagent; on Claude Code you pick the model per dispatch (lighter roles cheap and fast, significant ones stronger), so the same role files stay model-agnostic and portable. Drop `agents/` entirely if you only want the skills.
+Roles are **optional** — the skills work without them. Where a harness supports subagents (Claude Code, opencode), each role except the `secretary` and `orchestrator` conductors loads as a dispatchable subagent; on Claude Code each role file sets its own `model` (`opus` for `architect` and `reviewer`, `sonnet` for the rest), tool restrictions and, for most roles, preloaded skills, and ends its reply with one return contract. Drop `agents/` entirely if you only want the skills.
 
 ## Layout
 
@@ -61,7 +61,8 @@ agents/<role>.md    # role viewpoints (optional)
 ARCHITECTURE.md     # the two-layer model + full skill/role catalog
 FLOW.yaml           # the recommended pipeline: phase → role(s) → skill(s) → artifact(s)
 docs/capability-map.md  # capability → concrete tool per harness
-hooks/              # OPTIONAL, Claude Code only — SessionStart hook that surfaces using-comfanion
+hooks/              # OPTIONAL — SessionStart router, SubagentStop return-contract check, PreToolUse skill-usage log
+scripts/            # skill-budget check, return-contract tests, plugin-structure check
 plugins/comfanion/  # subdirectory plugin (manifest + symlinks to root skills/agents) for marketplace install
 .claude-plugin/     # Claude Code marketplace + plugin manifests
 .opencode/          # opencode symlinks → root skills/agents
@@ -120,7 +121,7 @@ Skills describe **capabilities** ("search the codebase", "spawn a subagent") rat
 
 ## Status
 
-62 skills, 13 agent roles. Multi-harness and consistent. Verified loading on Claude Code and opencode; Codex installs as a subdirectory plugin (`installed, enabled`). Hermes packaging present (tap + profile setup).
+63 skills, 13 agent roles. Multi-harness and consistent. Verified loading on Claude Code and opencode; Codex installs as a subdirectory plugin (`installed, enabled`). Hermes packaging present (tap + profile setup).
 
 ## License
 
