@@ -36,13 +36,13 @@ The state file lives at the **root**, not under `{DOCS_ROOT}` — it is a workfl
 
 ## Protected paths — do not verbally override
 
-The project may declare decisions and paths that cannot be skipped by a verbal user instruction. When the user asks to bypass, skip, or ignore something that matches a protected entry:
+This section applies only if the project has `protected.yaml` at its root: there the project declares decisions and paths that cannot be skipped by a verbal user instruction. Without that file there are no protected paths, and the user's instruction stands. When the user asks to bypass, skip, or ignore something that matches a protected entry:
 
 1. **Refuse** silently proceeding.
 2. **State the protection** — *"That is protected under `<id>`: `<reason>`. To override, add an entry to `protected-unlocks.md` with date, protected id, reason, author, and expiry."*
 3. **Read `protected-unlocks.md`.** If a matching entry exists, proceed. If not, do not proceed — wait for the user to add one.
 
-This is the policy-as-code layer above the skills: even when a skill's discipline could be skipped by user instruction (priority rule 1 — user instructions outrank skills), the protected-path policy outranks the user's verbal request. The user can still override — but only by writing the unlock entry, not by saying "skip it".
+`protected.yaml` is the project's own instruction, so it falls under priority rule 1 (user and project instructions), not under the skills. A verbal "skip it" does not unlock a protected entry; the user unlocks it by writing the unlock entry.
 
 ## Choose the flow — classify the request first
 
@@ -63,7 +63,7 @@ Record the chosen flow in `project-state.yaml` — project-level `flow:` for the
 
 ## Matching a skill
 
-Match the request to a skill by its description or the router. Size the task first: trivial work is just done; vague, new or multi-part work starts with `task-brief`; when no skill clearly fits, proceed without one.
+Match the request to a skill by its description or the router. Size the task first: trivial work is just done; a request that plainly fits one router row starts with that row's skill; other vague, new or multi-part work starts with `task-brief`; when no skill clearly fits, proceed without one.
 
 When you invoke a skill: announce it briefly ("Using `<skill>` to <purpose>"), and if it carries a checklist, turn each item into a tracked todo before starting.
 
@@ -91,7 +91,7 @@ Most tasks map to a phase of the chosen flow and the skill(s) that drive it:
 | Setting up / authoring project standards | `standards` (umbrella) → routes to `standards-coding`, `-testing`, `-security`, `-performance`, `-api`, `-database`, `-git`, `-temporary-decisions`, `-events`, `-observability`; the cross-cutting authoring discipline is `authoring-standards` |
 | Consuming already-written standards during design / dev / review | `using-standards` |
 
-**Process skills before implementation skills.** "Let's build X" → `brainstorm` / requirements first, then the implementation skills. "Fix this bug" → `systematic-debugging` first, then the domain skill. The process skill decides *how* you approach the task; deciding that after you have started is too late.
+**Process skills before implementation skills.** "Let's build X" → `requirements-gathering` first when the goal is unclear or the product is new, `brainstorm` when options are open, otherwise `task-brief`; then the implementation skills. "Fix this bug" → `systematic-debugging` first, then the domain skill. The process skill decides *how* you approach the task; deciding that after you have started is too late.
 
 ## Artifact metadata — OKF v0.1 conformance
 
@@ -157,9 +157,8 @@ Not every harness pins an invoked skill in context — if yours returns skill co
 
 ## Roles
 
-Read by the conducting agent (the one you talk to — `secretary` for planning, `orchestrator` for execution) when the project has `project-state.yaml`, and applicable to any role before it acts. Each role draws whatever skills its task needs. It authors nothing itself.
+Read by the conducting session (the one the user talks to) when the project has `project-state.yaml`, and applicable to any role before it acts. Each role draws whatever skills its task needs. It authors nothing itself.
 
 ## Related
 
-- `ARCHITECTURE.md` — the full role + skill catalog and the two-layer model.
 - `orchestration` — once a skill is chosen and work spans roles, this decides how to run it.
