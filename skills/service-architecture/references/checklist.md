@@ -139,23 +139,23 @@ Use this checklist to validate architecture before proceeding to epic/story crea
 
 ## Validation Summary
 
-| Category | Score | Status | Notes |
-|----------|-------|--------|-------|
-| Structure Completeness | /10 | | |
-| PRD Alignment | /10 | | |
-| Design Quality | /10 | | |
-| Integration | /10 | | |
-| ADR Quality | /10 | | |
-| Implementation Readiness | /10 | | |
+| Area | Status | Failed items |
+|------|--------|--------------|
+| Structure Completeness | pass / fail | |
+| PRD Alignment | pass / fail | |
+| Design Quality | pass / fail | |
+| Integration | pass / fail | |
+| ADR Quality | pass / fail | |
+| Implementation Readiness | pass / fail | |
 
-**Overall Score:** /60
-**Status:** APPROVED / NEEDS REVISION / BLOCKED
+An area passes, or lists the items it failed. The status follows from the failed items:
 
-### Severity Levels
-- **60-54:** Excellent - Ready for implementation planning
-- **53-42:** Good - Minor improvements recommended
-- **41-30:** Acceptable - Some revisions needed
-- **<30:** Needs Work - Significant revision required
+**Verdict:** APPROVE / CHANGES_REQUESTED / BLOCKED
+- **APPROVE:** no finding above Minor; Minor findings are listed, not required
+- **CHANGES_REQUESTED:** at least one Important finding (an untestable or ambiguous requirement, a size or scope beyond what the goal needs) and no Critical one; each is listed with the fix
+- **BLOCKED:** at least one Critical finding (contradicts a user decision or the source of truth, scope outside what was approved, or the design needs re-planning rather than fixing)
+
+If a prerequisite, such as the PRD or requirements document, is missing, the validation cannot run — stop and report what is missing.
 
 **Action Items:**
 1. [High priority item]

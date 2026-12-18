@@ -22,24 +22,23 @@ Methods for generating creative solutions to well-defined problems.
 
 **How to run:**
 
-1. **Setup (5 min):**
+1. **Setup:**
    - State the HMW question
    - Review the rules
-   - Set timer (15-20 min)
 
-2. **Generate (15-20 min):**
+2. **Generate:**
    - Each person writes ideas (one per sticky note)
    - Share and build on each other's ideas
    - Facilitator keeps energy high
-   - Aim for 30-50 ideas
+   - Keep going until new ideas stop differing in kind from earlier ones; the first ideas are the obvious ones
 
-3. **Cluster (10 min):**
+3. **Cluster:**
    - Group similar ideas
    - Name each cluster
    - Identify themes
 
-4. **Vote (5 min):**
-   - Each person gets 3 votes
+4. **Vote:**
+   - Each person gets a small, equal number of votes
    - Vote on most promising ideas
    - Top ideas move to prototyping
 
@@ -68,7 +67,7 @@ Ideas Generated:
 Top Voted: #3 (skip), #5 (progressive disclosure), #13 (why we need this)
 ```
 
-**Output:** 30-50 ideas, top 3-5 selected for prototyping
+**Output:** Many ideas, the few that best meet the user's criteria selected for prototyping
 
 ---
 
@@ -149,7 +148,7 @@ Problem: "Merchants abandon onboarding at bank detail entry"
 | **Reverse** | Platform sends $0.01 to verify bank (they verify us) |
 ```
 
-**Output:** 7+ ideas, one per lens
+**Output:** At least one idea per lens
 
 ---
 
@@ -175,13 +174,13 @@ Problem: "Merchants abandon onboarding at bank detail entry"
    - Stick figures are fine
 
 5. **Share and discuss:**
-   - Each person presents their 8 ideas (1 min each)
+   - Each person presents their 8 ideas
    - Team votes on favorites
    - Combine best elements
 
 **Tips:**
-- Ideas 1-3 are usually obvious
-- Ideas 4-8 are where creativity happens
+- The first sketches are usually obvious
+- Creativity happens after the obvious ones are out
 - The time pressure forces fast thinking
 - Don't worry about drawing skill
 
@@ -330,19 +329,19 @@ How does GPS handle uncertainty?
 **Applied:** Show full onboarding path, step-by-step with ETA
 ```
 
-**Output:** 3-5 analogies with applied principles
+**Output:** Analogies with applied principles, until a new one adds no new principle
 
 ---
 
 ## When to Use Each Method
 
-| Method | Best For | Time | Output |
+| Method | Best For | Effort | Output |
 |--------|----------|------|--------|
-| **Brainstorming** | Volume of ideas | 30-45 min | 30-50 ideas |
-| **SCAMPER** | Structured exploration | 30-45 min | 7+ ideas |
-| **Crazy 8s** | Visual solutions, speed | 15-20 min | 8 sketches/person |
-| **Provotypes** | Finding boundaries | 30-60 min | Extreme concepts |
-| **Analogous Inspiration** | Novel approaches | 30-45 min | 3-5 analogies |
+| **Brainstorming** | Volume of ideas | Moderate | Many ideas |
+| **SCAMPER** | Structured exploration | Moderate | At least one idea per lens |
+| **Crazy 8s** | Visual solutions, speed | Light | 8 sketches/person |
+| **Provotypes** | Finding boundaries | Moderate | Extreme concepts |
+| **Analogous Inspiration** | Novel approaches | Moderate | Analogies |
 
 **Typical Workflow:**
 ```
@@ -361,13 +360,13 @@ Brainstorming (diverge) -> SCAMPER (explore) -> Crazy 8s (visualize) -> Vote -> 
 
 **SCAMPER:**
 - Go through all 7 lenses (don't skip any)
-- Spend 3-5 minutes per lens
+- Stay on each lens until it stops producing new ideas
 - The best ideas often come from Eliminate and Reverse
 
 **Crazy 8s:**
 - Don't draw on the first section until timer starts
 - If stuck, combine two previous ideas
-- Ideas 4-8 are usually the most interesting
+- Later sketches are usually the most interesting
 - Share all 8, not just your favorite
 
 **Provotypes:**

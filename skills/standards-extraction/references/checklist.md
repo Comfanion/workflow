@@ -8,9 +8,9 @@
 
 ## Per candidate
 
-- [ ] Threshold applied: ≥5 occurrences AND ≥80% → candidate; 50–80% → contested; else dropped.
+- [ ] Threshold applied: clear majority across unrelated parts → candidate; two variants in real use → contested; else dropped.
 - [ ] Rule phrased do/don't (per `authoring-standards` format).
-- [ ] Evidence: count + 2-3 file:line citations.
+- [ ] Evidence: count + file:line citations that let a reviewer check the claim.
 - [ ] Exceptions cited or "none found".
 - [ ] Target artifact named (standards/<topic>.md).
 - [ ] Contested entries record both variants + drift direction if newest files lean one way.

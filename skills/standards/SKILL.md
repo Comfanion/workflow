@@ -35,7 +35,7 @@ Each artifact is authored through the cross-cutting discipline in `authoring-sta
 1. Read the PRD's project classification (TOY / SMALL / MEDIUM / LARGE / ENTERPRISE) and the architecture document.
 2. Walk the table above and decide per artifact: needed yes/no, with a one-line reason.
 3. Write the decisions into `{DOCS_ROOT}/standards/README.md` as an index — what exists, what was intentionally skipped, and the trigger that would reopen the question.
-4. For each "needed" artifact, invoke the matching `standards-<topic>` authoring skill. Do not author content here; this skill only routes.
+4. For each "needed" artifact, read `../standards-<topic>/SKILL.md` (next to this skill; those skills are not offered by the Skill tool) and follow it. Do not author content here; this skill only routes.
 
 **Brownfield:** for an existing codebase, run `standards-extraction` first — the repo already voted on its conventions. Author each topic from the ratified candidates in `{DOCS_ROOT}/standards/candidates.md`, not from scratch; extraction proposes, the topic author (via `authoring-standards`) decides.
 
@@ -84,4 +84,3 @@ This skill is for whoever owns code quality on the project (tech lead, architect
 - `standards-extraction` — brownfield inlet: infers candidate conventions from existing code for ratification here.
 - `using-standards` — the consumer skill that loads relevant artifacts during design and implementation.
 - `coding-standards` (deprecated) — the previous single-skill version; superseded by this group.
-- `FLOW.yaml` — the pipeline phase where standards plug in (after architecture, before decomposition).

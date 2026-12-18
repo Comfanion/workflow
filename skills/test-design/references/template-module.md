@@ -196,12 +196,12 @@ Scenario: Create order - validation failure
 
 ## Coverage Requirements
 
-| Layer | Target | Current |
-|-------|--------|---------|
-| Domain | 100% | - |
-| Use Cases | 80% | - |
-| API Handlers | 70% | - |
-| Repository | 60% | - |
+| Layer | What is covered | Current | Project gate (optional) |
+|-------|-----------------|---------|-------------------------|
+| Domain | Every rule, state transition and non-trivial branch | - | {{N}}% |
+| Use Cases | Every orchestration path that can end differently | - | {{N}}% |
+| API Handlers | Request/response shape, validation, authorization boundary | - | {{N}}% |
+| Repository | The contract with the external system | - | {{N}}% |
 
 ---
 

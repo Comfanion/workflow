@@ -16,7 +16,7 @@ related: []                                    # cross-links; e.g. ux design doc
 ## Visual language
 
 - **Voice:** {{density, shape language (sharp/rounded), typographic tone, use of color & elevation}}
-- **Principles:** {{the 2–4 rules a new component is judged against}}
+- **Principles:** {{the few rules a new component is judged against}}
 
 ## Naming convention
 

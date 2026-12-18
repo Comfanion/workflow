@@ -63,10 +63,10 @@ Report sections: Competitor Overview · Feature Comparison · SWOT Analysis · D
 
 ## How to run it well
 
-- **Questions first.** Write 3–5 specific, answerable questions before searching. They are the spine of the report and the test for whether a finding is relevant.
+- **Questions first.** Write the specific, answerable questions the decision depends on before searching. They are the spine of the report and the test for whether a finding is relevant.
 - **Use the tools you have.** Search the web and fetch sources for external facts; use any codebase- or document-search capability for internal context. Prefer current documentation over memory for anything that changes — versions, pricing, API contracts.
 - **Verify non-trivial claims across at least two independent sources.** One source is a lead, not a fact.
-- **Filter by recency.** For technical and market topics, weight the last 12 months; an outdated finding is worse than a missing one.
+- **Filter by recency.** For technical and market topics, prefer recent sources and say how old a source is when it matters; an outdated finding is worse than a missing one.
 - **Cite as you go.** Every finding carries its source. A report you cannot trace back is one nobody can trust.
 - **Acknowledge limits.** Say what you could not find or could not verify. A named gap is a finding; a hidden one is a trap.
 
@@ -89,7 +89,7 @@ related: []                                    # cross-links; e.g. the PRD/ADR i
 
 Then produce the report with these sections:
 
-- **Executive Summary** — 2–3 paragraphs of the key findings, readable on its own.
+- **Executive Summary** — the key findings, short enough to read on its own.
 - **Research Questions** — the specific questions this report answers.
 - **Methodology** — how the research was conducted and which sources were used.
 - **Findings** — one subsection per finding, with detail and citations.

@@ -54,12 +54,12 @@ Module or component affected: `auth`, `api`, `db`, `ui`, etc.
 - Imperative mood: "add" not "added" or "adds"
 - No capitalization
 - No period at the end
-- Max 50 characters
+- Max {{subject_max}} characters
 
 #### Body (optional)
 
 - Explain what and why, not how
-- Wrap at 72 characters
+- Wrap at {{body_wrap}} characters
 
 #### Footer (optional)
 
@@ -146,14 +146,14 @@ Brief description of changes.
 1. Create PR with description
 2. Request review from team
 3. Address feedback
-4. Get approval (min 1 reviewer)
+4. Get approval from a reviewer other than the author
 5. Squash and merge
 
 ## Code Review Guidelines
 
 ### For Authors
 
-- Keep PRs small (< 400 lines)
+- Keep each PR reviewable in one sitting — one concern per PR
 - Provide context in description
 - Respond to all comments
 - Don't take feedback personally

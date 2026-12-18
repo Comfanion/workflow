@@ -9,7 +9,7 @@ A single response envelope means every client writes one parser instead of one p
 
 This is distinct from `api-design`, which designs the endpoints of one feature. **`standards-api` sets the style; `api-design` applies it.** When a story designs a new endpoint, the question "what does the response look like?" is answered by this artifact, not re-decided.
 
-The artifact lives at `{DOCS_ROOT}/standards/api.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: **8-15 KB**.
+The artifact lives at `{DOCS_ROOT}/standards/api.md`. `{DOCS_ROOT}` defaults to `docs/`. Keep it to the rules an implementer needs while working on this surface; reasons and history live in the ADRs it cites.
 
 Skip this skill entirely if the project does not expose an API surface clients depend on.
 

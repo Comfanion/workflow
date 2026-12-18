@@ -80,7 +80,7 @@ A version moves through a lifecycle, and clients need to know where it sits:
 | Status | Meaning | Support |
 |--------|---------|---------|
 | `current` | Latest stable | Full support |
-| `deprecated` | Being phased out | 6–12 months, with warnings |
+| `deprecated` | Being phased out | Long enough for clients to migrate (the project sets the period), with warnings |
 | `sunset` | Removal scheduled | Returns 410 Gone |
 
 The line that decides whether you need a new version: does the change break an existing client? Additive changes don't; anything that removes or reshapes does.

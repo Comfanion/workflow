@@ -17,7 +17,7 @@ Write code markers as `// TODO({type}:{id}): {description}`. The id ties the mar
 | `STORY` | Tied to a story, needs an id |
 | `EPIC` | Tied to an epic, needs an id |
 | `BACKLOG` | Idea for later, no id |
-| `TECH_DEBT` | Known shortcut to repay, needs an id |
+| `TECH_DEBT` | Known shortcut to repay, needs an id; if the project keeps `temporary-decisions.md`, record it there with a `TD-NN` comment instead — one record per shortcut |
 | `FIXME` | Broken or fragile, needs an id |
 | `HACK` | Temporary workaround, no id |
 

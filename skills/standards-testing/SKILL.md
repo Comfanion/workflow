@@ -7,14 +7,14 @@ description: Author and maintain the project's testing standards artifact — te
 
 The testing standards artifact answers four questions every developer agent needs before writing a test: **what to test, where it lives, how to name it, and when it is enough.** Without a written answer, every story re-decides — and the cheap habit (assert the happy path only) wins every time.
 
-The artifact lives at `{DOCS_ROOT}/standards/testing.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: **8-15 KB**.
+The artifact lives at `{DOCS_ROOT}/standards/testing.md`. `{DOCS_ROOT}` defaults to `docs/`. Keep it to the rules an implementer needs while working on this surface; reasons and history live in the ADRs it cites.
 
 This artifact is the source of truth for `review-tests`. If a test review repeatedly flags the same gap (e.g. error-path coverage missing), the fix is to update this artifact, not to keep flagging it.
 
 ## What this artifact must cover
 
 1. **Testing philosophy** — one sentence on what the project optimizes for (e.g. "domain coverage first, integration second"), plus the pyramid (unit / integration / E2E / load) tuned to the stack.
-2. **Coverage targets per layer** — a table (domain / application / interfaces / infrastructure). Blanket "80% coverage" pushes effort to the cheap-but-low-value tests; per-layer targets land effort where bugs are most expensive.
+2. **Coverage targets per layer** — a table (domain / application / interfaces / infrastructure) of what each layer must have covered. A blanket coverage number pushes effort to the cheap-but-low-value tests; per-layer targets land effort where bugs are most expensive.
 3. **Test types and locations** — for each type (unit, integration, HTTP handler, E2E, load): location, dependencies, speed budget, what to test, the canonical pattern.
 4. **Naming** — file pattern and test-name pattern. Test names should state the scenario and the expected outcome.
 5. **Structure** — Arrange-Act-Assert (or Given-When-Then) as the default; table-driven where the stack supports it.
@@ -25,33 +25,33 @@ This artifact is the source of truth for `review-tests`. If a test review repeat
 ## How to write it
 
 1. **Read the architecture and `standards-coding`.** Layer names in the coverage table must match the layering in `coding.md`. If they diverge, the rules will be interpreted inconsistently.
-2. **Anchor targets to the architecture, not to fashion.** A domain-rich service deserves a 90%+ domain target; a thin CRUD shell does not. Pick targets the project can defend in review.
-3. **Cite the governing ADR.** Any target or gate that traces to a decision (e.g. "race detector mandatory", "domain floor is 90%") links its ADR per `authoring-standards`; the standard states the rule, the ADR holds the *why* and wins on conflict. See `adr-writing`.
+2. **Anchor targets to the architecture, not to fashion.** A domain-rich service deserves its strictest gate on the domain layer; a thin CRUD shell does not. Pick targets the project can defend in review.
+3. **Cite the governing ADR.** Any target or gate that traces to a decision (e.g. "race detector mandatory", "the domain coverage floor") links its ADR per `authoring-standards`; the standard states the rule, the ADR holds the *why* and wins on conflict. See `adr-writing`.
 4. **The runnable gate lives in the boilerplate.** The CI test job, the coverage-gate config, and the `{{test-runner}}` target are maintained in the reference/boilerplate location. State the rule here and *reference* that artifact — don't paste a copy that drifts.
 5. **Draft from `references/template.md`.** Replace every placeholder; do not ship a template with `{{...}}` still in it.
 6. **Validate via `references/checklist.md`.**
 
-## Coverage targets — sensible baselines
+## Coverage targets — what each layer must cover
 
-Adjust to the project; document the reason for any deviation in the artifact.
+A gate percentage, if the project sets one, is written by the project with its reason (an ADR); the plugin supplies no baseline numbers.
 
-| Layer | Minimum | Target | Why |
-|-------|---------|--------|-----|
-| Domain | 90% | 100% | Pure code, no mocks; this is where the rules live |
-| Application / use cases | 70% | 80% | Orchestration; mock the ports |
-| Interfaces (HTTP handlers, RPC) | 60% | 70% | Parse / validate / format — thin |
-| Infrastructure (repos, clients) | 50% | 60% | Integration-tested, not unit-tested |
-| Overall | 75% | 85% | Aggregate, not a primary target |
+| Layer | Must have covered | Why |
+|-------|-------------------|-----|
+| Domain | Every rule, state transition and non-trivial branch | Pure code, no mocks; this is where the rules live |
+| Application / use cases | Every orchestration path that can end differently | Orchestration; mock the ports |
+| Interfaces (HTTP handlers, RPC) | Request/response shape, validation, authorization boundary | Parse / validate / format — thin |
+| Infrastructure (repos, clients) | The contract with the external system | Integration-tested, not unit-tested |
+| Overall | No separate rule; follows from the layers | Aggregate, not a primary target |
 
 ## Test types — what to capture per type
 
-For each type the artifact must list, capture: **location**, **dependencies**, **speed budget**, **what to test**, **canonical pattern**. The reference template has slots for each.
+For each type the artifact must list, capture: **location**, **dependencies**, **speed budget** (the project's own, recorded per type), **what to test**, **canonical pattern**. The reference template has slots for each.
 
-- **Unit (domain):** no I/O, pure code, < 1 ms per test, table-driven.
-- **Application / use case:** mock the ports, test orchestration, < 10 ms per test.
-- **Integration:** real DB or message broker via testcontainers, 100 ms – 1 s, only for repositories and external contracts.
-- **HTTP / RPC handler:** mock the service, test request parsing and response shape, < 50 ms.
-- **E2E:** the critical user flow only, 1–10 s, kept small on purpose.
+- **Unit (domain):** no I/O, pure code, fast enough to run on every change, table-driven.
+- **Application / use case:** mock the ports, test orchestration.
+- **Integration:** real DB or message broker via testcontainers, run before merge, only for repositories and external contracts.
+- **HTTP / RPC handler:** mock the service, test request parsing and response shape.
+- **E2E:** the critical user flow only, kept few on purpose.
 - **Load:** k6 / Locust / artillery; throughput, p50/p95/p99, error rate, resource use.
 
 ## Quality gates

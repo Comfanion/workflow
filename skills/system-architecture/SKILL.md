@@ -71,16 +71,16 @@ Read as authoritative by every team, so how it's written matters as much as what
 
 ## Validating system architecture
 
-Run before service design or epics, or when asked to review the landscape. Work through `references/checklist.md` and produce a **PASS / WARN / FAIL** verdict at `{DOCS_ROOT}/validation/system-architecture-validation-<date>.md`. Highest-value checks:
+Run before service design or epics, or when asked to review the landscape. Work through `references/checklist.md` and produce an **APPROVE / CHANGES_REQUESTED / BLOCKED** verdict (document meanings in `references/checklist.md`) at `{DOCS_ROOT}/validation/system-architecture-validation-<date>.md`. Highest-value checks:
 
-- **Split is justified** — every service boundary traces to a real pressure (independent scaling, team autonomy, fault isolation). Splits with no driver → WARN (you're paying distribution cost for nothing).
-- **Single data owner** — no two services own the same data; no shared database across services. A violation is a hard FAIL.
+- **Split is justified** — every service boundary traces to a real pressure (independent scaling, team autonomy, fault isolation). Splits with no driver → a Minor finding (you're paying distribution cost for nothing).
+- **Single data owner** — no two services own the same data; no shared database across services. A violation is a Critical finding.
 - **Contracts defined** — every inter-service interaction names its protocol, contract, and sync/async choice; cross-service transactions have a Saga or an explicit consistency story.
 - **No service cycle** — the service dependency graph is a DAG.
 - **NFR support** — system NFRs map to topology decisions, not hand-waving.
 - **Altitude check** — the document stays at the landscape level; per-service internals belong in `service-architecture`.
 
-Name each failing check with a concrete fix. On PASS, proceed to per-service `service-architecture`; on WARN/FAIL, fix and re-check.
+Name each failing check with a concrete fix. On APPROVE, proceed to per-service `service-architecture`; on CHANGES_REQUESTED or BLOCKED, fix and re-check.
 
 ## Roles
 

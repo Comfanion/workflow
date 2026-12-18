@@ -17,7 +17,7 @@ related:
 
 # Convention Candidates — {{repo}}
 
-> Ratification: human review → `standards-<topic>` authors the rule via
+> Ratification: human review → the rule is authored per the `standards-<topic>` guide via
 > `authoring-standards` → entry removed with a pointer. `using-standards`
 > must not consume this file as rules.
 
@@ -38,10 +38,10 @@ related:
 
 ## Contested — needs a human decision
 
-{{Entries at 50–80% consistency: both variants, split, drift direction if the
+{{Contested entries (two variants in real use): both variants, split, drift direction if the
 newest files lean one way.}}
 
 ## Dropped as accidents
 
-{{One line each — <50% or <3 occurrences. Kept for the reviewer's context.}}
+{{One line each — a minority variant or isolated occurrences. Kept for the reviewer's context.}}
 ```

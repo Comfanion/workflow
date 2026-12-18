@@ -7,8 +7,7 @@ status: backlog                               # backlog | in_progress | review |
 tags: [{{tag}}, {{tag}}]                       # free-form filter labels
 id: {{PREFIX}}-E{{N}}
 priority: P0                                  # P0 | P1
-size: M                                       # S | M | L | XL | XXL (T-shirt)
-estimate: {{points}}                          # Optional: ENTERPRISE only (sum of story points)
+size: {{S|M|L}}                              # estimate for the capability as a whole — meanings in SKILL.md "Estimating"; not a sum
 sprint: {{sprint}}
 updated: {{YYYY-MM-DDThh:mmZ}}                 # OKF timestamp — last meaningful change
 related: [docs/prd.md]                         # cross-links; prevents orphan duplicates
@@ -16,13 +15,7 @@ related: [docs/prd.md]                         # cross-links; prevents orphan du
 
 # Epic {{N}}: {{title}}
 
-<!-- Size guide:
-  S (TOY): 3-8 stories
-  M (SMALL): 5-12 stories
-  L (MEDIUM): 8-15 stories
-  XL (LARGE): 10-20 stories
-  XXL (ENTERPRISE): 15-30 stories
--->
+<!-- Sizing: split/merge tests in SKILL.md (granularity ladder) — no story counts. -->
 
 ---
 
@@ -98,8 +91,8 @@ Epic is complete when:
 
 | ID | Title | Size | File | Status |
 |----|-------|------|------|--------|
-| E{{E}}-S01 | {{title}} | S/M/L | `story-{{E}}-01-{{slug}}.md` | ⬜ |
-| E{{E}}-S02 | {{title}} | S/M/L | `story-{{E}}-02-{{slug}}.md` | ⬜ |
+| E{{E}}-S01 | {{title}} | {{S\|M\|L}} | `story-{{E}}-01-{{slug}}.md` | ⬜ |
+| E{{E}}-S02 | {{title}} | {{S\|M\|L}} | `story-{{E}}-02-{{slug}}.md` | ⬜ |
 
 **Dependency Flow:**
 ```

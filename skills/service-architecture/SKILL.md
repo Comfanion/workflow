@@ -23,32 +23,32 @@ Architecture satisfies requirements, so confirm a validated PRD (default `{DOCS_
 
 **Brownfield (describe AS-IS):** when the service already exists and no validated PRD does, the prerequisite becomes a codebase survey (`codebase-archaeology`). Document what *is* — the observed style, modules, and data ownership — mark the artifact `provenance: inferred`, and record divergences from good practice as findings, not fixes. The onboarding review is what promotes it to `inferred-reviewed`.
 
-## Depth scales with project size
+## Depth scales with project class
 
-| Size | Document depth | Diagrams | ADRs | Internal modules |
-|------|----------------|----------|------|------------------|
-| **TOY** | Core components only | C4 Component | None | Flat — no modules |
-| **SMALL** | Clear module boundaries | + sequences | 2-3 | Flat services |
-| **MEDIUM** | Complete internal design | + ER | 5-10 | 3-5 modules, one unit doc per module |
-| **LARGE** | Multiple files OK | + state | 10-20 | 5-10 modules/domains |
-| **ENTERPRISE** | Per-domain files | All | 20+ | 10+ bounded contexts |
+| Class | Document depth | Diagrams | Internal modules |
+|-------|----------------|----------|------------------|
+| **TOY** | Core components only | C4 Component | Flat — no modules |
+| **SMALL** | Clear module boundaries | + sequences | Flat services |
+| **MEDIUM** | Complete internal design | + ER | One module per bounded capability, one unit doc per module |
+| **LARGE** | Multiple files OK | + state | Modules grouped into domains |
+| **ENTERPRISE** | Per-domain files | All | Bounded contexts |
 
-For MEDIUM and above, each internal module/domain gets a unit document under `{DOCS_ROOT}/units/<module-name>/` (see `unit-writing`). Reference it rather than inlining: `→ Unit: <module-name>`.
+The class (see `prd-writing`, "Project classification drives everything") sets what the design must settle, not how long it is. A module is a part with its own data and contract that can change without touching the others — the number of modules follows the number of such parts, never the class. Write one ADR per decision that is hard to reverse or that constrains other modules, none where every choice is local and easily reversed (see `adr-writing`). For MEDIUM and above, each internal module/domain gets a unit document under `{DOCS_ROOT}/units/<module-name>/` (see `unit-writing`). Reference it rather than inlining: `→ Unit: <module-name>`.
 
 ## Choosing the internal style
 
-Pick the simplest internal style that meets the constraints — driven by team size and domain complexity, not novelty. Justify it with an ADR (`adr-writing`); an unjustified style is the first thing validation flags. These are all *intra-service* structures — the decision of whether to split into multiple services at all belongs to `system-architecture`.
+Pick the simplest internal style that meets the constraints — driven by how people work on the code and by domain complexity, not novelty. Justify it with an ADR (`adr-writing`); an unjustified style is the first thing validation flags. These are all *intra-service* structures — the decision of whether to split into multiple services at all belongs to `system-architecture`.
 
-| Style | Best for | Team | Complexity |
-|-------|----------|------|------------|
-| **Layered** | Simple CRUD, MVPs | 1-3 | Low |
-| **Hexagonal** | Testable logic, many integrations | 3-10 | Medium |
-| **Clean** | Complex domain, long-term | 5+ | Medium-High |
+| Style | Best for | Who works how | Complexity |
+|-------|----------|---------------|------------|
+| **Layered** | Simple CRUD, MVPs | Everyone works across the whole codebase | Low |
+| **Hexagonal** | Testable logic, many integrations | People or agents work on adapters independently of the core logic | Medium |
+| **Clean** | Complex domain, long-term | Domain rules must outlive frameworks; separate groups own domain and infrastructure | Medium-High |
 | **Vertical Slices** | Feature teams, rapid iteration | Any | Medium |
 
 Patterns layer on top only when a requirement demands them — each adds cost, so adopt none speculatively:
 
-- **CQRS** — when the read/write ratio exceeds ~10:1 or queries are complex. Avoid for simple CRUD; it doubles the model for no gain.
+- **CQRS** — when reads and writes clearly differ in load or shape, or queries are complex. Avoid for simple CRUD; it doubles the model for no gain.
 - **Event Sourcing** — when you need an audit trail or temporal queries. Avoid when current state is all you need.
 - **Resilience patterns** (Circuit Breaker, Retry, Bulkhead, Timeout, Fallback) — when a call crosses a network boundary that can fail.
 
@@ -86,17 +86,17 @@ How the document is written matters as much as what it decides:
 
 ## Validating service architecture
 
-Validation is the same skill from the other side — run it before epics are created, or when asked to review a service's architecture. The PRD must be validated first. Work through `references/checklist.md` and produce a **PASS / WARN / FAIL** verdict saved to `{DOCS_ROOT}/validation/service-architecture-validation-<date>.md`. The checks that catch the most real problems:
+Validation is the same skill from the other side — run it before epics are created, or when asked to review a service's architecture. The PRD must be validated first. Work through `references/checklist.md` and produce an **APPROVE / CHANGES_REQUESTED / BLOCKED** verdict (document meanings in `references/checklist.md`) saved to `{DOCS_ROOT}/validation/service-architecture-validation-<date>.md`. The checks that catch the most real problems:
 
 - **PRD coverage** — every functional area this service owns has an internal home; every P0/P1 it's responsible for maps to a module.
-- **NFR compliance** — every NFR has concrete, documented support (caching for latency, HA for uptime). "We'll handle performance" is a FAIL; name the mechanism.
+- **NFR compliance** — every NFR has concrete, documented support (caching for latency, HA for uptime). "We'll handle performance" is an Important finding; name the mechanism.
 - **Module quality** — each internal module has a single responsibility, owns specific entities, documents its events, and defines its interface.
-- **No circular dependencies** — the internal module graph is a DAG. A cycle is a hard FAIL.
+- **No circular dependencies** — the internal module graph is a DAG. A cycle is a Critical finding.
 - **Style compliance** — the chosen style is justified by an ADR, dependency direction follows it, business logic is isolated from infrastructure; aligns with `{DOCS_ROOT}/standards/coding.md` (and `database.md` / `api.md` where the service exposes those surfaces).
 - **ADR quality** — major decisions each have Context, Decision, Alternatives, Consequences, status.
 - **Altitude check** — the document is about THIS service's internals, not the service landscape. If it's deciding which services exist or how they interconnect, that content belongs in `system-architecture`.
 
-Name each failing check with a concrete fix ("NFR-005: no caching strategy for the < 200ms target — add one"; "Orders → Catalog → Orders cycle — invert the dependency"). On PASS, the service is ready for epic creation; on WARN/FAIL, fix and re-check.
+Name each failing check with a concrete fix ("NFR-005: no caching strategy for the < 200ms target — add one"; "Orders → Catalog → Orders cycle — invert the dependency"). On APPROVE, the service is ready for epic creation; on CHANGES_REQUESTED or BLOCKED, fix and re-check.
 
 ## Roles
 

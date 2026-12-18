@@ -13,7 +13,7 @@ It is also a planning input: when a sprint has slack, the ledger names the cheap
 
 An ADR **ratifies** a chosen long-term direction the team intends to keep. A temporary decision is the explicit opposite: it **records acknowledged debt** — a conscious short-term shortcut the team intends to *repay*. The ledger tracks the second kind. An entry is not a ratified decision; it is a debt with a name, a price, and a payoff trigger. When a `Trigger to revisit` fires and the team decides the shortcut is now the right long-term answer, the entry **graduates to an ADR** via `adr-writing` and leaves this ledger. Until then it stays here as debt with a deadline.
 
-The artifact lives at `{DOCS_ROOT}/standards/temporary-decisions.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: no fixed budget — the ledger grows; archive resolved entries to keep the live section under ~15 KB.
+The artifact lives at `{DOCS_ROOT}/standards/temporary-decisions.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: no fixed budget — the ledger grows; archive resolved entries so the live section holds only open shortcuts and recently resolved ones.
 
 ## What this artifact is — and is not
 
@@ -59,7 +59,7 @@ The canonical copy-paste shape:
 An entry moves **active → resolved → archived**:
 
 - **active** (`open` or `in-progress`) — the shortcut is in place; the entry sits in the live ledger sorted by deadline.
-- **resolved** — the shortcut is gone; the entry records the PR/commit and resolution date and stays in the file for one quarter (so search finds it), then is **archived** to the section at the bottom.
+- **resolved** — the shortcut is gone; the entry records the PR/commit and resolution date and stays in the file for the retention period the project sets (so search finds it), then is **archived** to the section at the bottom.
 - **graduated** — an `accepted-as-permanent` entry is debt the team decided to keep. It does not archive: it **graduates to an ADR** via `adr-writing`. Once the ADR lands, the entry is removed with a one-line pointer to the ADR. A TD that becomes permanent stops being debt and becomes a ratified decision.
 
 ### Code-reference convention

@@ -30,8 +30,8 @@ Walk top to bottom before any code is touched. Every answer lands in `report.md#
 
 - [ ] S1/S2 with ongoing impact or active corruption?
 - [ ] Rollback unavailable or insufficient?
-- [ ] Fix estimated ≤2 production files, no schema/contract change?
-- [ ] Verdict recorded. If hotfix: verify/review/doc-impact backfill within 48h is noted as a commitment, not waived.
+- [ ] Fix confined to the failing code path, no schema/contract change?
+- [ ] Verdict recorded. If hotfix: verify/review/doc-impact backfill before the incident is closed is noted as a commitment, not waived.
 
 ## 6. Handoff
 

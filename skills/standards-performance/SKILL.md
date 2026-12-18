@@ -7,7 +7,7 @@ description: Author and maintain the project's performance standards artifact �
 
 Performance bugs are invisible at N=1 and fatal at N=10000. Without a written standard, every review asks the same question — "is this slow?" — and answers it from intuition. This artifact replaces intuition with budgets: **what we measure, how, the number that fails review, and which paths must hit it.**
 
-The artifact lives at `{DOCS_ROOT}/standards/performance.md`. `{DOCS_ROOT}` defaults to `docs/`. Target size: **8-15 KB**.
+The artifact lives at `{DOCS_ROOT}/standards/performance.md`. `{DOCS_ROOT}` defaults to `docs/`. Keep it to the rules an implementer needs while working on this surface; reasons and history live in the ADRs it cites.
 
 `review-performance` reads this artifact directly. The "what counts as a hot path" question lives here, decided once, instead of in every reviewer's head.
 

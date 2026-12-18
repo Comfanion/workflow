@@ -17,7 +17,7 @@ related: []                                    # cross-links; e.g. the doc/ADR i
 
 ## Summary
 
-[1-2 sentences: What is being changed and why]
+[Briefly: what is being changed and why]
 
 ---
 

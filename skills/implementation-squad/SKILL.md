@@ -7,7 +7,7 @@ description: Decide **who to dispatch** and **what can safely run in parallel** 
 
 Execution speed comes from parallelism, but parallelism applied to coupled work produces conflicts that cost more than the time saved. This skill is the decision layer: given decomposed work, which agents run, in what lanes, and what must never overlap. An agent should not have to guess this per task — the rules below are the same every time.
 
-## The fixed core: one lane = implementer + two reviewers
+## The fixed core: one lane = implementer + spec reviewer + quality reviewer
 
 Within a lane, the unit of work is always the same trio, run as a pipeline per task (mechanics and prompt templates in `orchestration-subagent`):
 

@@ -28,7 +28,7 @@ Load this right before any production deploy. Work top-to-bottom. A single unche
 ## Observability ready
 
 - [ ] Dashboards/alerts in place to tell healthy from broken post-deploy.
-- [ ] The 1–2 business metrics that prove the feature works are identified.
+- [ ] The business metrics that prove the feature works are identified.
 
 ## Gate (hard — all must be true)
 

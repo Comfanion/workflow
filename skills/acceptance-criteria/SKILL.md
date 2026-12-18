@@ -49,7 +49,7 @@ Match the granularity to where the criteria live. Over-specifying a PRD bloats i
 | Artifact | Depth of acceptance criteria |
 |----------|------------------------------|
 | **PRD** | High-level checklist — "Merchant can create a product", "Validation rejects bad input" |
-| **Epic** | Feature-level checklist — "All CRUD operations work", "Events published", "Coverage > 80%" |
+| **Epic** | Feature-level checklist — "All CRUD operations work", "Events published", "Project coverage gate met" |
 | **Story** | Full Given/When/Then for each scenario (AC1, AC2, AC3…), happy + error + edge |
 
 ## Common mistakes

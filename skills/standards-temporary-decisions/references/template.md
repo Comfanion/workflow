@@ -64,4 +64,4 @@ Entries here are awaiting an ADR via `adr-writing`. After the ADR lands, remove 
 
 ## Archived
 
-Entries older than one quarter live in `docs/archive/standards/temporary-decisions/<year-Q>.md`.
+Entries past the project's retention period live in `docs/archive/standards/temporary-decisions/<year-Q>.md`.
