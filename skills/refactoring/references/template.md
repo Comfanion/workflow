@@ -32,14 +32,14 @@ related:
 
 ## Batches
 
-| # | Structure change | Proof (suite run before / after) | Commit |
+| # | Structure change | Proof (suite run before / after) | Checkpoint or approved commit |
 |---|------------------|----------------------------------|--------|
-| 1 | {{...}} | {{green → green}} | {{sha}} |
+| 1 | {{...}} | {{green → green}} | {{checkpoint}} |
 | 2 | {{...}} | | |
 
 ## Close-out
 
-- **TD entries resolved:** {{TD-NN → commit}}
+- **TD entries resolved:** {{TD-NN → checkpoint}}
 - **Doc impact:** → `./doc-impact.md`
 - **Changelog:** {{entry under Changed}}
 ```

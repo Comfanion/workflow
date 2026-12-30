@@ -11,7 +11,7 @@ Execution speed comes from parallelism, but parallelism applied to coupled work 
 
 Within a lane, the unit of work is always the same trio, run as a pipeline per task (mechanics and prompt templates in `orchestration-subagent`):
 
-1. **Implementer** — builds, tests, commits, self-reviews (runs the `dev` skill).
+1. **Implementer** — builds, tests and self-reviews within the approved scope (runs the `dev` skill).
 2. **Spec reviewer** — does the code match the task, nothing missing, nothing extra.
 3. **Quality reviewer** — once spec is ✅ (via `code-review`).
 
@@ -34,7 +34,7 @@ Default to the coarsest unit that works: **story-as-lane**. One implementer owns
 
 Typical shapes:
 
-- **Sprint of independent stories** → one lane per story, capped by what you can actually review as results return.
+- **Sprint of independent stories** → one lane per story, subject to the dispatch limits in `orchestration` and available review capacity.
 - **Epic with a dependency chain** → lanes follow the DAG: independent stories in parallel, dependents dispatched as their parents pass the gates.
 - **N unrelated failures** → one lane per failure domain (after the shared-cause check above).
 
@@ -49,7 +49,7 @@ On a harness with a board, substantial stories default to board tasks — don't 
 
 ## Isolation
 
-Parallel lanes must not share a working tree. Use whatever isolation the harness provides (git worktrees, isolated workspaces) so lanes can commit without interleaving. If the harness offers none, you have one lane — parallelism without isolation is how agents overwrite each other.
+Parallel lanes must not share a working tree. Use whatever isolation the harness provides (git worktrees, isolated workspaces) to keep changes separate. If the harness offers none, you have one lane — parallelism without isolation is how agents overwrite each other.
 
 ## Never in parallel
 

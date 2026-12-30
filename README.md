@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/Comfanion/workflow/actions/workflows/enforce.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Version](https://img.shields.io/badge/version-6.0.0-blue)
+![Version](https://img.shields.io/badge/version-6.1.0-blue)
 
 A multi-harness **skills library** for running software projects with AI — reusable procedures that take a project from a rough idea through requirements, architecture, standards, decomposition, implementation, and review. The skills are the substance; agent roles are an optional layer on top that dispatches them.
 
@@ -63,7 +63,7 @@ FLOW.yaml           # the recommended pipeline: phase → role(s) → skill(s) �
 docs/capability-map.md  # capability → concrete tool per harness
 hooks/              # OPTIONAL — SessionStart router, SubagentStop return-contract check, PreToolUse skill-usage log
 scripts/            # skill-budget check, return-contract tests, plugin-structure check
-plugins/comfanion/  # subdirectory plugin (manifest + symlinks to root skills/agents) for marketplace install
+plugins/comfanion/  # compatibility manifests and symlinks for direct use
 .claude-plugin/     # Claude Code marketplace + plugin manifests
 .opencode/          # opencode symlinks → root skills/agents
 templates/hermes/   # setup-team.sh — create Hermes profiles from agents/
@@ -91,7 +91,7 @@ One `skills/` source serves every harness; each gets a thin manifest pointing at
   codex plugin marketplace add https://github.com/Comfanion/workflow
   codex plugin add comfanion@comfanion
   ```
-  (A local path also works.) The plugin lives at `plugins/comfanion/` — a subdirectory plugin, which Codex requires — pointing back at the root single-source skills/agents via relative symlinks (which survive `git clone`).
+  A local path also works. The marketplace installs the repository root so skills, agents and hooks are real directories in the cache. Use a clean checkout for local installs.
 - **opencode** — opencode discovers skills and agents from an `.opencode/` directory, not from a plugin command (`opencode plugin` is for npm modules only). The repo ships its own `.opencode/{skills,agents}` symlinks, so the simplest path is to run opencode inside the clone:
   ```
   opencode            # inside the cloned repo — discovers all 13 roles + skills
@@ -121,7 +121,7 @@ Skills describe **capabilities** ("search the codebase", "spawn a subagent") rat
 
 ## Status
 
-63 skills, 13 agent roles. Multi-harness and consistent. Verified loading on Claude Code and opencode; Codex installs as a subdirectory plugin (`installed, enabled`). Hermes packaging present (tap + profile setup).
+63 skills, 13 agent roles. Multi-harness and consistent. Verified loading on Claude Code and opencode; Claude Code and Codex install from the same marketplace source. Hermes packaging present (tap + profile setup).
 
 ## License
 

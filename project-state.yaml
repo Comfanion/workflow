@@ -8,6 +8,10 @@ arch_ref: ARCHITECTURE.md
 standards_index: null  # toolkit authors standards; does not consume them
 
 active_work:
+  - id: release-6.1.0
+    status: review
+    summary: Scoped delegation, bounded review corrections and complete marketplace installs
+    blocked_on: Pull request checks and tag publication
   - id: oss-public-readiness
     status: done
     blocked_on: user confirms push (local commits ahead of origin); manual follow-ups — GitHub repo settings (description, topics, branch protection, Discussions enable), SECURITY.md email, CODEOWNERS handle
@@ -49,5 +53,5 @@ open_decisions:
     summary: 13 local commits ahead of old-private/main; awaiting user decision to push
     options: [push-now, hold]
 
-last_updated: 2026-07-23T00:00:00Z
-last_session: OSS-readiness Epic OSS-E1 DONE — LICENSE/CONTRIBUTING/CoC/SECURITY/.gitattributes/issue+PR templates/CODEOWNERS/SUPPORT/CHANGELOG/README badges all authored; CI checks green (YAML/JSON/plugin-structure/protected-sanity); 3 pre-existing dead refs flagged (docs/capability-map.md, .opencode/, docs/plugin-architecture.md); awaiting user push decision + manual GitHub repo settings
+last_updated: 2026-12-30
+last_session: Preparing v6.1.0 with agent authorization, resource limits and marketplace installation checks.

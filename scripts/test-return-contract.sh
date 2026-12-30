@@ -136,9 +136,10 @@ check "w STATUS: DONE|BLOCKED, no spaces"          "$(mk $DEV false $'STATUS: DO
 check "w developer VERDICT with a note"            "$(mk $DEV false "$FOOT"$'\nVERDICT: APPROVE (looks fine)')" block "VERDICT"
 
 # F6: oversized reply is skipped, quickly
-BIG=$(python3 -c 'print("x" * 300000)')
+# Build the whole payload in Python to stay below Linux's per-argument limit.
+BIG=$(python3 -c 'import json,sys; print(json.dumps({"agent_type":sys.argv[1],"stop_hook_active":False,"last_assistant_message":"x"*300000}))' "$DEV") || exit 1
 t0=$SECONDS
-check "v 300 KB message, no footer"                    "$(mk $DEV false "$BIG")" silent
+check "v 300 KB message, no footer" "$BIG" silent
 [ $((SECONDS - t0)) -lt 2 ] && echo "PASS v 300 KB run under 2 s" || { echo "FAIL v 300 KB run took $((SECONDS - t0)) s"; fails=$((fails+1)); }
 
 if [ "$fails" -eq 0 ]; then echo "ALL PASS"; exit 0; fi

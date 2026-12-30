@@ -18,7 +18,7 @@ Reviewing code without knowing what it was supposed to do produces opinions, not
 
 ## Run the dimensions
 
-Dispatch each applicable dimension as its own focused review. Each returns a dimension verdict and evidence-backed findings (`path/file:line` → issue → fix). A dimension that does not apply to this change returns PASS explicitly — it is never silently skipped.
+Run each applicable dimension as its own focused pass. Each returns a dimension verdict and evidence-backed findings (`path/file:line` → issue → fix). A dimension that does not apply to this change returns PASS explicitly — it is never silently skipped.
 
 | Dimension | Skill | Typical severity |
 |---|---|---|
@@ -28,7 +28,7 @@ Dispatch each applicable dimension as its own focused review. Each returns a dim
 | Performance | `review-performance` | Important — impact is user-visible or cost grows unbounded (hot-path rule defined in `review-performance`); otherwise Minor |
 | Complexity / maintainability | `review-complexity` | Important — overbuilding; Minor — other maintainability |
 
-On a team each dimension can run as a separate reviewer pass (parallel); solo, work them in the order above. Do not let one dimension's findings excuse skipping another — run all that apply.
+A dispatched reviewer runs these checks in sequence without spawning agents. Do not let one dimension's findings excuse skipping another — run all that apply.
 
 ## Aggregate the verdict
 
@@ -63,7 +63,7 @@ On APPROVE, state it plainly and note what was done well — confirming the stre
 
 ## Roles
 
-Serves the reviewer role (on a team, the reviewer; solo, you). It reviews the developer's output against the approved plan and the security/quality gate by running the dimensions above — the reviewer does not approve their own code. On APPROVE the change is ready to merge; on CHANGES_REQUESTED or BLOCKED it returns to the developer with the action items.
+Serves the reviewer role (on a team, the reviewer; solo, you). It reviews the developer's output against the approved plan and the security/quality gate by running the dimensions above — the reviewer does not approve their own code. APPROVE clears only the review gate. CHANGES_REQUESTED returns to the implementer under the correction limit in `orchestration`. BLOCKED stops the unit for escalation.
 
 ## Related
 

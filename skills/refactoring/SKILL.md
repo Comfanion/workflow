@@ -30,18 +30,18 @@ Before touching code the tests don't observe, pin the current behavior with char
 
 ## Batches, green to green
 
-Small ordered batches, each independently shippable, one commit per batch:
+Small ordered batches, each independently shippable, one checkpoint per batch:
 
 1. Full suite green (run it — `verification-before-completion` evidence, not memory).
 2. Apply one batch of structure change.
 3. Full suite green again. Same tests — updating a test to make it pass is a behavior change in disguise unless the test itself was pinned wrong (then that is its own reviewed batch).
-4. Commit. Next batch.
+4. Record the green diff. Commit only with explicit user approval. Continue to the next batch.
 
-**A batch that won't go green gets reverted, not debugged forward** — the refactoring analog of the 3-fix rule. A genuine bug uncovered by the batch goes to `systematic-debugging` separately, on top of the last green commit.
+If checks stay red, undo only your own batch edits. Preserve other changes. Investigate uncovered bugs separately from the last green checkpoint via `systematic-debugging`.
 
 ## Closing the loop
 
-- Mark the paid-down `temporary-decisions.md` entries `resolved` (PR/commit ref).
+- Mark the paid-down `temporary-decisions.md` entries `resolved` (checkpoint or approved PR/commit reference).
 - Run `doc-impact` — structure moved, so unit docs and architecture likely lie now.
 - Changelog entry under Changed.
 

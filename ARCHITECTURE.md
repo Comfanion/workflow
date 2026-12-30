@@ -227,8 +227,8 @@ review gates. Both author nothing themselves; they drive the orchestration trio 
 This layer is driven by the orchestration skills:
 
 - **`orchestration`** — the router. Establishes the principles that apply to any
-  delegation (construct context deliberately, review gates, model selection, continuous
-  execution) and points to the right mechanics skill.
+  delegation (authorization, worker limits, scoped context, model escalation and a shared
+  correction budget) and points to the right mechanics skill.
 - **`orchestration-subagent`** — mechanics for spawning ephemeral, isolated subagents:
   one crafted task per agent, either sequentially with a review gate after each, or in
   parallel across independent problem domains — all inside the conductor's current
@@ -297,6 +297,7 @@ is no harness-specific prefix — packaging for a given harness is layered on el
 ├── scripts/
 │   ├── check-skill-budget.py       # skill tiers, listing size, session-start payload size
 │   ├── test-return-contract.sh    # fixture tests for check-return-contract
+│   ├── check-plugin.py          # marketplace contents, metadata and versions
 │   └── verify-plugin-structure.sh # manifests and symlinks intact
 │
 └── hooks/                       # OPTIONAL — the harness-specific layer:

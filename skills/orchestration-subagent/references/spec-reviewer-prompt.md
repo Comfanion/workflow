@@ -18,7 +18,7 @@ Report each finding as one line `path:line — issue — fix`, tagged:
 - UNPROVEN — an AC is claimed but no test or command output shows it.
 - EXTRA — anything not asked for: scope creep, a file outside the write-set, or a dependency, abstraction, config option or file not allowed by SIZE.
 
-VERDICT: APPROVE only with zero findings. Any finding → CHANGES_REQUESTED. A change outside the write-set that destroys data or touches a shared resource → BLOCKED.
+VERDICT: APPROVE only with zero findings. Critical findings, including destructive or unauthorized shared changes, take precedence → BLOCKED. Other findings → CHANGES_REQUESTED.
 Return the contract: STATUS, VERDICT, EVIDENCE (what you checked and ran), CHANGED: none.
 
-On CHANGES_REQUESTED: send the findings back to the implementer (continue it with SendMessage, or dispatch a fresh implementer whose brief carries the findings), then run this review again with a fresh reviewer. After three failed rounds (the plugin-wide stop rule in `systematic-debugging`), stop and tell the user.
+Return findings to the dispatcher. Stay read-only and never launch agents. The dispatcher applies the correction budget and stop rules in `orchestration`.

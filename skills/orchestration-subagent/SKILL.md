@@ -23,16 +23,16 @@ Use when tasks are coupled, ordered, or each needs verification before the next 
 
 1. **Prepare once.** Read the plan, extract every task with its full text and context, and build a checklist. Subagents won't read the plan — you hand them the text.
 2. **Dispatch an implementer subagent** with the crafted task (see `references/implementer-prompt.md`). Pick its model by task complexity. Let it ask questions before it starts — answer fully.
-3. The implementer implements, tests, commits, and self-reviews, then reports a status:
+3. The implementer implements, tests and self-reviews within the approved scope, then reports a status:
    - **DONE** → go to review.
    - **DONE_WITH_CONCERNS** → read the concerns; fix correctness/scope issues before review, note mere observations and proceed.
    - **NEEDS_CONTEXT** → provide what's missing, re-dispatch.
-   - **BLOCKED** → something must change: add context (re-dispatch same model), or escalate to a more capable model, or split the task, or — if the plan is wrong — raise it with the user. Never re-dispatch the same model with no change.
-4. **Spec-compliance review** (`references/spec-reviewer-prompt.md`) — does the code match the task, nothing missing, nothing extra? Issues → implementer fixes → re-review. Do this *before* quality review.
-5. **Quality review** (`references/quality-reviewer-prompt.md`) — once spec is ✅. Issues → implementer fixes → re-review.
-6. Mark complete, move to the next task. Don't stop to check in.
+   - **BLOCKED** → diagnose the run failure. Apply the recovery rules in `orchestration`. A BLOCKED review verdict stops the unit.
+4. **Spec-compliance review** (`references/spec-reviewer-prompt.md`) — check scope and acceptance criteria. Only APPROVE advances to quality review.
+5. **Quality review** (`references/quality-reviewer-prompt.md`) — apply the shared correction budget and stop rules in `orchestration` to both reviews. Recheck spec after changes.
+6. Mark complete after both approvals and green checks. Continue with the next approved task.
 
-After all tasks: one final review of the whole implementation, then finish the branch.
+After all tasks: one final review of the whole implementation, then report the verified result. Branch operations require explicit authorization.
 
 **Never** run two implementer subagents in parallel on coupled work (they conflict), skip either review, or move on with open review issues. Fixes go through the implementer (same subagent, or a fix dispatch) — never patch its work by hand: manual fixes pollute your coordination context and bypass the gates.
 
@@ -41,9 +41,9 @@ After all tasks: one final review of the whole implementation, then finish the b
 Use when tasks are genuinely independent: different files, subsystems, or problem domains with no shared state (e.g. several unrelated test failures, separate bug domains).
 
 1. **Identify independent domains.** Group the work so fixing one can't affect another. If two items might share a cause or a file, they are not independent — keep them together.
-2. **Craft one focused, self-contained task per domain** — specific scope, all context needed (paste the errors/names), explicit constraints ("don't touch other code"), and the exact output you want back (a summary of root cause + changes).
-3. **Dispatch concurrently** — on Claude Code, issue several Agent calls in one turn; on opencode, spawn the subagents together.
-4. **Integrate and verify.** Read each summary, check the changes don't conflict, run the full suite, spot-check for systematic errors.
+2. **Craft one focused task per domain.** Specify scope, relevant evidence, permitted actions and expected output. Reference large artifacts by path and section.
+3. **Dispatch in batches** within the resource limits in `orchestration`. Isolate concurrent writes in separate worktrees.
+4. **Review and integrate.** Apply the same spec and quality gates to every implementation unit. Inspect the combined diff, run the full suite once and check for systematic errors.
 
 If results conflict, you've discovered a hidden dependency — reconcile by hand and consider re-running the affected pieces sequentially.
 

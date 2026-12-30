@@ -17,6 +17,8 @@ NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 
 The TDD core of this loop is rigid: write the test, watch it fail for the right reason, then write the code. Wrote the code first? Delete it and start from the test — do not keep it "as reference" and adapt it, because adapting it is testing-after wearing a disguise. The law covers every change that adds or alters logic (a branch, a loop, a calculation, a parser, a state transition, anything on a money or security path). A change with no logic of its own — a value, a rename, copy text, a comment, documentation — adds no new test: run the existing suite and it must stay green. Throwaway prototypes and generated code remain exceptions, and those are the user's call, not yours. (The STUB-before-test case — a concrete type that must exist before the test compiles — moves the ordering of a *declaration*, not of the implementation; the test-first principle holds.)
 
+All instructions below stay within the assigned write scope. If a story, state file or other artifact is outside that scope, return proposed updates to the dispatcher. A dispatched developer never launches agents. The dispatcher coordinates parallel work and independent review.
+
 ## Keep context minimal
 
 The single biggest waste in implementation is loading documents the story already summarizes. Read only:
@@ -73,7 +75,7 @@ Use **STUB** instead only when a concrete interface must exist before the tests 
 
 Give direction, not a solution: pattern references, signatures, the error approach. The implementation is written fresh from the test, not pasted in.
 
-After each batch, hit a **sync point**: verify the files compile together, the interfaces line up, and all tests pass. If a sync fails, fix it (up to three attempts; the limit is the same everywhere in this loop — after three failed attempts or rounds of the same kind, stop and report, see `systematic-debugging`, the 3-fix rule) before moving on; if it still fails, stop and report rather than building on a broken base. Mark finished tasks done in the story file and your task tracker, and write each task's output to the files named in its instruction.
+After each batch, hit a **sync point**. Verify the build, interfaces and tests together. Fix failed checks under the debugging limits in `systematic-debugging`. Never advance on a failed sync.
 
 The sync point is the **integration gate** the orchestrator checks before transitioning a story from `in_progress` to `review`. A non-green sync means the story cannot leave `in_progress` — there is no "almost green" or "should pass after review". The commands you run at the sync point (typically `make build && make test`, or the project's equivalent) and their output are the evidence the orchestrator reads; without that evidence, the transition is blocked. This is the same `verification-before-completion` discipline, applied to the story-as-a-unit rather than to a single claim.
 
@@ -81,15 +83,15 @@ The sync point is the **integration gate** the orchestrator checks before transi
 
 Status flows `in_progress → review → done`. Never jump straight to done — review is where the security and quality bar is enforced.
 
-When all tasks are green, set the story to **review** and run the full test suite against the acceptance criteria. Then hand the code to the reviewer role. The reviewer records findings in the story file (under a `## Review` section, appended as `### Review #N` for history) and returns a summary to you — act on that returned summary directly; do not re-read the whole story file for it.
+Run the full suite against the acceptance criteria before moving to **review**. The dispatcher requests an independent read-only review and records the returned findings in the story under `## Review` as `### Review #N` when authorized. A dispatched developer returns its evidence to the dispatcher.
 
-If the verdict is **changes requested**, turn the returned action items into fix tasks, run them through the same red-green loop, and re-review (up to three rounds). On **approved**, set the story to **done**.
+On **CHANGES_REQUESTED**, retest fixes and repeat review under the two-correction limit in `orchestration`. On **BLOCKED**, stop and escalate. Only **APPROVE** and a green Definition of Done allow **done**.
 
 Before claiming done, the story must clear its **Definition of Done** and **security checklist**: acceptance criteria met, all tasks complete, code follows the loaded `docs/standards/*.md` artifacts (notably `coding.md` and any sibling that applied), tests pass, no lint errors, reviewed. The security checks are not optional — drawn from `docs/standards/security.md`: input validated/sanitized, protected endpoints require auth, **a user can only reach their own data** (the most common production hole), no hardcoded secrets, parameterized queries, output escaped, no PII or secrets in logs or error messages. A conscious shortcut gets exactly one record before "done": an entry in the project's `temporary-decisions.md` when the project keeps that file (the code comment carries its `TD-NN`), otherwise a `TODO(TECH_DEBT:<id>)` marker (see `doc-todo`); never both.
 
 ## Batch modes: epic and sprint
 
-An epic and a sprint are the same core loop wrapped in an outer iteration. The rules that make batch mode work: build a hierarchical task list up front, execute strictly **in the planned order**, run each story through the full study → test-first → review loop, and never ask for confirmation between items — the task list is the plan.
+These ordering rules apply within one worker’s lane. The dispatcher may run independent lanes under `implementation-squad` and the resource limits in `orchestration`. The rules that make batch mode work: build a hierarchical task list up front, execute strictly **in the planned order**, run each story through the full study → test-first → review loop, and never ask for confirmation between items — the task list is the plan.
 
 ### Epic mode — implement N stories
 
@@ -103,7 +105,7 @@ The epic itself goes through review before done: when all stories are done, set 
 
 Parse the sprint plan to get the epic list for the target sprint, and build one master task list covering every epic, its stories, their tasks, and the review and integration checks. Mark the sprint in progress.
 
-Loop over the epics **in order**, running each through epic mode (which manages its own nested story loop). When an epic's stories are all done, set the epic to review, run its integration tests, fix and re-test on failure (up to three rounds), then mark it done and move to the next. Record progress after each epic/story so a resume lands in the right place. Never work two stories or epics at once, and never proceed past a failed epic review — stop and report.
+Loop over the epics **in order**, running each through epic mode (which manages its own nested story loop). When an epic's stories are all done, set the epic to review, run its integration tests, apply the integration and review gates above, then mark it done and move to the next. Record progress after each epic/story so a resume lands in the right place. Never work two stories or epics at once within a lane, and never proceed past a failed epic review — stop and report.
 
 The sprint finalizes the same way: all epics done → sprint to review → run sprint integration tests → fix on failure → sprint done, with a final summary and metrics.
 

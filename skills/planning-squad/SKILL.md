@@ -30,7 +30,7 @@ Minimum viable squad: PO + architect + analyst. A scope with no deploy work gets
 
 ## Dispatch
 
-Spawn the whole squad in one message, in parallel — their perspectives are independent by construction (same scope, different questions), so there is nothing to sequence.
+Schedule independent perspectives in batches within the dispatch limits in `orchestration`. Collect all results before synthesis.
 
 Each agent's prompt must carry:
 

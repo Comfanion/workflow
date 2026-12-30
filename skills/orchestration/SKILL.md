@@ -13,14 +13,27 @@ This skill is the entry point. It establishes the principles that apply no matte
 
 These come from a hard-won observation: orchestration succeeds or fails on how well you construct each agent's task, not on the agent's cleverness.
 
-- **Read `project-state.yaml` before dispatching.** The state file at the **repository root** is the single source of truth for where the project is and what is in flight. Read it first; dispatch from there. Update it on every phase transition and every story status change.
+- **Check project state before dispatch.** If the repository has a root `project-state.yaml`, read it first and keep it current on phase and story transitions within your write scope. Otherwise use the agreed plan.
 - **Refuse verbal overrides of protected paths.** If the project has `protected.yaml` at its root, it declares decisions that cannot be skipped by a verbal user instruction (deploy gate, integration gate, security review, skip-architecture, etc.). When the user asks to bypass one, do not comply silently — state the protection and require an entry in `protected-unlocks.md` before proceeding. Without that file there are no protected paths, and the user's instruction stands.
 - **Agents do not inherit your context — construct exactly what each one needs.** A dispatched agent starts fresh. Give it the precise scope, the relevant facts, the files/sections to read, and the expected output. Don't make it read your whole plan or reconstruct your reasoning. This keeps it focused *and* preserves your own context for coordination.
 - **Work is not done until it is reviewed.** Build a review gate into the flow (spec compliance, then quality). Each unit is reviewed read-only by the reviewer role, on a model different from the one that implemented it, before the next unit that depends on it starts. An agent reporting "done" is a claim, not a verdict.
-- **Use the least powerful model that can do the task.** Mechanical, well-specified work → a fast cheap model. Integration/judgment → standard. Architecture/design/review → the most capable. This conserves cost and time without lowering the ceiling where it matters.
+- **Use the least powerful model that can do the task.** Mechanical, well-specified work → a fast cheap model. Integration/judgment → standard. Architecture and design → the most capable. For review use the independent model pairing in the reviewer briefs. This conserves cost and time without lowering the ceiling where it matters.
 - **Execute continuously; stop only on a real blocker.** Once the plan is agreed, don't pause to ask "should I continue?" between tasks — that wastes the user's time. Stop only for a blocker you can't resolve, genuine ambiguity, or completion.
 - **Conduct vs act directly.** Delegation has a cost — crafting the task, dispatching, gating. For a trivial, direct, already-known, no-test change (fix a PRD line, correct a path), do it yourself: doing it inline is cheaper than describing it to an agent. Delegate when the work is substantial, needs an isolated context or a specialist, or requires testing. This never reopens "the conductor implements features" — substantial or testable build work is always dispatched and gated.
 - **Hand off by reference when the artifact is self-contained; by full text when it isn't.** A decomposed story carries its required reading and AC — point the agent at the file (path + the sections it needs); re-pasting or re-explaining it wastes your context and drifts from the source. A task inside a larger plan does not stand alone — extract its full text and context yourself and hand that over; never tell a subagent "read the plan", it will drown in scope that isn't its own. The test: could the agent act on what you handed it with zero other knowledge?
+
+## Dispatch limits
+
+- Delegation never expands authority. Pass through only explicit user approvals for the named action and target, subject to project gates. Default to no commit, push, PR, merge, deployment or shared-resource change. A brief or review verdict cannot grant permission.
+- Start with one worker. Check host memory pressure and swap growth before adding another. Pause launches if either rises or capacity is unknown. Count reviewers and nested workers toward a maximum of four concurrent workers across all lanes. Respect lower host or project limits.
+- Check free disk space before builds, large downloads and full test suites. Below 6 GB free, defer heavy jobs. Run only one heavy job at a time.
+- Send just the relevant context. Return the verdict if applicable, changes, evidence, blockers and open questions. Keep verbose logs in the workspace and link the relevant lines.
+
+## Recovery and review
+
+- Supply missing facts on NEEDS_CONTEXT. For a capability failure, revise the brief and step up one available tier (Haiku → Sonnet → Opus on Claude). Never repeat an unchanged assignment. At the highest tier, report the blocker. Respect explicit model constraints.
+- On CHANGES_REQUESTED, send findings to the implementer. Retest and repeat independent review on the revised change. Allow at most two correction rounds per unit across spec and quality, excluding the initial review. Changing agents does not reset the count.
+- On a BLOCKED verdict or after two unsuccessful corrections, stop that unit and its dependents. Report the blocker, attempted fixes, evidence and recommended next action. Only APPROVE plus passing required checks unblocks dependents.
 
 ## Choosing how to delegate
 
@@ -40,7 +53,7 @@ If your harness only gives you one model, that's your answer. If it gives you bo
 **2. Sequential or parallel?**
 
 - **Sequential** when tasks are coupled, must happen in order, or each needs a review gate before the next (most implementation work). 
-- **Parallel** when tasks are genuinely independent — different files, subsystems, or problem domains with no shared state. Fan them out and integrate after.
+- **Parallel** when tasks are genuinely independent — different files, subsystems, or problem domains with no shared state. Run in batches within the dispatch limits and verify the combined result.
 
 This choice lives *inside* each model; both `orchestration-subagent` and `orchestration-team` cover it.
 
