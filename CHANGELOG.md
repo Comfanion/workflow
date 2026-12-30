@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Worker limits based on host capacity, scoped authorization for delegated actions, and a shared two-round correction budget across spec and quality review.
+- CI checks for marketplace payloads, version alignment, frontmatter and the role return contract.
 - FLOW.yaml v5 with 5 entry flows and 6 maintenance/adoption skills.
 - `task-brief` skill: the intake step for a vague, new or multi-part request; restates the goal and done criteria and plans a check per step before any edit.
 - Skill tiers (core, reference, off) with a size budget on skill descriptions; `scripts/check-skill-budget.py` checks the listing size and the session-start payload.
@@ -32,6 +34,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Marketplace installs now include skills, agents and hooks on clients that skip directory symlinks.
+- Removed implicit commits and nested reviewer dispatch. Reviewers return findings without editing stories. Blocked verdicts stop dependent work.
+- Quoted descriptions containing YAML mapping separators so strict loaders can read agent and skill metadata.
 - Removed invalid `skills`/`agents` fields from `.claude-plugin` manifests.
 
 <!-- skipped: 5bc5221 — project-state status note, no user-visible change -->

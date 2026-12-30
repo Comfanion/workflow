@@ -52,6 +52,8 @@ jobs:
         run: |
           chmod +x scripts/verify-plugin-structure.sh
           bash scripts/verify-plugin-structure.sh
+          python3 scripts/check-plugin.py
+          bash scripts/test-return-contract.sh
 
       - name: Protected-path policy sanity
         run: |

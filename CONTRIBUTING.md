@@ -69,10 +69,10 @@ The manifests in the repo (all verified present):
 
 | Path | Harness | Role |
 |------|---------|------|
-| `.claude-plugin/marketplace.json` | Claude Code | Marketplace listing; `source` points at `./plugins/comfanion` |
+| `.claude-plugin/marketplace.json` | Claude Code | Marketplace listing. `source` points at `./` to include the real skills, agents and hooks directories |
 | `.claude-plugin/plugin.json` | Claude Code | Root plugin manifest |
 | `.codex-plugin/plugin.json` | Codex | Root plugin manifest (must carry a `hooks` field) |
-| `plugins/comfanion/.claude-plugin/plugin.json` | Claude Code / Codex | Subdirectory-plugin manifest (Codex requires a subdirectory plugin) |
+| `plugins/comfanion/.claude-plugin/plugin.json` | Claude Code / Codex | Compatibility manifest for direct subdirectory use |
 | `plugins/comfanion/.codex-plugin/plugin.json` | Codex | Subdirectory-plugin manifest |
 | `plugins/comfanion/{skills,agents,hooks}` | All | Relative symlinks → `../../skills`, `../../agents`, `../../hooks` (single-source; must stay symlinks, never copies) |
 | `gemini-extension.json` + `GEMINI.md` | Gemini CLI | Extension manifest + entry-point context |
@@ -80,7 +80,7 @@ The manifests in the repo (all verified present):
 
 When you **do** need to touch the manifests:
 
-- **Cutting a release (version bump):** the version is duplicated across **six** files and must be bumped in all of them — `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `plugins/comfanion/.claude-plugin/plugin.json`, `plugins/comfanion/.codex-plugin/plugin.json`, and `gemini-extension.json`. (Current version: `6.0.0`.) CI does not currently check version sync, so this is manual — keep them aligned.
+- **Cutting a release (version bump):** the version is duplicated across **six** files and must be bumped in all of them — `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `plugins/comfanion/.claude-plugin/plugin.json`, `plugins/comfanion/.codex-plugin/plugin.json`, and `gemini-extension.json`. (Current version: `6.0.0`.) CI checks all six versions with `python3 scripts/check-plugin.py`.
 - **Changing hooks or symlinks:** run `bash scripts/verify-plugin-structure.sh` locally; it asserts the symlinks point at `../../<name>`, the root manifests exist, and the structure is intact.
 
 <!-- TODO: confirm with maintainer — README.md#layout lists an `.opencode/` symlink directory and the Install section describes opencode discovering skills/agents from `.opencode/`, but no `.opencode/` directory is checked into the repo. The opencode path today is: run opencode inside the clone (the single-source `skills/` and `agents/` are discovered directly), or mirror those symlinks into your own project's `.opencode/`. -->
@@ -91,7 +91,7 @@ A PR must keep CI green. The `enforce` workflow (`.github/workflows/enforce.yml`
 
 1. **YAML syntax** across the whole repo — every `*.yaml` / `*.yml` must parse.
 2. **JSON syntax** across the whole repo — every `*.json` must parse.
-3. **Plugin-structure integrity** — `scripts/verify-plugin-structure.sh` (root manifests present; `.codex-plugin/plugin.json` carries a `hooks` field; the subdirectory plugin exists; `plugins/comfanion/{skills,agents,hooks}` are symlinks to `../../<name>` and not real directories; `skills/` > 50 entries, `agents/` > 10; `hooks/`, `FLOW.yaml`, `project-state.yaml`, `protected.yaml` present at root; workflow-control files are *not* under `docs/`).
+3. **Plugin-structure integrity** — marketplace payload, frontmatter, version alignment, return contract and `scripts/verify-plugin-structure.sh` (root manifests present; `.codex-plugin/plugin.json` carries a `hooks` field; the subdirectory plugin exists; `plugins/comfanion/{skills,agents,hooks}` are symlinks to `../../<name>` and not real directories; `skills/` > 50 entries, `agents/` > 10; `hooks/`, `FLOW.yaml`, `project-state.yaml`, `protected.yaml` present at root; workflow-control files are *not* under `docs/`).
 4. **Protected-path policy sanity** — every entry in `protected.yaml` must have non-empty `id`, `path`, `reason`, and `override`.
 
 Run `bash scripts/verify-plugin-structure.sh` locally before pushing; it is the same check CI runs.

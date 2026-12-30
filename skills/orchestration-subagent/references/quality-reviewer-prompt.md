@@ -27,4 +27,4 @@ VERDICT:
 - APPROVE — only Minor findings or none. Minor findings are listed, not required.
 Return the contract: STATUS, VERDICT, EVIDENCE (commands you ran with exit codes), CHANGED: none.
 
-On CHANGES_REQUESTED or BLOCKED: fixes go back to the implementer (SendMessage, or a fresh implementer briefed with the findings), then a fresh quality review. After three failed rounds (the plugin-wide stop rule in `systematic-debugging`), stop and tell the user. Mark the unit complete only on APPROVE.
+Return findings to the dispatcher. Stay read-only and never launch agents. The dispatcher applies the correction budget and stop rules in `orchestration`.

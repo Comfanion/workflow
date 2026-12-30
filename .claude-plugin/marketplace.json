@@ -9,7 +9,7 @@
       "name": "comfanion",
       "description": "Harness-neutral skills + agent roles: requirements, PRD, system/service architecture, decomposition, dev, review, orchestration.",
       "version": "6.0.0",
-      "source": "./plugins/comfanion",
+      "source": "./",
       "author": {
         "name": "Evgeniy Stepanchuk"
       }

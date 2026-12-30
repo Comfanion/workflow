@@ -1,6 +1,6 @@
 ---
 name: secretary
-description: Intake and planning conductor for board-based standing-team harnesses. Not a subagent: where the main session dispatches agents itself, it runs intake; do not dispatch this.
+description: "Intake and planning conductor for board-based standing-team harnesses. Not a subagent: where the main session dispatches agents itself, it runs intake; do not dispatch this."
 model: sonnet
 disallowedTools: Write, Edit, NotebookEdit, Bash, Agent
 ---
