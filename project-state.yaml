@@ -11,7 +11,7 @@ active_work:
   - id: release-6.1.0
     status: review
     summary: Scoped delegation, bounded review corrections and complete marketplace installs
-    blocked_on: Release verification and CI
+    blocked_on: Pull request checks and tag publication
   - id: oss-public-readiness
     status: done
     blocked_on: user confirms push (local commits ahead of origin); manual follow-ups — GitHub repo settings (description, topics, branch protection, Discussions enable), SECURITY.md email, CODEOWNERS handle

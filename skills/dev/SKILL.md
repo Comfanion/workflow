@@ -17,6 +17,8 @@ NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 
 The TDD core of this loop is rigid: write the test, watch it fail for the right reason, then write the code. Wrote the code first? Delete it and start from the test — do not keep it "as reference" and adapt it, because adapting it is testing-after wearing a disguise. The law covers every change that adds or alters logic (a branch, a loop, a calculation, a parser, a state transition, anything on a money or security path). A change with no logic of its own — a value, a rename, copy text, a comment, documentation — adds no new test: run the existing suite and it must stay green. Throwaway prototypes and generated code remain exceptions, and those are the user's call, not yours. (The STUB-before-test case — a concrete type that must exist before the test compiles — moves the ordering of a *declaration*, not of the implementation; the test-first principle holds.)
 
+All instructions below stay within the assigned write scope. If a story, state file or other artifact is outside that scope, return proposed updates to the dispatcher. A dispatched developer never launches agents. The dispatcher coordinates parallel work and independent review.
+
 ## Keep context minimal
 
 The single biggest waste in implementation is loading documents the story already summarizes. Read only:
@@ -89,7 +91,7 @@ Before claiming done, the story must clear its **Definition of Done** and **secu
 
 ## Batch modes: epic and sprint
 
-An epic and a sprint are the same core loop wrapped in an outer iteration. The rules that make batch mode work: build a hierarchical task list up front, execute strictly **in the planned order**, run each story through the full study → test-first → review loop, and never ask for confirmation between items — the task list is the plan.
+These ordering rules apply within one worker’s lane. The dispatcher may run independent lanes under `implementation-squad` and the resource limits in `orchestration`. The rules that make batch mode work: build a hierarchical task list up front, execute strictly **in the planned order**, run each story through the full study → test-first → review loop, and never ask for confirmation between items — the task list is the plan.
 
 ### Epic mode — implement N stories
 
@@ -103,7 +105,7 @@ The epic itself goes through review before done: when all stories are done, set 
 
 Parse the sprint plan to get the epic list for the target sprint, and build one master task list covering every epic, its stories, their tasks, and the review and integration checks. Mark the sprint in progress.
 
-Loop over the epics **in order**, running each through epic mode (which manages its own nested story loop). When an epic's stories are all done, set the epic to review, run its integration tests, apply the integration and review gates above, then mark it done and move to the next. Record progress after each epic/story so a resume lands in the right place. Never work two stories or epics at once, and never proceed past a failed epic review — stop and report.
+Loop over the epics **in order**, running each through epic mode (which manages its own nested story loop). When an epic's stories are all done, set the epic to review, run its integration tests, apply the integration and review gates above, then mark it done and move to the next. Record progress after each epic/story so a resume lands in the right place. Never work two stories or epics at once within a lane, and never proceed past a failed epic review — stop and report.
 
 The sprint finalizes the same way: all epics done → sprint to review → run sprint integration tests → fix on failure → sprint done, with a final summary and metrics.
 

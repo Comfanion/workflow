@@ -2,7 +2,7 @@
 
 Use for every implementation dispatch. The agent sees nothing but this brief, so fill every field. Scale it to the unit: a trivial unit gets one line per field. Never drop a field; write `none`.
 
-Dispatch: `subagent_type` = `fullstack-developer` by default (`backend-developer` / `frontend-developer` for a single-layer unit), `model` = the MODEL below. Exactly one unit per dispatch. Run units in parallel only when their write-sets are disjoint. Parallel units in the same repository each run in their own worktree (Claude Code: `isolation: "worktree"` on the dispatch).
+Dispatch: `subagent_type` = `fullstack-developer` by default (`backend-developer` / `frontend-developer` for a single-layer unit), `model` = the MODEL below. Exactly one unit per dispatch. Apply the dispatch limits in `orchestration`. Run units in parallel only when their write-sets are disjoint. Parallel units in the same repository each run in their own worktree (Claude Code: `isolation: "worktree"` on the dispatch).
 
 ```
 UNIT: <one story/task id + one-sentence goal. If it needs two units, dispatch twice.>

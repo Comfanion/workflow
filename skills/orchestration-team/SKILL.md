@@ -25,7 +25,7 @@ The board metaphor is the contract; the harness supplies the mechanics. You neve
 
 On a standing team the board has two conductors across the phase-domain split: `secretary` runs planning — gathers requirements, conducts the planning roles, and lays **approved** epics/stories on the board — then hands off to `orchestrator`, which runs execution. The loop below is the execution conductor's; the secretary's planning loop has the same shape one phase earlier — stage, assign, gate, monitor — run over the planning roles (analyst → pm → architect → designer) instead of the build roles (see the `secretary` role's Workflow).
 
-1. **Stage the work on the board.** Take the tasks/stories from `decomposition` and create a board item per unit. Each item must carry what its assignee needs to start cold — the required reading and acceptance criteria the decomposition already produced. Don't make an agent reconstruct context from chat.
+1. **Stage the work on the board.** Take the tasks/stories from `decomposition` and create a board item per unit. Include required reading, acceptance criteria, allowed files and any prior user approvals with exact actions and targets. Default to read-only and no gated actions. Don't make an agent reconstruct context from chat.
 2. **Assign by role, and validate what each item names.** Route each item to the role that owns it (see the roster below). Never assign to a role that doesn't exist — check the available agents first. Likewise check every **skill** an item's body names against the catalog before staging it (on Hermes, `hermes skills list`); an item that names a skill that doesn't exist crashes its worker on pickup. A non-existent role or skill is a staging-time failure to fix now, not a runtime surprise.
 3. **Declare dependencies — mind the direction.** Link items so dependent work waits for its prerequisites. The direction is fixed: the **prerequisite is the parent (it finishes first), the dependent is the child (it waits)** — on Hermes, the prerequisite is the `--parent`. So `implement` is the parent of `verify`, never the reverse; a `ship` item is a child of what it ships. The links must form a **DAG** — no cycles (a cycle deadlocks the whole chain under `parents_not_done`), no inverted edges (a later-phase item is never the parent of an earlier one), no self-parent. Leave genuinely independent items unlinked so they can be claimed immediately — a spurious parent blocks as hard as a wrong one. If `decomposition` handed you the graph, it already validated this; if you are linking by hand, validate it yourself before letting the board run.
 4. **Limit active assignments.** Stage only as many runnable items as the dispatch limits in `orchestration` allow. Monitor capacity and unblock dependencies.
@@ -50,7 +50,7 @@ Keep each review, test, QA or audit item with one owner. The reviewer checks eac
 
 ## Lean handoff
 
-Each board item already carries its required reading and AC (from `decomposition`). Hand it off **by reference** — point the assignee at the story file and the sections it needs — never re-paste or re-author the brief. The story is the brief. This is the difference between an orchestration that moves and one that spends its wall-clock describing tasks.
+Reference the story and relevant sections for requirements. Pass the write scope and scoped authorizations with the assignment. A story never grants additional permissions.
 
 ## Role roster
 
