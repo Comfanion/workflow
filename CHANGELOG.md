@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.1.0] — 2026-12-30
+
 ### Added
 
 - Worker limits based on host capacity, scoped authorization for delegated actions, and a shared two-round correction budget across spec and quality review.

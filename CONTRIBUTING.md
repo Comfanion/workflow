@@ -80,7 +80,7 @@ The manifests in the repo (all verified present):
 
 When you **do** need to touch the manifests:
 
-- **Cutting a release (version bump):** the version is duplicated across **six** files and must be bumped in all of them — `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `plugins/comfanion/.claude-plugin/plugin.json`, `plugins/comfanion/.codex-plugin/plugin.json`, and `gemini-extension.json`. (Current version: `6.0.0`.) CI checks all six versions with `python3 scripts/check-plugin.py`.
+- **Cutting a release (version bump):** the version is duplicated across **six** files and must be bumped in all of them — `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `plugins/comfanion/.claude-plugin/plugin.json`, `plugins/comfanion/.codex-plugin/plugin.json`, and `gemini-extension.json`. (Current version: `6.1.0`.) CI checks all six versions with `python3 scripts/check-plugin.py`.
 - **Changing hooks or symlinks:** run `bash scripts/verify-plugin-structure.sh` locally; it asserts the symlinks point at `../../<name>`, the root manifests exist, and the structure is intact.
 
 <!-- TODO: confirm with maintainer — README.md#layout lists an `.opencode/` symlink directory and the Install section describes opencode discovering skills/agents from `.opencode/`, but no `.opencode/` directory is checked into the repo. The opencode path today is: run opencode inside the clone (the single-source `skills/` and `agents/` are discovered directly), or mirror those symlinks into your own project's `.opencode/`. -->
